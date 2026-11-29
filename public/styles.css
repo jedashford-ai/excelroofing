@@ -390,9 +390,9 @@ body:has(dialog[open]) .floating-call{visibility:hidden}
 .work, .contact { position: relative; }
 .work { background-color: white; }
 @media (prefers-reduced-motion: no-preference) {
-  .overlap-track { --overlap: 68svh; margin-bottom: calc(-1 * var(--overlap)); }
-  .overlap-track::after { content: ""; display: block; height: var(--overlap); pointer-events: none; }
-  .overlap-track > section {
+  .overlap-track:has(> .hero) { --overlap: 68svh; margin-bottom: calc(-1 * var(--overlap)); }
+  .overlap-track:has(> .hero)::after { content: ""; display: block; height: var(--overlap); pointer-events: none; }
+  .overlap-track > .hero {
     position: sticky;
     top: min(var(--header-height), calc(100svh - var(--panel-height, 100svh)));
   }
