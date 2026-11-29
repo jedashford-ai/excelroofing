@@ -217,6 +217,9 @@ function setMenu(open) {
  menu.setAttribute('aria-expanded', String(open));
  nav.classList.toggle('open', open);
 }
+siteHeader.addEventListener('focusout', event => {
+ if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
+});
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', event => {
@@ -321,11 +324,11 @@ projectGallery.addEventListener('keydown',event=>{
  if(!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;
  event.preventDefault();
  const index = event.key==='Home' ? 0 : event.key==='End' ? projectCards.length-1 : Math.max(0,Math.min(projectCards.length-1,currentProject()+(event.key==='ArrowRight'?1:-1)));
- goToProject(index);
+ goToProject(index, true);
 });
-function goToProject(index) {
+function goToProject(index, immediate = false) {
  const target = projectCards[index];
- projectGallery.scrollTo({left:projectGallery.scrollLeft+target.getBoundingClientRect().left-projectGallery.getBoundingClientRect().left,behavior:reduced.matches?'instant':'smooth'});
+ projectGallery.scrollTo({left:projectGallery.scrollLeft+target.getBoundingClientRect().left-projectGallery.getBoundingClientRect().left,behavior:(immediate || reduced.matches)?'instant':'smooth'});
 }
 for (const button of controls.querySelectorAll('button')) {
  button.addEventListener('click', () => goToProject(Math.min(projectCards.length - 1, Math.max(0, currentProject() + Number(button.dataset.step)))));
