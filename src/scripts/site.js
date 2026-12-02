@@ -342,6 +342,14 @@ window.addEventListener('resize',updateProjectCounter);
 configureGallery();
 }
 
+const contactPage = location.pathname.replace(/\/$/, '') === '/flat-roofing-lichfield' ? 'lichfield' : 'home';
+let landingPage = contactPage;
+try {
+ const previousPage = sessionStorage.getItem('excel-landing-page');
+ if (previousPage === 'home' || previousPage === 'lichfield') landingPage = previousPage;
+ else sessionStorage.setItem('excel-landing-page', contactPage);
+} catch {}
+
 document.addEventListener('click', event => {
  const link = event.target.closest?.('a[href]');
  if (!link) return;
@@ -350,5 +358,8 @@ document.addEventListener('click', event => {
   'tel:01543433289': 'landline'
  };
  const type = link.origin === 'https://wa.me' ? 'whatsapp' : types[link.href];
- if (type) navigator.sendBeacon('/.netlify/functions/contact-tap', type);
+ if (type) {
+  const payload = new URLSearchParams({ type, landingPage, contactPage });
+  navigator.sendBeacon('/.netlify/functions/contact-tap', payload);
+ }
 });
