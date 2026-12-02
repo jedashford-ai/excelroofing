@@ -98,11 +98,11 @@ figcaption { margin-top:14px; font-size:15px; font-weight:600; }
 @media(max-width:760px){
   .local-hero.hero,.service-layout,.photo-pair { grid-template-columns:1fr; }
   .local-hero.hero { min-height:clamp(485px,68svh,620px); align-items:end; }
-  .intro-copy { padding:132px 6% 30px; }
+  .intro-copy { min-width:0; padding:132px 6% 30px; }
   .local-hero h1 { font-size:clamp(48px,12vw,78px); margin:16px 0; }
-  .local-hero .hero-actions { margin:22px 0 18px; }
-  .opening-photo img { inset:-16% auto auto -18%; width:136%; max-width:none; height:80%; object-position:center bottom; }
-  .opening-photo::after { background:linear-gradient(0deg,#10264d 36%,rgba(10,28,53,.89) 46%,rgba(7,22,44,.46) 59%,rgba(7,22,44,.04) 80%); }
+  .local-hero .hero-actions { margin:22px 0 18px; gap:8px 20px; }
+  .opening-photo img { object-position:52% 65%; }
+  .opening-photo::after { background:linear-gradient(0deg,rgba(13,14,16,.82),rgba(13,14,16,.68) 45%,rgba(13,14,16,.40) 68%,rgba(13,14,16,.08)); }
   .service-layout { gap:30px; }
   .photo-pair { gap:32px; }
 }
