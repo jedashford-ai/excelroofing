@@ -58,13 +58,7 @@ const details = [
       <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>
     </figure>)}</div>
   </div></section>
-  <ContactSection whatsappUrl={whatsappUrl} compact>
-    <Fragment slot="intro">
-      <h2 class="local-contact-heading reveal">Speak to Stuart.</h2>
-      <p class="local-contact-copy">Based in Whittington, near Lichfield.</p>
-    </Fragment>
-    <small slot="message-hint" class="message-hint">You can add a photo and your postcode before sending.</small>
-  </ContactSection>
+  <ContactSection whatsappUrl={whatsappUrl} local />
 </main><SiteFooter local/><script src="../scripts/site.js"></script>
 </body></html>
 <style>
@@ -102,17 +96,14 @@ figcaption { margin-top:14px; font-size:15px; font-weight:600; }
   .intro-copy { min-width:0; padding:132px 6% 30px; }
   .local-hero h1 { font-size:clamp(48px,12vw,78px); margin:16px 0; }
   .local-hero .hero-actions { margin:22px 0 18px; gap:8px 20px; }
-  .opening-photo img { top:auto; bottom:0; height:165%; object-position:52% bottom; }
+  .opening-photo img { object-position:52% 65%; }
   .opening-photo::after { background:linear-gradient(0deg,rgba(13,14,16,.82),rgba(13,14,16,.68) 45%,rgba(13,14,16,.40) 68%,rgba(13,14,16,.08)); }
   .service-layout { gap:30px; }
   .photo-pair { gap:32px; }
 }
 figcaption strong { font-size:clamp(18px,1.5vw,23px); }
 figcaption p { text-wrap:pretty; max-width:48ch; margin:7px 0 0; font-weight:400; color:#415369; line-height:1.5; }
-.message-hint { display:block; margin:9px 0 0; color:#d2e0eb; font-size:13px; line-height:1.5; }
-.local-contact-copy { margin-top:16px; max-width:34ch; }
 @media(max-width:760px) {
-  .local-contact-heading { font-size:clamp(34px,9.4vw,50px); }
   .local-section h2 { margin-top:0; }
   .local-section { padding-block:46px; }
   .photo-pair { gap:36px; }
@@ -134,8 +125,7 @@ figcaption p { text-wrap:pretty; max-width:48ch; margin:7px 0 0; font-weight:400
     from { opacity:0; transform:translateY(.23em); clip-path:inset(0 0 42%); }
     to { opacity:1; transform:none; clip-path:inset(-10%); }
   }
-  .service-entry.visible:not(.quick-reveal) > h3,
-  .local-contact-heading.visible:not(.quick-reveal) {
+  .service-entry.visible:not(.quick-reveal) > h3 {
     animation:heading-arrive 340ms cubic-bezier(.23,1,.32,1) backwards;
   }
   @keyframes heading-arrive { from { opacity:.25; transform:translateY(10px); } }
