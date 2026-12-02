@@ -10,8 +10,8 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi 
 const photo = (name: string, width: number) => `/images/flat-roofs/${name}-${width}.webp`;
 const sources = (name: string) => [480,800,1440].map(w => `${photo(name,w)} ${w}w`).join(', ');
 const details = [
-  {name:'roof-abutment', title:'Where the roof meets the wall', alt:'Pale stone-covered flat roof with a dark upstand along a brick gable and a small roof vent.'},
-  {name:'side-passage', title:'The edge above a side passage', alt:'Flat roof between two brick walls, with a raised dark edge above the passage entrance.'}
+  {name:'roof-abutment', title:'Where the roof meets the wall', note:'The dark strip turns up against the brickwork. If a damp patch appears along this wall indoors, mention it when you call.', alt:'Pale stone-covered flat roof with a dark upstand along a brick gable and a small roof vent.'},
+  {name:'side-passage', title:'The edge above a side passage', note:'The raised edge is visible from below. A photo from the passage can show Stuart which part of the roof you mean.', alt:'Flat roof between two brick walls, with a raised dark edge above the passage entrance.'}
 ];
 ---
 <!doctype html>
@@ -27,20 +27,19 @@ const details = [
   <div class="local-opening">
     <section class="hero local-hero" aria-labelledby="local-heading">
       <div class="intro-copy">
-        <p class="eyebrow">Based in Whittington, near Lichfield</p>
         <h1 id="local-heading" class="hero-title-line">Flat roofing<br/>in Lichfield<span>.</span></h1>
-        <p class="hero-copy">Repairs and replacements for homes and commercial premises.</p>
+        <p class="hero-copy">Garage, extension and commercial flat roof repairs and replacements.</p>
         <div class="hero-actions"><a class="button button-blue" href="tel:07973673255">Call Stuart</a><a class="photo-link" href={whatsappUrl}>Send roof photos on WhatsApp</a></div>
-        <p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p>
+        <div class="local-credentials"><p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p><span>Based in Whittington.</span></div>
       </div>
       <div class="opening-photo"><img src={photo('brick-extension',1440)} srcset={sources('brick-extension')} sizes="(max-width:760px) max(100vw, 90svh), 100vw" width="1478" height="1064" fetchpriority="high" alt="Grey flat roof and dark edge trim across the rear extension of a red-brick house."/></div>
     </section>
   </div>
   <section class="local-section" id="services">
     <div class="service-layout">
-      <div class="reveal"><p class="eyebrow">Repairs &amp; replacements</p><h2>Repair or replace<br/>a flat roof?</h2></div>
+      <div class="reveal"><h2>Repair or replace<br/>a flat roof?</h2></div>
       <div class="service-notes reveal">
-        <h3>Garage and extension roof repairs</h3>
+        <h3>Garage and extension roofs</h3>
         <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement.</p>
         <h3>Commercial flat roofing</h3>
         <p>If you manage commercial premises in Lichfield, tell Stuart where the roof is leaking, how the building is used and when someone can provide access. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
@@ -49,14 +48,19 @@ const details = [
     </div>
   </section>
   <section class="local-section finishes" id="work"><div class="work-inner">
-    <div class="reveal"><p class="eyebrow">Stuart’s work</p><h2>The roof details.</h2></div>
+    <div class="reveal"><h2>A closer look at Stuart’s work.</h2></div>
     <div class="photo-pair">{details.map(d => <figure class="reveal">
       <img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/>
-      <figcaption>{d.title}</figcaption>
+      <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>
     </figure>)}</div>
   </div></section>
-  <ContactSection whatsappUrl={whatsappUrl}/>
-</main><SiteFooter/><script src="../scripts/site.js"></script>
+  <ContactSection whatsappUrl={whatsappUrl} compact>
+    <Fragment slot="intro">
+      <h2 class="local-contact-heading">Speak to Stuart.</h2>
+      <p class="local-contact-copy">Based in Whittington, near Lichfield. Call about your roof, or WhatsApp a photo and your postcode.</p>
+    </Fragment>
+  </ContactSection>
+</main><SiteFooter local/><script src="../scripts/site.js"></script>
 </body></html>
 <style>
 .local-hero.hero {
@@ -64,8 +68,8 @@ const details = [
   height:auto; min-height:clamp(480px,70svh,720px); max-height:none; background:#10264d; color:white;
 }
 .intro-copy { position:relative; z-index:1; padding:clamp(48px,6vw,108px) 6vw; }
-.local-hero .eyebrow { color:#a8d7ed; }
-.local-hero h1 { margin:24px 0; font-size:clamp(48px,6vw,100px); line-height:0.98; letter-spacing:-0.065em; color:white; }
+.local-credentials { display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 8px; color:#e2edf3; font-size:15px; }
+.local-hero h1 { margin:24px 0; font-size:clamp(48px,6vw,100px); line-height:0.98; letter-spacing:-.04em; color:white; }
 .local-hero h1 span { display:inline; color:#81c9ef; }
 .local-hero .hero-copy { max-width:29ch; margin:0; font-size:clamp(17px,1.5vw,23px); color:#e2edf3; line-height:1.45; }
 .local-hero .hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:16px 24px; margin:28px 0; }
@@ -77,7 +81,7 @@ const details = [
 .local-section { padding:clamp(58px,7vw,112px) 6%; }
 .service-layout,.work-inner { max-width:1320px; margin:auto; }
 .service-layout { display:grid; grid-template-columns:1fr 1fr; gap:7%; }
-.local-section h2 { margin:14px 0 0; font-size:clamp(40px,5.2vw,84px); line-height:1.02; letter-spacing:-.06em; }
+.local-section h2 { margin:14px 0 0; font-size:clamp(40px,5.2vw,84px); line-height:1.02; letter-spacing:-.04em; }
 .service-notes h3 { margin:0 0 10px; font-size:clamp(22px,2vw,30px); letter-spacing:-.035em; }
 .service-notes p { max-width:54ch; margin:0; color:#415369; line-height:1.6; }
 .service-notes h3:not(:first-child),.service-notes .assurance { border-top:1px solid #ccdbe4; margin-top:24px; padding-top:24px; }
@@ -93,10 +97,19 @@ figcaption { margin-top:14px; font-size:15px; font-weight:600; }
   .intro-copy { padding:132px 6% 30px; }
   .local-hero h1 { font-size:clamp(48px,12vw,78px); margin:16px 0; }
   .local-hero .hero-actions { margin:22px 0 18px; }
-  .opening-photo img { object-position:55% 58%; }
-  .opening-photo::after { background:linear-gradient(0deg,rgba(5,19,37,.96),rgba(5,19,37,.79) 48%,rgba(5,19,37,.12) 94%); }
+  .opening-photo img { inset:-16% auto auto -18%; width:136%; max-width:none; height:80%; object-position:center bottom; }
+  .opening-photo::after { background:linear-gradient(0deg,#10264d 36%,rgba(10,28,53,.89) 46%,rgba(7,22,44,.46) 59%,rgba(7,22,44,.04) 80%); }
   .service-layout { gap:30px; }
   .photo-pair { gap:32px; }
+}
+figcaption strong { font-size:clamp(18px,1.5vw,23px); }
+figcaption p { max-width:48ch; margin:7px 0 0; font-weight:400; color:#415369; line-height:1.5; }
+.local-contact-copy { margin-top:16px; max-width:34ch; }
+@media(max-width:760px) {
+  .local-contact-heading { font-size:clamp(34px,9.4vw,50px); }
+  .local-section h2 { margin-top:0; }
+  .local-section { padding-block:46px; }
+  .photo-pair { gap:36px; }
 }
 .service-link { text-decoration:underline; text-underline-offset:.18em; color:#153f65; }
 .photo-link { display:inline-flex; align-items:center; min-height:44px; }

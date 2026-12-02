@@ -2,14 +2,14 @@
 import IntroLogo from "./IntroLogo.astro";
 const {local = false} = Astro.props;
 ---
-<div id="intro" class="intro" hidden><div class="intro-logo"><IntroLogo /></div><span class="intro-caption">CRAFT & CONFIDENCE · ESTABLISHED 1989</span></div>
+<div id="intro" class="intro" data-local={local || undefined} hidden><div class="intro-logo"><IntroLogo /></div><span class="intro-caption">CRAFT & CONFIDENCE · ESTABLISHED 1989</span></div>
 <script is:inline>
   // Establish the first frame before the header and photos can paint.
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     const intro = document.getElementById('intro');
     let seen = false;
-    try { seen = sessionStorage.getItem('excel-intro-v2' + (location.pathname === '/' ? '' : location.pathname)) === 'seen'; } catch {}
-    intro.hidden = seen && new URLSearchParams(location.search).get('intro') !== 'replay';
+    try { seen = sessionStorage.getItem('excel-intro-v2') === 'seen'; } catch {}
+    intro.hidden = (seen || Boolean(location.hash)) && new URLSearchParams(location.search).get('intro') !== 'replay';
     if ('IntersectionObserver' in window) document.documentElement.classList.add('js-motion');
     window.excelMotionFallback = setTimeout(() => {
       intro.hidden = true;

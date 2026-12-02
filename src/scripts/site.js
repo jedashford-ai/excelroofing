@@ -1,5 +1,6 @@
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('#intro');
+const introSpeed = intro.hasAttribute('data-local') ? 1.65 : 1;
 const introAnimations = new Set();
 const introEvents = new AbortController();
 let introTimer;
@@ -17,11 +18,12 @@ function clearIntro() {
 }
 function animateIntro(element, frames, options) {
  const animation = element.animate(frames, {fill:'forwards', ...options});
+ animation.playbackRate = introSpeed;
  introAnimations.add(animation);
  return animation;
 }
 if (!intro.hidden && !reduced.matches) {
- try { sessionStorage.setItem('excel-intro-v2' + (location.pathname === '/' ? '' : location.pathname), 'seen'); } catch {}
+ try { sessionStorage.setItem('excel-intro-v2', 'seen'); } catch {}
  const logo = intro.querySelector('.intro-logo');
  const ease = 'cubic-bezier(.65,0,.35,1)';
  const roofs = [...logo.querySelectorAll('.intro-roof')].reverse();
@@ -74,7 +76,8 @@ if (!intro.hidden && !reduced.matches) {
    }
    setTimeout(typeCharacter, 90);
   }).catch(endIntro);
- },1750);
+ },1750 / introSpeed);
+ window.addEventListener('pointerdown',endIntro,{once:true,signal:introEvents.signal});
  window.addEventListener('keydown',endIntro,{once:true,signal:introEvents.signal});
  // A mobile browser toolbar changing height should not interrupt the drawing.
  const initialWidth = innerWidth;
