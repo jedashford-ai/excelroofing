@@ -27,7 +27,7 @@ const details = [
   <div class="local-opening">
     <section class="hero local-hero" aria-labelledby="local-heading">
       <div class="intro-copy">
-        <h1 id="local-heading" class="hero-title-line">Flat roofing<br/>in Lichfield<span>.</span></h1>
+        <h1 id="local-heading"><b class="headline-line">Flat roofing</b> <b class="headline-line">in Lichfield<span>.</span></b></h1>
         <p class="hero-copy">Garage, extension and commercial flat roof repairs and replacements.</p>
         <div class="hero-actions"><a class="button button-blue" href="tel:07973673255">Call Stuart</a><a class="photo-link" href={whatsappUrl}>Send roof photos on WhatsApp</a></div>
         <div class="local-credentials"><p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p><span>Based in Whittington.</span></div>
@@ -38,25 +38,29 @@ const details = [
   <section class="local-section" id="services">
     <div class="service-layout">
       <div class="reveal"><h2>Repair or replace<br/>a flat roof?</h2></div>
-      <div class="service-notes reveal">
-        <h3>Garage and extension roofs</h3>
-        <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement.</p>
-        <h3>Commercial flat roofing</h3>
-        <p>If you manage commercial premises in Lichfield, tell Stuart where the roof is leaking, how the building is used and when someone can provide access. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
-        <p class="assurance">Minimum 10 years workmanship guarantee.</p>
+      <div class="service-notes">
+        <div class="service-entry reveal">
+          <h3>Garage and extension roofs</h3>
+          <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement.</p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>Commercial flat roofing</h3>
+          <p>If you manage commercial premises in Lichfield, tell Stuart where the roof is leaking, how the building is used and when someone can provide access. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
+        </div>
+        <p class="assurance reveal">Minimum 10 years workmanship guarantee.</p>
       </div>
     </div>
   </section>
   <section class="local-section finishes" id="work"><div class="work-inner">
     <div class="reveal"><h2>A closer look at Stuart’s work.</h2></div>
     <div class="photo-pair">{details.map(d => <figure class="reveal">
-      <img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/>
+      <div class="detail-frame"><img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/></div>
       <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>
     </figure>)}</div>
   </div></section>
   <ContactSection whatsappUrl={whatsappUrl} compact>
     <Fragment slot="intro">
-      <h2 class="local-contact-heading">Speak to Stuart.</h2>
+      <h2 class="local-contact-heading reveal">Speak to Stuart.</h2>
       <p class="local-contact-copy">Based in Whittington, near Lichfield. Call about your roof, or WhatsApp a photo and your postcode.</p>
     </Fragment>
   </ContactSection>
@@ -84,7 +88,7 @@ const details = [
 .local-section h2 { margin:14px 0 0; font-size:clamp(40px,5.2vw,84px); line-height:1.02; letter-spacing:-.04em; }
 .service-notes h3 { margin:0 0 10px; font-size:clamp(22px,2vw,30px); letter-spacing:-.035em; }
 .service-notes p { max-width:54ch; margin:0; color:#415369; line-height:1.6; }
-.service-notes h3:not(:first-child),.service-notes .assurance { border-top:1px solid #ccdbe4; margin-top:24px; padding-top:24px; }
+.service-entry + .service-entry,.service-notes .assurance { position:relative; margin-top:24px; padding-top:24px; }
 .service-notes .assurance { color:#10264d; font-weight:700; }
 .finishes { background:#eff5f8; }
 .photo-pair { margin-top:clamp(26px,3.5vw,52px); display:grid; grid-template-columns:1.3fr 1fr; gap:clamp(24px,4vw,64px); align-items:end; }
@@ -113,7 +117,33 @@ figcaption p { max-width:48ch; margin:7px 0 0; font-weight:400; color:#415369; l
 }
 .service-link { text-decoration:underline; text-underline-offset:.18em; color:#153f65; }
 .photo-link { display:inline-flex; align-items:center; min-height:44px; }
+.headline-line { display:block; font-weight:inherit; }
+.detail-frame { overflow:hidden; }
+.service-entry + .service-entry::before,.assurance::before {
+  content:""; position:absolute; inset:0 0 auto; height:1px; background:#ccdbe4; transform-origin:left;
+}
 @media (prefers-reduced-motion:no-preference) {
+  .local-hero.hero-arriving .headline-line {
+    animation:headline-arrive 460ms cubic-bezier(.23,1,.32,1) 35ms backwards;
+  }
+  .local-hero.hero-arriving .headline-line + .headline-line { animation-delay:105ms; }
+  @keyframes headline-arrive {
+    from { opacity:0; transform:translateY(.23em); clip-path:inset(0 0 42%); }
+    to { opacity:1; transform:none; clip-path:inset(-10%); }
+  }
+  .service-entry.visible:not(.quick-reveal) > h3,
+  .local-contact-heading.visible:not(.quick-reveal) {
+    animation:heading-arrive 340ms cubic-bezier(.23,1,.32,1) backwards;
+  }
+  @keyframes heading-arrive { from { opacity:.25; transform:translateY(10px); } }
+  .service-entry.visible:not(.quick-reveal)::before, .assurance.visible:not(.quick-reveal)::before {
+    animation:rule-arrive 420ms cubic-bezier(.23,1,.32,1) backwards;
+  }
+  @keyframes rule-arrive { from { transform:scaleX(0); } }
+  figure.visible:not(.quick-reveal) .detail-frame img {
+    animation:detail-arrive 540ms cubic-bezier(.23,1,.32,1) backwards;
+  }
+  @keyframes detail-arrive { from { transform:translateY(2%) scale(1.05); } }
   .local-hero.hero-arriving .opening-photo img { animation:roof-settle 720ms cubic-bezier(.23,1,.32,1) both; }
   @keyframes roof-settle { from { transform:scale(1.035); } to { transform:scale(1); } }
   figure.visible:not(.quick-reveal) figcaption { animation:caption-in 260ms cubic-bezier(.23,1,.32,1) 65ms backwards; }
