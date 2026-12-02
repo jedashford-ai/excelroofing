@@ -10,8 +10,8 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi 
 const photo = (name: string, width: number) => `/images/flat-roofs/${name}-${width}.webp`;
 const sources = (name: string) => [480,800,1440].map(w => `${photo(name,w)} ${w}w`).join(', ');
 const details = [
-  {name:'roof-abutment', title:'Where the roof meets the wall', note:'The dark strip turns up against the brickwork. Tell Stuart if you’ve noticed damp on the other side of this wall.', alt:'Pale stone-covered flat roof with a dark upstand along a brick gable and a small roof vent.'},
-  {name:'side-passage', title:'The edge above a side passage', note:'Seen from above, the dark trim follows the edge of the roof. A photo from the passage below can help Stuart identify the spot.', alt:'Flat roof between two brick walls, with a raised dark edge above the passage entrance.'}
+  {name:'roof-abutment', title:'Where the roof meets the wall', note:'On this roof, the waterproofing turns up the brick wall at the junction. If you see damp indoors near a similar junction, a photo of the patch and a wider view from ground level give Stuart two useful reference points.', alt:'Pale stone-covered flat roof with a dark upstand along a brick gable and a small roof vent.'},
+  {name:'side-passage', title:'The edge above a side passage', note:'Seen from above, the dark trim follows the edge of the roof. If you see dripping here, note whether it comes from one point or along the edge. Send a photo taken from the passage below.', alt:'Flat roof between two brick walls, with a raised dark edge above the passage entrance.'}
 ];
 ---
 <!doctype html>
@@ -21,6 +21,12 @@ const details = [
   <link rel="canonical" href={canonical}/>{!import.meta.env.PUBLIC_INDEXABLE && <meta name="robots" content="noindex,nofollow"/>}
   <meta property="og:type" content="website"/><meta property="og:title" content={title}/><meta property="og:description" content={description}/><meta property="og:url" content={canonical}/><meta property="og:image" content={new URL(photo('brick-extension',1440),Astro.site)}/>
   <meta name="theme-color" content="#10264d"/><link rel="icon" href="/images/excel-initial.svg"/><link rel="stylesheet" href="/styles.css"/>
+  <script type="application/ld+json" set:html={JSON.stringify({
+    "@context": "https://schema.org", "@type": "Service",
+    name: "Flat roof repairs and replacements in Lichfield", url: canonical.href,
+    areaServed: { "@type": "City", name: "Lichfield" },
+    provider: { "@id": new URL("/#business", Astro.site).href }
+  })} />
 </head><body>
 <a class="skip" href="#main">Skip to content</a><SiteHeader local />
 <main id="main">
@@ -40,14 +46,15 @@ const details = [
       <div class="reveal"><h2>Repair or replace<br/>a flat roof?</h2></div>
       <div class="service-notes">
         <div class="service-entry reveal">
-          <h3>Garage and extension roofs</h3>
+          <h3>Can a leaking garage or extension roof be repaired?</h3>
           <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement.</p>
         </div>
         <div class="service-entry reveal">
           <h3>Commercial flat roofing</h3>
-          <p>If you manage commercial premises in Lichfield, tell Stuart where the roof is leaking, how the building is used and when someone can provide access. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
+          <p>Stuart repairs and replaces commercial flat roofs in Lichfield. If your premises are in use, tell him which rooms are affected, when the building is occupied and who can arrange access. He can discuss whether a visit is needed and how access or disruption would affect the work. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
         </div>
         <p class="assurance reveal">Minimum 10 years workmanship guarantee.</p>
+        <p>Ask Stuart which work the guarantee covers on your quote and how to contact him if a problem returns.</p>
       </div>
     </div>
   </section>

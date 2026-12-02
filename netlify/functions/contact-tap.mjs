@@ -5,8 +5,16 @@ export default async function recordContactTap(request) {
   if (request.headers.get('origin') !== new URL(request.url).origin) {
     return new Response(null, { status: 403 });
   }
-  const type = await request.text();
+  const body = await request.text();
+  // Older cached pages send only the contact type.
+  const fields = new URLSearchParams(body);
+  const type = fields.get('type') ?? body;
   if (!contactTypes.has(type)) return new Response(null, { status: 400 });
-  console.info(JSON.stringify({ event: 'contact_tap', type }));
+  const pageName = value => ['home', 'lichfield'].includes(value) ? value : 'unknown';
+  console.info(JSON.stringify({
+    event: 'contact_tap', type,
+    landingPage: pageName(fields.get('landingPage')),
+    contactPage: pageName(fields.get('contactPage'))
+  }));
   return new Response(null, { status: 204 });
 }
