@@ -1,5 +1,6 @@
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('#intro');
+const introSpeed = intro.hasAttribute('data-local') ? 1.65 : 1;
 const introAnimations = new Set();
 const introEvents = new AbortController();
 let introTimer;
@@ -17,6 +18,7 @@ function clearIntro() {
 }
 function animateIntro(element, frames, options) {
  const animation = element.animate(frames, {fill:'forwards', ...options});
+ animation.playbackRate = introSpeed;
  introAnimations.add(animation);
  return animation;
 }
@@ -74,7 +76,8 @@ if (!intro.hidden && !reduced.matches) {
    }
    setTimeout(typeCharacter, 90);
   }).catch(endIntro);
- },1750);
+ },1750 / introSpeed);
+ window.addEventListener('pointerdown',endIntro,{once:true,signal:introEvents.signal});
  window.addEventListener('keydown',endIntro,{once:true,signal:introEvents.signal});
  // A mobile browser toolbar changing height should not interrupt the drawing.
  const initialWidth = innerWidth;
@@ -283,6 +286,8 @@ reduced.addEventListener('change',()=>{if(reduced.matches){endIntro();document.d
 
 // Native horizontal scrolling preserves normal vertical touch scrolling.
 const projectGallery = document.querySelector('#project-grid');
+if (projectGallery) configureProjectGallery(projectGallery);
+function configureProjectGallery(projectGallery) {
 const projectCards = [...projectGallery.querySelectorAll('.project')];
 const galleryCounter = document.querySelector('.gallery-counter');
 const controls = document.querySelector('.gallery-controls');
@@ -335,6 +340,7 @@ for (const button of controls.querySelectorAll('button')) {
 }
 window.addEventListener('resize',updateProjectCounter);
 configureGallery();
+}
 
 document.addEventListener('click', event => {
  const link = event.target.closest?.('a[href]');
