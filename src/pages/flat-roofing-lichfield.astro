@@ -53,13 +53,13 @@ const details = [
           <h3>Commercial flat roofing</h3>
           <p>Stuart repairs and replaces commercial flat roofs in Lichfield. If your premises are in use, tell him which rooms are affected, when the building is occupied and who can arrange access. He can discuss whether a visit is needed and how access or disruption would affect the work. <a class="service-link" href={whatsappUrl}>Send Stuart photos on WhatsApp</a> before arranging a visit.</p>
         </div>
-        <p class="assurance reveal">Minimum 10 years workmanship guarantee.</p>
-        <p>Ask Stuart which work the guarantee covers on your quote and how to contact him if a problem returns.</p>
+        <p class="assurance reveal">Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+        <p>If you have a concern about completed work, call Stuart and let him know when the work was carried out and what you’ve noticed.</p>
       </div>
     </div>
   </section>
   <section class="local-section finishes" id="work"><div class="work-inner">
-    <div class="reveal"><h2>A closer look at Stuart’s work.</h2></div>
+    <div class="reveal"><h2>Flat roofs installed by Stuart.</h2></div>
     <div class="photo-pair">{details.map(d => <figure class="reveal">
       <div class="detail-frame"><img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/></div>
       <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>
