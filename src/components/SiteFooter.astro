@@ -7,4 +7,8 @@ const {local = false} = Astro.props;
 <style>
 .local-footer .footer-bottom { font-size:13px; line-height:1.5; }
 .local-footer .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
+@media(max-width:760px) {
+  .local-footer .footer-main nav { gap:0; }
+  .local-footer .footer-main nav a { display:inline-flex; align-items:center; min-height:44px; }
+}
 </style>
