@@ -22,3 +22,23 @@ status = 301
 from = "/contact-roofing-staffordshire.php"
 to = "/#contact"
 status = 301
+
+[[redirects]]
+from = "/m/"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/index.php"
+to = "/"
+status = 301
+
+[[redirects]]
+from = "/roofing-services-staffordshire.php"
+to = "/#services"
+status = 301
+
+[[redirects]]
+from = "/flat-roofing-gallery.php"
+to = "/#work"
+status = 301

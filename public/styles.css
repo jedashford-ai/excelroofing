@@ -434,3 +434,5 @@ body:has(dialog[open]) .floating-call{visibility:hidden}
 }
 :is(.project-grid,.gallery-controls button,.menu-toggle,.button,.direct-call):focus-visible { outline:3px solid #36769d; outline-offset:3px; box-shadow:0 0 0 3px white; }
 .gallery-digit { font-variant-numeric:tabular-nums; }
+
+.local-service-link { display:inline-block; margin-top:12px; color:#10264d; text-decoration:underline; text-underline-offset:4px; }
