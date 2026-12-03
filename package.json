@@ -8,6 +8,7 @@
     "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {
+    "@netlify/blobs": "10.7.11",
     "astro": "6.3.5"
   },
   "overrides": {
