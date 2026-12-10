@@ -26,7 +26,7 @@ const reviews = [
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
-      <p class="swipe-hint">Swipe to read more reviews</p>
+      <p class="swipe-hint">Swipe to read more reviews <span aria-hidden="true">→</span></p>
       <div class="quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
         {reviews.map(({ name, excerpt }) => (
           <figure class="reveal">
@@ -72,7 +72,8 @@ const reviews = [
   .swipe-hint { display:none; }
   .quotes:focus-visible { outline:2px solid #10264d; outline-offset:4px; }
   @media(max-width:700px) {
-    .swipe-hint { display:block; margin:24px 0 8px; color:#526071; font-size:14px; }
+    .swipe-hint span { font-size:22px; line-height:1; color:#10264d; }
+    .swipe-hint { display:flex; align-items:center; gap:8px; margin:24px 0 8px; color:#526071; font-size:14px; }
     .quotes {
       margin-top:0;
       grid-template-columns:none;
