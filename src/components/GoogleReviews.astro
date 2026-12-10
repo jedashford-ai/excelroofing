@@ -10,7 +10,9 @@ const source = 'https://www.google.com/maps/place/Excel+Roofing+Ltd/@52.6747643,
 const reviews = [
   { name: 'Daniel Cartwright', excerpt: 'Done an amazing job of our flat roof that needed replacing' },
   { name: 'Chris Venables', excerpt: 'A very smart and professional finish to the job.' },
-  { name: 'Mark Hirons', excerpt: 'Reliable, friendly and efficient service.' }
+  { name: 'Mark Hirons', excerpt: 'Reliable, friendly and efficient service.' },
+  { name: 'Steve Bird', excerpt: 'Replacement and repair of flat roofs above garage. Excellent job at a great price.' },
+  { name: 'Barbara Dyer', excerpt: 'Kept me informed throughout and very reliable, excellent standard of work.' }
 ];
 ---
 {variant === 'section' ? (
@@ -26,13 +28,22 @@ const reviews = [
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
-      <div class="quotes">
+      <div class="quotes" id="review-quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
         {reviews.map(({ name, excerpt }) => (
-          <figure>
+          <figure class="reveal">
             <blockquote>“{excerpt}”</blockquote>
             <figcaption>{name} <span>· Google review</span></figcaption>
           </figure>
         ))}
+      </div>
+      <div class="review-controls" hidden>
+        <button type="button" aria-controls="review-quotes" aria-label="Previous review" aria-disabled="true" data-review-step="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>
+        </button>
+        <span class="review-position" aria-live="polite" aria-atomic="true">1 of {reviews.length}</span>
+        <button type="button" aria-controls="review-quotes" aria-label="Next review" data-review-step="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -42,6 +53,40 @@ const reviews = [
     <span>Rated {score}/5 on Google</span>
   </a>
 )}
+<script>
+  const track = document.querySelector<HTMLElement>('#review-quotes');
+  const controls = document.querySelector<HTMLElement>('.review-controls');
+  const position = controls?.querySelector('.review-position');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-review-step="-1"]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-review-step="1"]');
+  const cards = track?.querySelectorAll('figure');
+
+  if (track && controls && position && previous && next && cards && cards.length > 1) {
+    let current = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const updatePosition = () => {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      current = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+      const label = `${current + 1} of ${cards.length}`;
+      if (position.textContent !== label) position.textContent = label;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === cards.length - 1));
+    };
+
+    const go = (direction: number) => {
+      const card = cards[current + direction];
+      if (!card) return;
+      track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    previous.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', updatePosition, { passive: true });
+    new ResizeObserver(updatePosition).observe(track);
+    controls.hidden = false;
+  }
+</script>
 <style>
   .review-summary { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 9px; min-height:44px; color:white; font-size:14px; line-height:1.35; font-weight:600; text-underline-offset:4px; }
   .review-summary .stars { color:#ffda7b; }
@@ -64,5 +109,39 @@ const reviews = [
   .quotes blockquote { margin:0; max-width:30ch; font-size:clamp(18px,1.6vw,24px); line-height:1.42; }
   .quotes figcaption { margin-top:12px; font-size:14px; font-weight:600; }
   .quotes figcaption span { font-weight:400; }
-  @media(max-width:700px) { .quotes { grid-template-columns:1fr; } }
+  @media(min-width:701px) and (prefers-reduced-motion:no-preference) {
+    .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(2) { transition-delay:65ms; }
+    .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(3) { transition-delay:130ms; }
+  }
+  @media(min-width:701px) {
+    .quotes figure:nth-child(n+4) { display:none; }
+  }
+  .review-controls { display:none; }
+  .quotes:focus-visible { outline:2px solid #10264d; outline-offset:4px; }
+  @media(max-width:700px) {
+    .review-controls:not([hidden]) { display:flex; align-items:center; justify-content:flex-start; gap:12px; margin-top:8px; }
+    .review-controls button { position:relative; display:grid; place-items:center; width:44px; height:44px; padding:0; border:0; border-radius:50%; background:transparent; color:#10264d; cursor:pointer; }
+    .review-controls button::before { content:""; position:absolute; inset:4px; border:1px solid #bcc9d3; border-radius:50%; pointer-events:none; }
+    .review-controls button[aria-disabled="true"] { color:#657489; cursor:default; }
+    .review-controls button:focus-visible { outline:2px solid #10264d; outline-offset:2px; }
+    .review-controls svg { width:16px; height:16px; }
+    .review-position { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+    .quotes {
+      grid-template-columns:none;
+      grid-auto-flow:column;
+      grid-auto-columns:82%;
+      gap:16px;
+      overflow-x:auto;
+      overscroll-behavior-x:contain;
+      scroll-snap-type:x mandatory;
+      padding-bottom:12px;
+    }
+    .quotes figure {
+      scroll-snap-align:start;
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+    .quotes figure:last-child { scroll-snap-align:end; }
+  }
 </style>

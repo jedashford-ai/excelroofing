@@ -19,3 +19,13 @@ import GoogleReviews from "../components/GoogleReviews.astro";
   <a class="button button-navy" href="/">Back to the website</a>
   <GoogleReviews variant="privacy" />
 </main></body></html>
+
+<style>
+  .simple-page > a:first-child { display:inline-block; margin-bottom:clamp(20px,3vw,36px); }
+  .simple-page p { max-width:65ch; line-height:1.65; }
+  .simple-page p a { color:#174c70; text-decoration:underline; text-underline-offset:.16em; }
+  @media(max-width:600px) {
+    .simple-page { padding-block:32px; }
+    .simple-page h1 { margin-bottom:20px; }
+  }
+</style>
