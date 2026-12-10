@@ -1,6 +1,6 @@
 ---
 import CityPage from "../components/CityPage.astro";
-const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi Stuart, I'd like advice on a flat roof in Lichfield.");
+const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Lichfield.");
 const photo = (name: string, width: number) => `/images/flat-roofs/${name}-${width}.webp`;
 const sources = (name: string) => [480,800,1440].map(w => `${photo(name,w)} ${w}w`).join(', ');
 const details = [
@@ -10,10 +10,11 @@ const details = [
 ---
 <CityPage
   city="Lichfield"
-  title="Flat Roofing in Lichfield – Repairs &amp; Replacements | Excel Roofing"
-  description="Flat roof repairs and replacements in Lichfield. See Stuart’s work at a local dental surgery and an April 2021 replacement. Call Excel Roofing in Whittington."
+  title="Flat Roofing in Lichfield – Installation &amp; Repairs | Excel Roofing"
+  description="Flat roof installations, replacements and repairs in Lichfield. See Stuart’s work at a local dental surgery and an April 2021 replacement. Call Excel Roofing in Whittington."
   path="/flat-roofing-lichfield/"
-  heroText="Garage, extension and commercial flat roof repairs and replacements."
+  heroText="New flat roofs and replacements for garages, extensions and business premises in Lichfield."
+  localIntroduction="Stuart runs Excel Roofing from Whittington, just outside Lichfield. He installs built-up felt roofs on homes and business premises. When you call about a new roof, you speak directly to the person who will lay it."
   image="/images/overview.jpg"
   imageAlt="The finished Lichfield flat roof in April 2021, with light stone chippings and dark mineral edges."
   imageWidth={1100}
@@ -33,7 +34,7 @@ const details = [
           <p>Stuart’s local commercial work includes <a class="service-link" href="#work">a flat roof at a Lichfield dental surgery</a>. If your premises are in use, tell him which rooms are affected, when the building is occupied and who can arrange access. He can talk through a visit and how the work might affect your opening hours. <a class="service-link" href="/commercial-flat-roofing/">Commercial flat roofing and contract enquiries</a>.</p>
         </div>
         <p class="assurance reveal">Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
-        <p>Some flat roofs Stuart has worked on have lasted well over 30 years. If you’re choosing a new covering, <a class="service-link" href="/felt-vs-rubber-flat-roofs/">compare his built-up felt system with EPDM rubber</a>.</p>
+        <p>If you’re choosing a new covering, <a class="service-link" href="/felt-vs-rubber-flat-roofs/">compare his built-up felt system with EPDM rubber</a>.</p>
         <p>If you have a concern about completed work, call Stuart and let him know when the work was carried out and what you’ve noticed.</p>
       </div>
     </div>
@@ -49,11 +50,11 @@ const details = [
       </div>
       <div class="photo-pair surgery-photos">
         <figure class="reveal">
-          <div class="detail-frame"><img src="/images/projects/surgery-edge-1200.webp" srcset="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w" sizes="(max-width:760px) 88vw, (min-width:1228px) 655px, 54vw" width="1200" height="900" alt="Black mineral-finished edge above the fascia and gutter at the dental surgery." loading="lazy" decoding="async"/></div>
+          <div class="detail-frame"><img src="/images/projects/surgery-edge-1200.webp" srcset="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w" sizes="(max-width:760px) 88vw, (min-width:1364px) 575px, 42vw" width="1200" height="900" alt="Black mineral-finished edge above the fascia and gutter at the dental surgery." loading="lazy" decoding="async"/></div>
           <figcaption><strong>The gutter edge</strong></figcaption>
         </figure>
-        <figure class="portrait reveal">
-          <div class="detail-frame"><img src="/images/projects/surgery-overview-600.webp" srcset="/images/projects/surgery-overview-600.webp 600w, /images/projects/surgery-overview-1200.webp 1200w" sizes="(max-width:374px) 88vw, (max-width:760px) 330px, (min-width:1228px) 365px, 30vw" width="600" height="800" alt="Stone-covered roof of the Lichfield surgery, seen from above between adjoining buildings." loading="lazy" decoding="async"/></div>
+        <figure class="reveal">
+          <div class="detail-frame"><img src="/images/projects/surgery-overview-600.webp" srcset="/images/projects/surgery-overview-600.webp 600w, /images/projects/surgery-overview-1200.webp 1200w" sizes="(max-width:760px) 88vw, (min-width:1364px) 575px, 42vw" width="600" height="400" alt="Stone-covered roof of the Lichfield surgery, seen from above between adjoining buildings." loading="lazy" decoding="async"/></div>
           <figcaption><strong>The finished roof from above</strong></figcaption>
         </figure>
       </div>

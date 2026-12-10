@@ -3,14 +3,16 @@ import CityPage from "../components/CityPage.astro";
 
 const heroImage = "/images/flat-roofs/brick-extension";
 const imageSources = [480, 800, 1440].map(width => `${heroImage}-${width}.webp ${width}w`).join(", ");
-const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like advice on a flat roof or fascia in Tamworth. My postcode is ");
+const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Tamworth. My postcode is ");
 ---
 <CityPage
   city="Tamworth"
-  title="Flat Roof &amp; Fascia Repairs in Tamworth | Excel Roofing"
-  description="Stuart repairs flat roofs and fascias in Tamworth from his base in Whittington. Send photos of a leaking roof edge or damaged fascia and discuss a visit."
+  title="Flat Roof Installation &amp; Repairs in Tamworth | Excel Roofing"
+  description="Stuart installs and replaces built-up felt roofs on garages and extensions in Tamworth. Discuss your new roof, a leak or a repair with Excel Roofing in Whittington."
   path="/flat-roofing-tamworth/"
-  heroText="Flat roof and fascia repairs for Tamworth homes. The roof pictured is a rear extension in Sutton Coldfield."
+  heroText="Flat roof installations and replacements for garages and extensions in Tamworth."
+  photoCaption="Rear extension, Sutton Coldfield"
+  localIntroduction="From his base in Whittington, Stuart installs built-up felt roofs for homeowners in Tamworth. He looks at the deck, where rain will drain and how the edges will meet the gutter before talking you through the work."
   image={heroImage + "-1440.webp"}
   imageAlt="Completed extension roof with dark edge trim on a brick house in Sutton Coldfield."
   imageWidth={1478}
@@ -21,13 +23,13 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
   <section class="local-section" id="services" aria-labelledby="tamworth-edge">
     <div class="service-layout">
       <div class="reveal">
-        <h2 id="tamworth-edge">Water dripping behind the gutter?</h2>
-        <p class="city-proof">The fascia is the board you see just below the roof edge. If it’s coming loose, or you can see a damp streak down the wall, Stuart can check the board, gutter and felt edge together.</p>
+        <h2 id="tamworth-edge">A new flat roof for your garage or extension.</h2>
+        <p class="city-proof">Stuart builds the waterproof covering in layers, then finishes it with limestone chippings and mineral edges. <a class="service-link" href="/#installation">See how he installs a felt roof in three stages</a>.</p>
       </div>
       <div class="service-notes">
         <div class="service-entry reveal">
-          <h3>What photos should I send?</h3>
-          <p>From ground level, take one photo of the whole gutter line and a closer view of the damaged section. If water is coming indoors, include the damp patch. Send your Tamworth postcode and say where you first noticed the drip.</p>
+          <h3>What should I send for a quote?</h3>
+          <p>Send your Tamworth postcode and a photo of the garage or extension taken from ground level. For a new extension, a drawing or approximate dimensions can help Stuart discuss what you need.</p>
           <p><a class="service-link" href={whatsappUrl}>Send Stuart the photos on WhatsApp</a></p>
         </div>
         <div class="service-entry reveal">
@@ -35,8 +37,8 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
           <p>If the damage is confined to one edge and the surrounding felt and deck are sound, a local repair may be enough. Stuart can inspect the roof and explain which parts need work. <a class="service-link" href="/flat-roof-repairs/">See how he assesses a flat roof repair</a>.</p>
         </div>
         <div class="service-entry reveal">
-          <h3>What does Stuart use for a new roof?</h3>
-          <p>Stuart lays built-up felt with a limestone chipping finish and mineral edges. Some of the flat roofs he has worked on have lasted well over 30 years. <a class="service-link" href="/felt-vs-rubber-flat-roofs/">Compare his felt system with EPDM rubber</a>.</p>
+          <h3>What if the fascia is damaged?</h3>
+          <p>The fascia is the board just below the roof edge. If it’s coming loose or water drips behind the gutter, Stuart can check the board and adjoining felt when he looks at the roof.</p>
         </div>
       </div>
     </div>

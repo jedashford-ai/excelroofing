@@ -4,12 +4,11 @@ interface Props {
 }
 const { variant = 'section' } = Astro.props;
 const score = '5.0';
-const count = 7;
 const date = '2026-12-10';
 const dateLabel = '10 December 2026';
 const source = 'https://www.google.com/maps/place/Excel+Roofing+Ltd/@52.6747643,-1.7584534,17z/data=!4m8!3m7!1s0x4870a83a4b552995:0xe05e0e531a76755!8m2!3d52.6747643!4d-1.7584534!9m1!1b1!16s%2Fg%2F1tltltjj';
 const reviews = [
-  { name: 'Steve Bird', excerpt: 'Replacement and repair of flat roofs above garage.' },
+  { name: 'Daniel Cartwright', excerpt: 'Done an amazing job of our flat roof that needed replacing' },
   { name: 'Chris Venables', excerpt: 'A very smart and professional finish to the job.' },
   { name: 'Mark Hirons', excerpt: 'Reliable, friendly and efficient service.' }
 ];
@@ -21,10 +20,9 @@ const reviews = [
         <div>
           <h2 id="reviews-title">Google reviews</h2>
           <p class="score"><strong>{score}<small>/5</small></strong> <span class="stars" aria-hidden="true">★★★★★</span></p>
-          <p>From {count} reviews of Excel Roofing Ltd.</p>
         </div>
         <div class="review-source">
-          <a href={source}>Read all {count} reviews on Google <span aria-hidden="true">↗</span></a>
+          <a href={source}>See all reviews on Google</a>
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
@@ -41,7 +39,7 @@ const reviews = [
 ) : (
   <a class:list={['review-summary', { 'review-privacy': variant === 'privacy' }]} href={variant === 'hero' ? '#customer-reviews' : source}>
     <span class="stars" aria-hidden="true">★★★★★</span>
-    <span>{score}/5 from {count} Google reviews</span>
+    <span>Rated {score}/5 on Google</span>
   </a>
 )}
 <style>

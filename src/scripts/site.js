@@ -93,7 +93,9 @@ const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
-const sections = sectionLinks.map(link => ({link, section: document.querySelector(link.hash)}));
+const sections = sectionLinks
+ .map(link => ({link, section: document.querySelector(link.hash)}))
+ .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 const contact = document.querySelector('#contact');
 const desktop = matchMedia('(min-width: 761px)');
 const brand = siteHeader.querySelector('.brand');

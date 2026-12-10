@@ -36,25 +36,22 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
     <a class="skip" href="#main">Skip to content</a>
     <SiteHeader local secondary />
     <main id="main" class="roof-guide">
-      <div class="guide-opening">
-        <section class:list={['hero', 'guide-hero', kind]} aria-labelledby="guide-title">
-          <div class="guide-hero-copy">
-            <p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p>
-            <h1 id="guide-title">{heading}</h1>
-            <p class="guide-intro">{introduction}</p>
-            <div class="guide-actions">
-              <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
-              <a class="guide-jump" href={jump}>{jumpText}</a>
-            </div>
-            <GoogleReviews variant="hero" />
+      <section class:list={['hero', 'guide-hero', kind]} aria-labelledby="guide-title">
+        <img class="guide-photo" src={image} srcset={imageSet} sizes={imageSet && '(max-width:760px) max(100vw, 90svh), 100vw'}
+          alt={imageAlt} width="1200" height="900" fetchpriority="high" />
+        <div class="guide-hero-copy">
+          <p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p>
+          <h1 id="guide-title">{heading}</h1>
+          <p class="guide-intro">{introduction}</p>
+          <div class="guide-actions">
+            <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
+            <a class="guide-jump" href={jump}>{jumpText}</a>
           </div>
-          <div class="guide-hero-photo">
-            <img src={image} srcset={imageSet} sizes={imageSet && '(max-width:760px) 100vw, 48vw'}
-              alt={imageAlt} width="1200" height="900" fetchpriority="high" />
-          </div>
-        </section>
-      </div>
+          <GoogleReviews variant="hero" />
+        </div>
+      </section>
       <slot />
+      <GoogleReviews />
       <ContactSection local eyebrow={contactLabel} whatsappUrl={whatsappUrl} />
     </main>
     <SiteFooter local secondary />
@@ -63,31 +60,43 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
 </html>
 <style>
   .guide-hero.hero {
-    display:grid; grid-template-columns:1.08fr 1fr; align-items:stretch; height:auto; min-height:0;
-    max-height:none; background:#10264d;
+    display:grid; align-items:center; isolation:isolate; height:auto; min-height:clamp(470px,67svh,700px); max-height:none;
+    padding:clamp(46px,6.5vw,96px) max(6vw,calc((100vw - 1350px)/2));
   }
-  .guide-hero-copy { align-self:center; padding:clamp(48px,6.7vw,108px) clamp(24px,5vw,84px) clamp(48px,6.7vw,108px) max(6vw,calc((100vw - 1350px)/2)); }
+  .guide-photo, .guide-hero::before { position:absolute; inset:0; width:100%; height:100%; }
+  .guide-photo { z-index:-2; object-fit:cover; object-position:50% 52%; }
+  .guide-hero::before {
+    content:""; z-index:-1; pointer-events:none;
+    background:linear-gradient(90deg,rgba(8,26,47,.94) 0%,rgba(8,26,47,.84) 30%,rgba(8,26,47,.54) 51%,rgba(8,26,47,.09) 82%);
+  }
+  .guide-hero-copy { max-width:36rem; }
   .guide-hero .hero-established { display:table; color:#bfdfef; font-size:15px; line-height:1.4; margin-bottom:20px; }
   .guide-hero h1 { max-width:12ch; color:white; font-size:clamp(50px,5.5vw,94px); letter-spacing:-.052em; line-height:.99; text-wrap:balance; }
   .guide-intro { max-width:43ch; margin-top:23px; font-size:clamp(17px,1.4vw,22px); line-height:1.5; color:#e2edf4; }
   .guide-actions { display:flex; flex-wrap:wrap; align-items:center; gap:8px 26px; margin-top:28px; }
   .guide-jump { display:inline-flex; align-items:center; min-height:44px; color:white; text-decoration:underline; text-underline-offset:5px; font-size:15px; }
-  .guide-hero-photo { position:relative; overflow:hidden; min-width:0; }
-  .guide-hero-photo img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+  .commercial .guide-photo { object-position:center 30%; }
+  .repairs .guide-photo { object-position:center 40%; }
+  @media (min-width:761px) and (max-width:1000px) {
+    .guide-hero::before {
+      background:linear-gradient(90deg,rgba(8,26,47,.94),rgba(8,26,47,.76) 54%,rgba(8,26,47,.12) 90%);
+    }
+  }
   @media (max-width:760px) {
-    .guide-hero.hero { grid-template-columns:1fr; }
-    .guide-hero-copy { padding:34px 6% 30px; }
+    .guide-hero.hero { align-items:end; min-height:clamp(470px,70svh,630px); padding:clamp(128px,23svh,180px) 6% 26px; }
+    .guide-hero::before {
+      background:linear-gradient(0deg,rgba(8,26,47,.94) 0%,rgba(8,26,47,.79) 41%,rgba(8,26,47,.64) 64%,rgba(8,26,47,.07) 95%);
+    }
+    .commercial .guide-photo { object-position:62% 45%; }
+    .guide-hero-copy { width:100%; }
     .guide-hero .hero-established { margin-bottom:14px; }
     .guide-hero h1 { font-size:clamp(45px,10.8vw,70px); max-width:14ch; }
     .guide-intro { margin-top:18px; }
     .guide-actions { gap:6px 18px; margin-top:16px; }
     .guide-actions .button { width:auto; min-width:108px; min-height:46px; padding:13px 21px; }
-    .guide-hero-photo { aspect-ratio:2.3; max-height:280px; }
-    .repairs .guide-hero-photo { aspect-ratio:1.95; }
-    .repairs .guide-hero-photo img { object-position:center 30%; }
   }
   @media (prefers-reduced-motion:no-preference) {
-    .guide-hero.hero-arriving .guide-hero-photo img { animation:guide-image-settle 620ms cubic-bezier(.23,1,.32,1) both; }
+    .guide-hero.hero-arriving .guide-photo { animation:guide-image-settle 620ms cubic-bezier(.23,1,.32,1) both; }
     @keyframes guide-image-settle { from {transform:scale(1.035)} }
     .guide-actions .button:active { transform:scale(.98); }
   }
