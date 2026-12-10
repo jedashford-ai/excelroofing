@@ -45,8 +45,8 @@ const stages = [
       ))}
     </ol>
     <div class="stage-controls" hidden>
-      <button type="button" aria-controls="installation-stages" aria-label="Previous installation step" disabled>‹</button>
-      <button type="button" aria-controls="installation-stages" aria-label="Next installation step">›</button>
+      <button type="button" aria-controls="installation-stages" aria-label="Previous installation step" disabled></button>
+      <button type="button" aria-controls="installation-stages" aria-label="Next installation step"></button>
     </div>
     <a class="comparison-link" href="/felt-vs-rubber-flat-roofs/">Compare built-up felt and rubber roofing</a>
   </div>
@@ -169,7 +169,6 @@ const stages = [
       border-radius: 50%;
       background: transparent;
       color: #c9ebfc;
-      font: 26px/1 system-ui, sans-serif;
       cursor: pointer;
     }
     .stage-controls button::before {
@@ -180,6 +179,14 @@ const stages = [
       border-radius: 50%;
       pointer-events: none;
     }
+    .stage-controls button::after {
+      content: "";
+      width: 8px;
+      height: 12px;
+      background: currentColor;
+      clip-path: polygon(0 0, 30% 0, 100% 50%, 30% 100%, 0 100%, 70% 50%);
+    }
+    .stage-controls button:first-child::after { transform: scaleX(-1); }
     .stage-controls button:disabled { opacity: .45; cursor: default; }
     .stage-controls button:focus-visible { outline: 2px solid #c9ebfc; outline-offset: 2px; }
     figure img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
