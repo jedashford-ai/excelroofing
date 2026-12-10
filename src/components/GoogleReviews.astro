@@ -1,0 +1,70 @@
+---
+interface Props {
+  variant?: 'section' | 'hero' | 'privacy';
+}
+const { variant = 'section' } = Astro.props;
+const score = '5.0';
+const count = 7;
+const date = '2026-12-10';
+const dateLabel = '10 December 2026';
+const source = 'https://www.google.com/maps/place/Excel+Roofing+Ltd/@52.6747643,-1.7584534,17z/data=!4m8!3m7!1s0x4870a83a4b552995:0xe05e0e531a76755!8m2!3d52.6747643!4d-1.7584534!9m1!1b1!16s%2Fg%2F1tltltjj';
+const reviews = [
+  { name: 'Steve Bird', excerpt: 'Replacement and repair of flat roofs above garage.' },
+  { name: 'Chris Venables', excerpt: 'A very smart and professional finish to the job.' },
+  { name: 'Mark Hirons', excerpt: 'Reliable, friendly and efficient service.' }
+];
+---
+{variant === 'section' ? (
+  <section class="reviews" id="customer-reviews" aria-labelledby="reviews-title">
+    <div class="reviews-inner">
+      <div class="review-heading">
+        <div>
+          <h2 id="reviews-title">Google reviews</h2>
+          <p class="score"><strong>{score}<small>/5</small></strong> <span class="stars" aria-hidden="true">★★★★★</span></p>
+          <p>From {count} reviews of Excel Roofing Ltd.</p>
+        </div>
+        <div class="review-source">
+          <a href={source}>Read all {count} reviews on Google <span aria-hidden="true">↗</span></a>
+          <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
+        </div>
+      </div>
+      <div class="quotes">
+        {reviews.map(({ name, excerpt }) => (
+          <figure>
+            <blockquote>“{excerpt}”</blockquote>
+            <figcaption>{name} <span>· Google review</span></figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+) : (
+  <a class:list={['review-summary', { 'review-privacy': variant === 'privacy' }]} href={variant === 'hero' ? '#customer-reviews' : source}>
+    <span class="stars" aria-hidden="true">★★★★★</span>
+    <span>{score}/5 from {count} Google reviews</span>
+  </a>
+)}
+<style>
+  .review-summary { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 9px; min-height:44px; color:white; font-size:14px; line-height:1.35; font-weight:600; text-underline-offset:4px; }
+  .review-summary .stars { color:#ffda7b; }
+  .review-summary span:last-child { text-decoration:underline; }
+  .review-privacy { color:#10264d; display:flex; width:fit-content; margin-top:22px; }
+  .review-privacy .stars,.score .stars { color:#865509; }
+  .reviews { color:#10264d; background:#faf9f5; padding:clamp(44px,6vw,90px) 6%; position:relative; }
+  .reviews-inner { max-width:1260px; margin:auto; }
+  .review-heading { display:flex; align-items:flex-end; justify-content:space-between; flex-wrap:wrap; gap:12px 28px; }
+  .review-heading h2 { font-size:clamp(32px,4vw,60px); letter-spacing:-.045em; line-height:1.06; }
+  .score { display:flex; align-items:center; gap:12px; margin:16px 0 4px; }
+  .score strong { font-size:28px; line-height:1; }
+  .score small { font-size:16px; }
+  .stars { letter-spacing:.06em; font-family:system-ui,sans-serif; }
+  .review-source { display:grid; gap:3px; }
+  .review-source a { display:inline-flex; align-items:center; gap:8px; min-height:44px; text-decoration:underline; text-underline-offset:4px; font-weight:600; }
+  .review-source small,.quotes figcaption span { color:#526071; }
+  .quotes { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(20px,4vw,65px); margin-top:clamp(24px,3.4vw,48px); }
+  .quotes figure { margin:0; border-top:1px solid #c8d1d8; padding-top:18px; }
+  .quotes blockquote { margin:0; max-width:30ch; font-size:clamp(18px,1.6vw,24px); line-height:1.42; }
+  .quotes figcaption { margin-top:12px; font-size:14px; font-weight:600; }
+  .quotes figcaption span { font-weight:400; }
+  @media(max-width:700px) { .quotes { grid-template-columns:1fr; } }
+</style>

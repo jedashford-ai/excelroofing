@@ -1,6 +1,8 @@
 ---
+import GoogleReviews from "./GoogleReviews.astro";
 const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
 ---
+<GoogleReviews />
 <section class:list={["contact section", { "local-contact": local }]} id="contact">
   <div class="contact-copy">
     <p class="eyebrow">{eyebrow ?? (local ? `Flat roofing in ${area}` : "Start with a conversation")}</p>

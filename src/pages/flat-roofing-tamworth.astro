@@ -1,0 +1,72 @@
+---
+import CityPage from "../components/CityPage.astro";
+
+const heroImage = "/images/flat-roofs/brick-extension";
+const imageSources = [480, 800, 1440].map(width => `${heroImage}-${width}.webp ${width}w`).join(", ");
+const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like advice on a flat roof or fascia in Tamworth. My postcode is ");
+---
+<CityPage
+  city="Tamworth"
+  title="Flat Roof &amp; Fascia Repairs in Tamworth | Excel Roofing"
+  description="Stuart repairs flat roofs and fascias in Tamworth from his base in Whittington. Send photos of a leaking roof edge or damaged fascia and discuss a visit."
+  path="/flat-roofing-tamworth/"
+  heroText="Flat roof and fascia repairs for Tamworth homes. The roof pictured is a rear extension in Sutton Coldfield."
+  image={heroImage + "-1440.webp"}
+  imageAlt="Completed extension roof with dark edge trim on a brick house in Sutton Coldfield."
+  imageWidth={1478}
+  imageHeight={1064}
+  {imageSources}
+  {whatsappUrl}
+>
+  <section class="local-section" id="services" aria-labelledby="tamworth-edge">
+    <div class="service-layout">
+      <div class="reveal">
+        <h2 id="tamworth-edge">Water dripping behind the gutter?</h2>
+        <p class="city-proof">The fascia is the board you see just below the roof edge. If it’s coming loose, or you can see a damp streak down the wall, Stuart can check the board, gutter and felt edge together.</p>
+      </div>
+      <div class="service-notes">
+        <div class="service-entry reveal">
+          <h3>What photos should I send?</h3>
+          <p>From ground level, take one photo of the whole gutter line and a closer view of the damaged section. If water is coming indoors, include the damp patch. Send your Tamworth postcode and say where you first noticed the drip.</p>
+          <p><a class="service-link" href={whatsappUrl}>Send Stuart the photos on WhatsApp</a></p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>Will the roof need replacing?</h3>
+          <p>If the damage is confined to one edge and the surrounding felt and deck are sound, a local repair may be enough. Stuart can inspect the roof and explain which parts need work. <a class="service-link" href="/flat-roof-repairs/">See how he assesses a flat roof repair</a>.</p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>What does Stuart use for a new roof?</h3>
+          <p>Stuart lays built-up felt with a limestone chipping finish and mineral edges. Some of the flat roofs he has worked on have lasted well over 30 years. <a class="service-link" href="/felt-vs-rubber-flat-roofs/">Compare his felt system with EPDM rubber</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="local-section finishes" id="work" aria-labelledby="edge-example">
+    <div class="work-inner edge-example">
+      <figure class="reveal">
+        <div class="detail-frame">
+          <img src="/images/projects/surgery-edge-1200.webp"
+            srcset="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w"
+            sizes="(max-width:760px) 88vw, (min-width:1500px) 726px, 49vw"
+            width="1200" height="900" loading="lazy" decoding="async"
+            alt="The dark felt turns over the fascia at the corner above the gutter and downpipe." />
+        </div>
+        <figcaption>Lichfield dental surgery, <time datetime="2020-04-08">8 April 2020</time>.</figcaption>
+      </figure>
+      <div class="reveal">
+        <h2 id="edge-example">Where the felt meets the fascia.</h2>
+        <p>On this dental surgery in Lichfield, you can see three separate parts of the roof edge. The textured strip at the top is the mineral felt. The smooth board immediately below is the fascia, with the gutter running in front of it.</p>
+        <p><a class="service-link" href="/flat-roofing-lichfield/#work">See the full surgery roof in Lichfield</a></p>
+      </div>
+    </div>
+  </section>
+</CityPage>
+
+<style>
+  .edge-example { display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(0, .9fr); align-items:center; gap:clamp(32px, 6vw, 88px); }
+  .edge-example h2 { max-width:13ch; margin:0; }
+  .edge-example p { max-width:44ch; margin:16px 0 0; color:#415369; line-height:1.6; }
+  @media (max-width:760px) {
+    .edge-example { grid-template-columns:1fr; gap:22px; }
+  }
+</style>
