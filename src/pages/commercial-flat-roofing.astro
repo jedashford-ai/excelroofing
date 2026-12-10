@@ -3,13 +3,13 @@ import RoofGuide from '../layouts/RoofGuide.astro';
 
 const message = 'Hi Stuart, I’d like to discuss a commercial flat roof. The site postcode is ';
 const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(message);
-const projectImage = '/images/projects/surgery-overview';
+const projectImage = '/images/projects/surgery-overview-landscape';
 ---
 <RoofGuide
-  title="Commercial Flat Roofing in Lichfield & Staffordshire | Excel Roofing"
-  description="Flat roof installations, replacements and repairs for business premises near Lichfield. See Stuart’s dental surgery project and discuss a commercial roofing quote."
-  heading="Commercial flat roofing" kind="commercial"
-  introduction="Stuart installs built-up felt roofs for businesses around Lichfield. Speak to him about a new roof, a repair or a quote for a building you manage."
+  title="Commercial Flat Roofing in Staffordshire | Excel Roofing"
+  description="Flat roof installations, replacements and repairs for business premises across Staffordshire. See Stuart’s Lichfield dental surgery project and discuss a commercial roofing quote."
+  heading="Commercial flat roofing in Staffordshire" kind="commercial"
+  introduction="Based in Whittington, Stuart installs built-up felt roofs for businesses across Staffordshire. Speak to him about a new roof, a repair or a quote for a building you manage."
   image="/images/projects/surgery-edge-1200.webp"
   imageSet="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w"
   imageAlt="Finished mineral felt edge and gutter at a dental surgery in Lichfield."
@@ -18,7 +18,7 @@ const projectImage = '/images/projects/surgery-overview';
   schema={{
     '@type': 'Service', name: 'Commercial flat roofing', serviceType: 'Commercial flat roof installations, repairs and replacements',
     provider: { '@id': new URL('/#business', Astro.site).href },
-    areaServed: ['Lichfield', 'Staffordshire', 'Sutton Coldfield', 'Tamworth']
+    areaServed: ['Staffordshire', 'Lichfield', 'Sutton Coldfield', 'Tamworth']
   }}
 >
   <section class="guide-section commercial-case" id="dental-surgery" aria-labelledby="surgery-heading">
@@ -31,7 +31,7 @@ const projectImage = '/images/projects/surgery-overview';
       </div>
       <figure class="case-photo reveal">
         <img src={projectImage + '-600.webp'} srcset={projectImage + '-600.webp 600w, ' + projectImage + '-1200.webp 1200w'}
-          sizes="(max-width:760px) 88vw, (min-width:1432px) 665px, 46vw"
+          sizes="(max-width:760px) 88vw, (min-width:1432px) 730px, 50vw"
           width="600" height="400" alt="The long, stone-covered surgery roof with dark perimeter edging between the adjoining buildings." loading="lazy" decoding="async" />
         <figcaption>Looking along the finished surgery roof.</figcaption>
       </figure>
@@ -68,7 +68,7 @@ const projectImage = '/images/projects/surgery-overview';
 </RoofGuide>
 
 <style>
-  .case-layout { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr); align-items:center; gap:clamp(32px,7vw,110px); }
+  .case-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); align-items:center; gap:clamp(32px,7vw,110px); }
   .case-copy { max-width:55ch; }
   .case-copy time { display:block; margin-bottom:12px; color:#39586f; font-size:15px; }
   .case-copy h2 { max-width:13ch; }

@@ -28,6 +28,6 @@ Use the existing Excel Roofing identity, roof photography and logo animation. Us
 
 ## Evidence on Hand
 
-Stuart’s confirmed local work includes a dental surgery roof in Lichfield on 8 April 2020, a Lichfield roof replacement in April 2021, and the Sutton Coldfield rear extension shown in the brick-extension photos. The September 2019 installation photos show the deck, felt and final limestone finish. Its town has not been confirmed. Some flat roofs Stuart has worked on have lasted well over 30 years.
+Stuart’s confirmed local work includes a dental surgery roof in Lichfield on 8 April 2020, a Lichfield roof replacement in April 2021, and the Sutton Coldfield rear extension shown in the brick-extension photos. The October 2020 Tamworth before-and-after pair shows a flat roof edge and fascia repair. The September 2019 installation photos show the deck, felt and final limestone finish. Its town has not been confirmed. Some flat roofs Stuart has worked on have lasted well over 30 years.
 
 The public Google Maps listing for Excel Roofing Ltd in Whittington showed 5.0 out of 5 from seven reviews on 10 December 2026. Refresh the score, date and excerpts in GoogleReviews.astro against that listing when updating reviews.

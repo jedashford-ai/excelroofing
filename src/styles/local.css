@@ -88,7 +88,7 @@
 .project-heading h2 { max-width:14ch; margin-top:0; }
 .project-heading p { max-width:48ch; margin:0; line-height:1.6; color:#415369; }
 .project-heading time { display:block; color:#31536f; margin-bottom:12px; font-weight:600; font-size:15px; }
-.surgery-photos { align-items:start; grid-template-columns:1fr 1fr; max-width:1200px; }
+.surgery-photos { align-items:end; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); max-width:1200px; gap:clamp(24px,4vw,58px); }
 .surgery-photos .detail-frame img { aspect-ratio:auto; }
 
 .local-section .section-link { margin:20px 0 0; }

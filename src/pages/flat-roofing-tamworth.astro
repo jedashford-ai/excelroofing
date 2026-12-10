@@ -1,8 +1,8 @@
 ---
 import CityPage from "../components/CityPage.astro";
 
-const heroImage = "/images/flat-roofs/brick-extension";
-const imageSources = [480, 800, 1440].map(width => `${heroImage}-${width}.webp ${width}w`).join(", ");
+const heroImage = "/images/projects/tamworth-after";
+const imageSources = [600, 1200].map(width => `${heroImage}-${width}.webp ${width}w`).join(", ");
 const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Tamworth. My postcode is ");
 ---
 <CityPage
@@ -11,12 +11,12 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
   description="Stuart installs and replaces built-up felt roofs on garages and extensions in Tamworth. Discuss your new roof, a leak or a repair with Excel Roofing in Whittington."
   path="/flat-roofing-tamworth/"
   heroText="Flat roof installations and replacements for garages and extensions in Tamworth."
-  photoCaption="Rear extension, Sutton Coldfield"
+  photoCaption="Completed fascia repair, Tamworth · October 2020"
   localIntroduction="From his base in Whittington, Stuart installs built-up felt roofs for homeowners in Tamworth. He looks at the deck, where rain will drain and how the edges will meet the gutter before talking you through the work."
-  image={heroImage + "-1440.webp"}
-  imageAlt="Completed extension roof with dark edge trim on a brick house in Sutton Coldfield."
-  imageWidth={1478}
-  imageHeight={1064}
+  image={heroImage + "-1200.webp"}
+  imageAlt="The finished white fascia and reddish mineral edge above a brick wall in Tamworth."
+  imageWidth={1200}
+  imageHeight={900}
   {imageSources}
   {whatsappUrl}
 >
@@ -43,32 +43,35 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
       </div>
     </div>
   </section>
-  <section class="local-section finishes" id="work" aria-labelledby="edge-example">
-    <div class="work-inner edge-example">
-      <figure class="reveal">
-        <div class="detail-frame">
-          <img src="/images/projects/surgery-edge-1200.webp"
-            srcset="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w"
-            sizes="(max-width:760px) 88vw, (min-width:1500px) 726px, 49vw"
-            width="1200" height="900" loading="lazy" decoding="async"
-            alt="The dark felt turns over the fascia at the corner above the gutter and downpipe." />
+  <section class="local-section finishes" id="work" aria-labelledby="tamworth-repair">
+    <div class="work-inner">
+      <div class="project-heading reveal">
+        <div>
+          <time datetime="2020-10">October 2020</time>
+          <h2 id="tamworth-repair">A fascia repair in Tamworth.</h2>
         </div>
-        <figcaption>Lichfield dental surgery, <time datetime="2020-04-08">8 April 2020</time>.</figcaption>
-      </figure>
-      <div class="reveal">
-        <h2 id="edge-example">Where the felt meets the fascia.</h2>
-        <p>On this dental surgery in Lichfield, you can see three separate parts of the roof edge. The textured strip at the top is the mineral felt. The smooth board immediately below is the fascia, with the gutter running in front of it.</p>
-        <p><a class="service-link" href="/flat-roofing-lichfield/#work">See the full surgery roof in Lichfield</a></p>
+        <p>The old felt was peeling away from the edge above the brick wall. Stuart’s photos show the damaged edge and the white fascia with its new mineral-finished trim after the repair.</p>
+      </div>
+      <div class="photo-pair tamworth-pair">
+        {[
+          { stage: "Before", alt: "Loose, torn felt hanging over the brick wall at the flat roof edge." },
+          { stage: "After", alt: "A continuous white fascia below the reddish mineral trim along the repaired edge." }
+        ].map(({ stage, alt }) => {
+          const image = "/images/projects/tamworth-" + stage.toLowerCase();
+          return <figure class="reveal">
+            <div class="detail-frame"><img src={image + "-1200.webp"}
+              srcset={image + "-600.webp 600w, " + image + "-1200.webp 1200w"}
+              sizes="(max-width:760px) 88vw, (min-width:1500px) 645px, 43vw"
+              width="1200" height="900" loading="lazy" decoding="async" alt={alt} /></div>
+            <figcaption>{stage} the repair</figcaption>
+          </figure>;
+        })}
       </div>
     </div>
   </section>
 </CityPage>
 
 <style>
-  .edge-example { display:grid; grid-template-columns:minmax(0, 1.3fr) minmax(0, .9fr); align-items:center; gap:clamp(32px, 6vw, 88px); }
-  .edge-example h2 { max-width:13ch; margin:0; }
-  .edge-example p { max-width:44ch; margin:16px 0 0; color:#415369; line-height:1.6; }
-  @media (max-width:760px) {
-    .edge-example { grid-template-columns:1fr; gap:22px; }
-  }
+  .tamworth-pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px); align-items:start; }
+  @media(max-width:760px) { .tamworth-pair { grid-template-columns:1fr; } }
 </style>
