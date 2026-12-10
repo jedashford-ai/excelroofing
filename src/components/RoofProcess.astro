@@ -1,0 +1,116 @@
+---
+const stages = [
+  {
+    image: 'process-deck',
+    title: 'Lay the new deck',
+    description: 'Stuart starts with a new Sterling board deck. The boards form the base for the waterproofing.',
+    alt: 'New timber boards fitted across the flat roof before the felt goes down.'
+  },
+  {
+    image: 'process-felt',
+    title: 'Build up the felt',
+    description: 'He lays three layers of felt over the deck. You can see the overlapping strips before the surface is covered.',
+    alt: 'Parallel strips of roofing felt with visible overlaps across the same deck.'
+  },
+  {
+    image: 'process-finish',
+    title: 'Finish the surface and edges',
+    description: 'Stuart finishes the main roof with limestone chippings and uses mineral felt around the edges.',
+    alt: 'The finished roof with pale limestone chippings and a dark mineral edge.'
+  }
+];
+---
+<section class="roof-process" id="installation" aria-labelledby="installation-title">
+  <div class="installation-inner">
+    <header class="installation-heading reveal">
+      <h2 id="installation-title">How Stuart builds a flat roof</h2>
+      <p>One installation, from the bare deck to the finished roof. Photographed in <time datetime="2019-09">September 2019</time>.</p>
+    </header>
+    <ol role="list">
+      {stages.map((stage, index) => (
+        <li class="reveal">
+          <figure>
+            <img
+              src={`/images/projects/${stage.image}-600.webp`}
+              srcset={`/images/projects/${stage.image}-600.webp 600w, /images/projects/${stage.image}-1200.webp 1200w`}
+              sizes="(max-width: 680px) 88vw, (max-width: 1500px) 29vw, 440px"
+              width="600" height="800" alt={stage.alt} loading="lazy" decoding="async"
+            />
+            <figcaption>
+              <h3><span aria-hidden="true">0{index + 1}</span>{stage.title}</h3>
+              <p>{stage.description}</p>
+            </figcaption>
+          </figure>
+        </li>
+      ))}
+    </ol>
+    <a class="comparison-link" href="/felt-vs-rubber-flat-roofs/">Compare built-up felt and rubber roofing</a>
+  </div>
+</section>
+
+<style>
+  .roof-process {
+    position: relative;
+    background: #10264d;
+    color: #fff;
+    padding: clamp(54px, 7vw, 104px) 5.6%;
+  }
+  .installation-inner { max-width: 1410px; margin-inline: auto; }
+  .installation-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: clamp(26px, 3.6vw, 52px);
+  }
+  .installation-heading h2 { max-width: 15ch; text-wrap: balance; }
+  .installation-heading p, figcaption p {
+    color: #d2e2ef;
+    font-size: 16px;
+    line-height: 1.55;
+    max-width: 40ch;
+  }
+  ol {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(18px, 2.3vw, 36px);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  figure img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    object-position: 50% 36%;
+  }
+  figcaption { margin-top: 18px; }
+  h3 { display: flex; align-items: baseline; gap: 10px; font-size: clamp(21px, 1.9vw, 30px); line-height: 1.14; }
+  h3 span { color: #a8d9f0; font-size: 14px; letter-spacing: .02em; font-variant-numeric: tabular-nums; }
+  figcaption p { margin-top: 9px; }
+  .comparison-link {
+    display: inline-block;
+    margin-top: clamp(20px, 2.4vw, 32px);
+    padding-block: 12px;
+    color: #c9ebfc;
+    text-decoration: underline;
+    text-underline-offset: .24em;
+    line-height: 1.45;
+    font-weight: 600;
+  }
+  @media (min-width: 681px) and (prefers-reduced-motion: no-preference) {
+    li.visible:not(.quick-reveal):nth-child(2) { transition-delay: 45ms; }
+    li.visible:not(.quick-reveal):nth-child(3) { transition-delay: 85ms; }
+  }
+  @media (max-width: 680px) {
+    .roof-process { padding: 46px 6%; }
+    .installation-heading { display: block; }
+    .installation-heading p { margin-top: 14px; }
+    ol { grid-template-columns: 1fr; gap: 30px; }
+    figure img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
+    figcaption { margin-top: 13px; }
+    h3 { font-size: 23px; }
+  }
+</style>

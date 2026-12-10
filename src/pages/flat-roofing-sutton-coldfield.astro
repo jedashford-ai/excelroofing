@@ -1,0 +1,55 @@
+---
+import CityPage from "../components/CityPage.astro";
+import RoofProcess from "../components/RoofProcess.astro";
+
+const image = "/images/flat-roofs/brick-extension";
+const imageSources = [480, 800, 1440].map(width => `${image}-${width}.webp ${width}w`).join(", ");
+const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Sutton Coldfield.");
+---
+<CityPage
+  city="Sutton Coldfield"
+  title="Flat Roofing in Sutton Coldfield | Excel Roofing"
+  description="Flat roof installation, replacement and repairs in Sutton Coldfield. See Stuart’s rear extension roof, how he builds a felt roof and how to arrange a visit from Whittington."
+  path="/flat-roofing-sutton-coldfield/"
+  heroText="New and replacement felt roofs for garages and extensions in Sutton Coldfield."
+  localIntroduction="Stuart runs Excel Roofing from nearby Whittington. He installed the rear extension roof pictured here in Sutton Coldfield. Call him directly to discuss the decking, felt and edges for your own roof."
+  image={image + "-1440.webp"}
+  imageAlt="Stuart’s flat roof across a rear extension in Sutton Coldfield, with dark edging against the brickwork."
+  imageWidth={1478}
+  imageHeight={1064}
+  {imageSources}
+  {whatsappUrl}
+>
+  <section class="local-section" id="services" aria-labelledby="sutton-services">
+    <div class="service-layout">
+      <div class="reveal">
+        <h2 id="sutton-services">Repairing a leak or renewing a roof.</h2>
+        <p class="city-proof">On a garage or extension, the condition of the covering and the deck beneath it helps Stuart decide how much work is needed.</p>
+      </div>
+      <div class="service-notes">
+        <div class="service-entry reveal">
+          <h3>Can the existing covering be repaired?</h3>
+          <p>A damp patch by the outside wall can be a reason to check the roof edge. Stuart looks at the nearby joints and the condition of the wider covering before recommending a repair. <a class="service-link" href="/flat-roof-repairs/">Read about flat roof repairs</a>.</p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>What if the covering needs replacing?</h3>
+          <p>Stuart can talk you through the decking, felt layers and finish for your garage or extension. If you’re weighing up materials, <a class="service-link" href="/felt-vs-rubber-flat-roofs/">compare built-up felt with a rubber roof</a>.</p>
+        </div>
+        <p class="assurance reveal">Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+      </div>
+    </div>
+  </section>
+  <section class="local-section finishes" id="work" aria-labelledby="sutton-project">
+    <div class="work-inner">
+      <div class="project-heading reveal">
+        <h2 id="sutton-project">A rear extension in Sutton Coldfield.</h2>
+        <p>Stuart installed this flat roof across the back of a brick house. The full view shows the light surface, the dark edging and the roof tucked beneath the upstairs windows.</p>
+      </div>
+      <figure class="sutton-photo reveal">
+        <div class="detail-frame"><img src={image + "-800.webp"} srcset={imageSources} sizes="(max-width:760px) 88vw, (min-width:955px) 840px, 88vw" width="1478" height="1064" alt="The full rear extension with the pale flat roof spanning the width of the house and turning around the right-hand corner." loading="lazy" decoding="async"/></div>
+        <figcaption>Completed extension roof, Sutton Coldfield.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <RoofProcess />
+</CityPage>

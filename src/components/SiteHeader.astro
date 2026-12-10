@@ -1,6 +1,6 @@
 ---
 import IntroLogo from "./IntroLogo.astro";
-const {local = false} = Astro.props;
+const {local = false, secondary = false} = Astro.props;
 ---
 <div id="intro" class="intro" data-local={local || undefined} hidden><div class="intro-logo"><IntroLogo /></div><span class="intro-caption">CRAFT & CONFIDENCE · ESTABLISHED 1989</span></div>
 <script is:inline>
@@ -17,4 +17,4 @@ const {local = false} = Astro.props;
     }, 4000);
   }
 </script>
-<header class="header"><a class="brand" href={local ? "/" : "#"} aria-label="Excel Roofing home"><img id="header-logo" src="/images/logo.svg" alt="Excel Roofing — Flat Roofing Specialist" width="170" height="122"/></a><span class="est">Established 1989</span><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button><nav id="navigation" aria-label="Main navigation"><span class="nav-marker" aria-hidden="true"></span><a href="#services">Services</a><a href="#work">Our work</a><a href={local ? "/#about" : "#about"}>About</a><a href="#contact">Contact</a><a class="button button-navy" href="tel:07973673255">Call Stuart</a></nav></header>
+<header class="header"><a class="brand" href={local ? "/" : "#"} aria-label="Excel Roofing home"><img id="header-logo" src="/images/logo.svg" alt="Excel Roofing — Flat Roofing Specialist" width="170" height="122"/></a><span class="est">Established 1989</span><button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button><nav id="navigation" aria-label="Main navigation"><span class="nav-marker" aria-hidden="true"></span><a href={secondary ? "/#services" : "#services"}>Services</a><a href={secondary ? "/#work" : "#work"}>Our work</a><a href={secondary ? "/#about" : "#about"}>About</a><a href="#contact">Contact</a><a class="button button-navy" href="tel:07973673255">Call Stuart</a></nav></header>

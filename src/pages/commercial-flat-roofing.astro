@@ -1,0 +1,83 @@
+---
+import RoofGuide from '../layouts/RoofGuide.astro';
+
+const message = 'Hi Stuart, I’d like to discuss a commercial flat roof. The site postcode is ';
+const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(message);
+const projectImage = '/images/projects/surgery-overview-landscape';
+---
+<RoofGuide
+  title="Commercial Flat Roofing in Staffordshire | Excel Roofing"
+  description="Flat roof installations, replacements and repairs for business premises across Staffordshire. See Stuart’s Lichfield dental surgery project and discuss a commercial roofing quote."
+  heading="Commercial flat roofing in Staffordshire" kind="commercial"
+  introduction="Based in Whittington, Stuart installs built-up felt roofs for businesses across Staffordshire. Speak to him about a new roof, a repair or a quote for a building you manage."
+  image="/images/projects/surgery-edge-1200.webp"
+  imageSet="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w"
+  imageAlt="Finished mineral felt edge and gutter at a dental surgery in Lichfield."
+  jump={whatsappUrl} jumpText="Send site photos on WhatsApp"
+  contactLabel="Commercial flat roofing" {message}
+  schema={{
+    '@type': 'Service', name: 'Commercial flat roofing', serviceType: 'Commercial flat roof installations, repairs and replacements',
+    provider: { '@id': new URL('/#business', Astro.site).href },
+    areaServed: ['Staffordshire', 'Lichfield', 'Sutton Coldfield', 'Tamworth']
+  }}
+>
+  <section class="guide-section commercial-case" id="dental-surgery" aria-labelledby="surgery-heading">
+    <div class="guide-inner case-layout">
+      <div class="case-copy reveal">
+        <time datetime="2020-04-08">8 April 2020</time>
+        <h2 class="guide-heading" id="surgery-heading">A dental surgery in Lichfield</h2>
+        <p>Stuart worked on this surgery’s flat roof where it runs between neighbouring buildings. From above, you can see the change in roof level and the pale stone finish. The close-up at the top of the page shows how the mineral edge sits above the gutter.</p>
+        <a class="guide-link" href="/flat-roofing-lichfield/">More flat roofing work in Lichfield</a>
+      </div>
+      <figure class="case-photo reveal">
+        <img src={projectImage + '-600.webp'} srcset={projectImage + '-600.webp 600w, ' + projectImage + '-1200.webp 1200w'}
+          sizes="(max-width:760px) 88vw, (min-width:1432px) 730px, 50vw"
+          width="600" height="400" alt="The long, stone-covered surgery roof with dark perimeter edging between the adjoining buildings." loading="lazy" decoding="async" />
+        <figcaption>Looking along the finished surgery roof.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section class="guide-section guide-tint" aria-labelledby="commercial-work">
+    <div class="guide-inner guide-columns">
+      <h2 class="guide-heading reveal" id="commercial-work">A leak, a replacement or a contract enquiry?</h2>
+      <div class="guide-prose">
+        <div class="reveal">
+          <h3>A leak in an occupied building</h3>
+          <p>Tell Stuart which room is affected, when the water appears and whether the roof has had repairs before. An indoor photo and a wider view taken from ground level can help him plan what to look at. <a class="guide-link" href="/flat-roof-repairs/">See when a local repair is an option</a>.</p>
+        </div>
+        <div class="reveal">
+          <h3>A planned flat roof replacement</h3>
+          <p>Stuart uses a built-up felt system with a limestone chipping finish and mineral edges. If the premises will stay in use, tell him about opening hours, entrances that must remain clear and where materials can be brought in. <a class="guide-link" href="/#installation">See the three installation stages</a>.</p>
+        </div>
+        <div class="reveal">
+          <h3>Enquiring as a contractor or property manager</h3>
+          <p>Send the site postcode, the work you want priced and your proposed dates. Include roof dimensions or a drawing if you have one. Stuart can discuss whether the job fits his work and arrange access with the person who holds the keys.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="guide-section" aria-labelledby="site-heading">
+    <div class="guide-inner guide-columns">
+      <h2 class="guide-heading reveal" id="site-heading">Is your site within reach?</h2>
+      <div class="guide-prose reveal">
+        <p>Stuart is based in Whittington near Lichfield and generally works within about 30 miles, including Tamworth and Sutton Coldfield. If your building is near the edge of that area, <a class="guide-link" href={whatsappUrl}>send Stuart the site postcode</a>.</p>
+        <p>Excel Roofing has been established since 1989. Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+      </div>
+    </div>
+  </section>
+</RoofGuide>
+
+<style>
+  .case-layout { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr); align-items:center; gap:clamp(32px,7vw,110px); }
+  .case-copy { max-width:55ch; }
+  .case-copy time { display:block; margin-bottom:12px; color:#39586f; font-size:15px; }
+  .case-copy h2 { max-width:13ch; }
+  .case-copy p { margin:20px 0 12px; color:#415369; line-height:1.6; }
+  .case-copy a { display:inline-flex; align-items:center; min-height:44px; }
+  .case-photo { width:100%; }
+  .case-photo img { display:block; width:100%; height:auto; }
+  .case-photo figcaption { margin-top:10px; font-size:15px; color:#415369; }
+  @media(max-width:760px) {
+    .case-layout { grid-template-columns:1fr; gap:20px; }
+  }
+</style>

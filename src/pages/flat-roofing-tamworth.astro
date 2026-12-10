@@ -1,0 +1,77 @@
+---
+import CityPage from "../components/CityPage.astro";
+
+const heroImage = "/images/projects/tamworth-after";
+const imageSources = [600, 1200].map(width => `${heroImage}-${width}.webp ${width}w`).join(", ");
+const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Tamworth. My postcode is ");
+---
+<CityPage
+  city="Tamworth"
+  title="Flat Roof Installation &amp; Repairs in Tamworth | Excel Roofing"
+  description="Stuart installs and replaces built-up felt roofs on garages and extensions in Tamworth. Discuss your new roof, a leak or a repair with Excel Roofing in Whittington."
+  path="/flat-roofing-tamworth/"
+  heroText="Flat roof installations and replacements for garages and extensions in Tamworth."
+  photoCaption="Completed fascia repair, Tamworth · October 2020"
+  localIntroduction="From his base in Whittington, Stuart installs built-up felt roofs for homeowners in Tamworth. He looks at the deck, where rain will drain and how the edges will meet the gutter before talking you through the work."
+  image={heroImage + "-1200.webp"}
+  imageAlt="The finished white fascia and reddish mineral edge above a brick wall in Tamworth."
+  imageWidth={1200}
+  imageHeight={900}
+  {imageSources}
+  {whatsappUrl}
+>
+  <section class="local-section" id="services" aria-labelledby="tamworth-edge">
+    <div class="service-layout">
+      <div class="reveal">
+        <h2 id="tamworth-edge">A new flat roof for your garage or extension.</h2>
+        <p class="city-proof">Stuart builds the waterproof covering in layers, then finishes it with limestone chippings and mineral edges. <a class="service-link" href="/#installation">See how he installs a felt roof in three stages</a>.</p>
+      </div>
+      <div class="service-notes">
+        <div class="service-entry reveal">
+          <h3>What should I send for a quote?</h3>
+          <p>Send your Tamworth postcode and a photo of the garage or extension taken from ground level. For a new extension, a drawing or approximate dimensions can help Stuart discuss what you need.</p>
+          <p><a class="service-link" href={whatsappUrl}>Send Stuart the photos on WhatsApp</a></p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>Will the roof need replacing?</h3>
+          <p>If the damage is confined to one edge and the surrounding felt and deck are sound, a local repair may be enough. Stuart can inspect the roof and explain which parts need work. <a class="service-link" href="/flat-roof-repairs/">See how he assesses a flat roof repair</a>.</p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>What if the fascia is damaged?</h3>
+          <p>The fascia is the board just below the roof edge. If it’s coming loose or water drips behind the gutter, Stuart can check the board and adjoining felt when he looks at the roof.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="local-section finishes" id="work" aria-labelledby="tamworth-repair">
+    <div class="work-inner">
+      <div class="project-heading reveal">
+        <div>
+          <time datetime="2020-10">October 2020</time>
+          <h2 id="tamworth-repair">A fascia repair in Tamworth.</h2>
+        </div>
+        <p>The old felt was peeling away from the edge above the brick wall. Stuart’s photos show the damaged edge and the white fascia with its new mineral-finished trim after the repair.</p>
+      </div>
+      <div class="photo-pair tamworth-pair">
+        {[
+          { stage: "Before", alt: "Loose, torn felt hanging over the brick wall at the flat roof edge." },
+          { stage: "After", alt: "A continuous white fascia below the reddish mineral trim along the repaired edge." }
+        ].map(({ stage, alt }) => {
+          const image = "/images/projects/tamworth-" + stage.toLowerCase();
+          return <figure class="reveal">
+            <div class="detail-frame"><img src={image + "-1200.webp"}
+              srcset={image + "-600.webp 600w, " + image + "-1200.webp 1200w"}
+              sizes="(max-width:760px) 88vw, (min-width:1500px) 645px, 43vw"
+              width="1200" height="900" loading="lazy" decoding="async" alt={alt} /></div>
+            <figcaption>{stage} the repair</figcaption>
+          </figure>;
+        })}
+      </div>
+    </div>
+  </section>
+</CityPage>
+
+<style>
+  .tamworth-pair { grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(20px,3vw,40px); align-items:start; }
+  @media(max-width:760px) { .tamworth-pair { grid-template-columns:1fr; } }
+</style>

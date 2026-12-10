@@ -1,3 +1,5 @@
+import { roofingPages } from '../data/roofing-pages.mjs';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('#intro');
 const introSpeed = intro.hasAttribute('data-local') ? 1.65 : 1;
@@ -91,7 +93,9 @@ const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
 const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
-const sections = sectionLinks.map(link => ({link, section: document.querySelector(link.hash)}));
+const sections = sectionLinks
+ .map(link => ({link, section: document.querySelector(link.hash)}))
+ .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 const contact = document.querySelector('#contact');
 const desktop = matchMedia('(min-width: 761px)');
 const brand = siteHeader.querySelector('.brand');
@@ -342,11 +346,11 @@ window.addEventListener('resize',updateProjectCounter);
 configureGallery();
 }
 
-const contactPage = location.pathname.replace(/\/$/, '') === '/flat-roofing-lichfield' ? 'lichfield' : 'home';
+const contactPage = roofingPages[location.pathname.replace(/\/?$/, '/')] ?? 'unknown';
 let landingPage = contactPage;
 try {
  const previousPage = sessionStorage.getItem('excel-landing-page');
- if (previousPage === 'home' || previousPage === 'lichfield') landingPage = previousPage;
+ if (Object.values(roofingPages).includes(previousPage)) landingPage = previousPage;
  else sessionStorage.setItem('excel-landing-page', contactPage);
 } catch {}
 

@@ -1,16 +1,16 @@
 ---
-const { whatsappUrl, local = false } = Astro.props;
+const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
 ---
 <section class:list={["contact section", { "local-contact": local }]} id="contact">
   <div class="contact-copy">
-    <p class="eyebrow">{local ? "FLAT ROOFING IN LICHFIELD" : "START WITH A CONVERSATION"}</p>
+    <p class="eyebrow">{eyebrow ?? (local ? `Flat roofing in ${area}` : "Start with a conversation")}</p>
     <h2>Your roof.<br/>Let’s talk.</h2>
     {local ? (
-      <p>Speak to Stuart in Whittington about a leak, a repair or a replacement.</p>
+      <p>Speak to Stuart in Whittington about installing, replacing or repairing a flat roof.</p>
     ) : (
       <>
         <p>Speak directly to Stuart, the person<br class="desktop-break"/> behind Excel Roofing.</p>
-        <p class="contact-intro">Whether you have a leak, need a replacement or want to talk through an idea, give Stuart a call. Prefer to send a message? You can reach him on WhatsApp too.</p>
+        <p class="contact-intro">For a new flat roof, a replacement or a repair, give Stuart a call. Prefer to send a message? You can reach him on WhatsApp too.</p>
       </>
     )}
     <div class="contact-person">

@@ -1,0 +1,117 @@
+---
+import RoofGuide from '../layouts/RoofGuide.astro';
+
+const rows = [
+  {
+    feature:'Waterproofing',
+    felt:'Three layers of felt, with the joints overlapped. Stuart’s waterproofing measures about 6 mm in total.',
+    rubber:'A single sheet of synthetic rubber. Standard ClassicBond EPDM comes in 1.2 mm and 1.5 mm thicknesses.'
+  },
+  {
+    feature:'Across the roof',
+    felt:'Separate runs of reinforced felt form a continuous, bonded covering. Stuart works the layers into the edges and wall junctions.',
+    rubber:'Large sheets can cover a simple garage or extension with few field seams. Corners, outlets and wall junctions still need their own detailing.'
+  },
+  {
+    feature:'Surface finish',
+    felt:'Pale limestone chippings cover the main surface. Dark mineral-finished felt defines the perimeter.',
+    rubber:'The black rubber sheet is usually left exposed. Trims and flashings finish the perimeter.'
+  },
+  {
+    feature:'Maintenance access',
+    felt:'Reinforced layers give the covering resistance to punctures. Regular foot traffic needs a suitable deck and a protected route.',
+    rubber:'The sheet can accommodate occasional maintenance access. The supplier offers walkway pads for routes used regularly.'
+  }
+];
+---
+<RoofGuide
+  title="Felt vs Rubber Flat Roofs | Built-up Felt & EPDM Compared"
+  description="Compare Stuart’s three-layer felt flat roofs with EPDM rubber. See the differences in thickness, finish, maintenance access, fire performance and service life."
+  heading="Felt or rubber for a flat roof?" kind="comparison"
+  introduction="Stuart builds up three layers of felt and finishes them with limestone chippings. An EPDM rubber roof uses a single waterproof sheet. Here’s what that means for your garage or extension."
+  image="/images/flat-roofs/roof-abutment-1440.webp"
+  imageSet="/images/flat-roofs/roof-abutment-480.webp 480w, /images/flat-roofs/roof-abutment-800.webp 800w, /images/flat-roofs/roof-abutment-1440.webp 1440w"
+  imageAlt="Stone-covered felt flat roof meeting a brick gable, with a dark waterproof upstand along the wall."
+  jump="#comparison" jumpText="Compare the coverings"
+  contactLabel="Choosing a flat roof" message="Hi Stuart, I’m comparing coverings for my flat roof."
+  schema={{
+    '@type':'WebPage', name:'Felt or rubber for a flat roof?',
+    about:['Built-up bitumen felt roofing','EPDM rubber flat roofing'],
+    publisher:{'@id':new URL('/#business',Astro.site).href}
+  }}>
+  <section class="guide-section comparison-section" id="comparison" aria-labelledby="table-title">
+    <div class="guide-inner">
+      <h2 id="table-title" class="guide-heading reveal">Built-up felt and EPDM side by side</h2>
+      <table role="table" aria-labelledby="table-title" class="comparison-table">
+        <thead role="rowgroup"><tr role="row"><th class="feature-head" scope="col" role="columnheader">Feature</th><th scope="col" role="columnheader">Stuart’s built-up felt</th><th scope="col" role="columnheader">EPDM rubber</th></tr></thead>
+        <tbody role="rowgroup">{rows.map(row => <tr role="row"><th scope="row" role="rowheader">{row.feature}</th><td role="cell">{row.felt}</td><td role="cell">{row.rubber}</td></tr>)}</tbody>
+      </table>
+      <p class="measurement-note">The 6 mm figure covers the felt layers. The decking and chippings are additional. The EPDM figures measure the rubber sheet alone.</p>
+    </div>
+  </section>
+  <section class="guide-section guide-tint" aria-labelledby="method-title">
+    <div class="guide-inner guide-columns">
+      <div class="reveal"><h2 class="guide-heading" id="method-title">Traditional method, modern materials.</h2></div>
+      <div class="guide-prose reveal">
+        <p>Stuart uses Polyglass FLEXO S6 PREMIUM, a reinforced bitumen membrane. The reinforcement helps resist punctures and the modified bitumen gives the felt flexibility. The layered construction, the way the felt turns up the wall and the protection over the surface are why he chooses this approach for his roofs.</p>
+        <p><a class="guide-link" href="/#installation">See Stuart’s installation, from decking to chippings</a></p>
+      </div>
+    </div>
+  </section>
+  <section class="guide-section" aria-labelledby="choice-title">
+    <div class="guide-inner guide-columns">
+      <h2 class="guide-heading reveal" id="choice-title">Questions to ask before choosing a roof</h2>
+      <div class="guide-prose">
+        <div class="reveal"><h3>Does felt last longer than rubber?</h3>
+          <p>Both systems can last for decades. Some of the roofs Stuart has worked on have lasted well over 30 years. The BBA certificate for the ClassicBond EPDM system gives a service life of at least 35 years under normal conditions. Installation, drainage and maintenance all affect the result on your roof.</p>
+        </div>
+        <div class="reveal"><h3>Can the roof take regular foot traffic?</h3>
+          <p>Tell your roofer who needs access and how often. An occasional visit to service equipment is a different requirement from a terrace or a regularly used walkway. The deck, waterproofing and surface protection must suit that use.</p>
+        </div>
+        <div class="reveal"><h3>Do the chippings give the roof a fire rating?</h3>
+          <p>Limestone chippings form a protective mineral surface and can contribute to the roof’s external fire performance. Only the classification for the complete roof specification, including the deck, insulation and covering, establishes its rating. Ask which classification applies to the roof being proposed.</p>
+        </div>
+        <div class="reveal"><h3>Do I need a new covering for a single leak?</h3>
+          <p>A local repair may be enough when the surrounding felt and deck are sound. Stuart gives a minimum 10-year workmanship guarantee on repairs and replacements. <a class="guide-link" href="/flat-roof-repairs/">See when a flat roof can be repaired</a>.</p>
+        </div>
+      </div>
+    </div>
+    <aside class="guide-inner sources" aria-label="Technical references">
+      <h3>Technical references</h3>
+      <nav aria-label="Manufacturer and certification sources">
+        <a class="guide-link" href="https://flex-r.co.uk/audience/classicbond/">ClassicBond EPDM sheet sizes and thicknesses</a>
+        <a class="guide-link" href="https://flex-r.co.uk/wp-content/uploads/sites/2/2023/07/ClassicBond-BBA-2022-6065ps1i1.pdf">ClassicBond BBA certificate (PDF)</a>
+        <a class="guide-link" href="https://flex-r.co.uk/wp-content/uploads/sites/2/2023/07/PS-Walkway-Pads.pdf">ClassicBond walkway protection (PDF)</a>
+        <a class="guide-link" href="https://www.polyglass.com/italy/en/products/all-products/detail/flexo-s6-premium-p">Polyglass FLEXO S6 PREMIUM reinforcement</a>
+        <a class="guide-link" href="https://www.bauder.co.uk/technical-centre/standards-and-knowledge/new-fire-performance-updates">Bauder guide to external fire classification</a>
+      </nav>
+    </aside>
+  </section>
+</RoofGuide>
+<style>
+  .comparison-section h2 { max-width:20ch; }
+  .comparison-table { width:100%; table-layout:fixed; border-collapse:collapse; margin-top:clamp(23px,3vw,42px); text-align:left; }
+  .comparison-table th, .comparison-table td { padding:clamp(16px,2vw,28px); vertical-align:top; }
+  .comparison-table thead { background:#10264d; color:white; }
+  .comparison-table thead th { font-size:clamp(17px,1.6vw,24px); font-weight:600; letter-spacing:-.025em; }
+  .comparison-table .feature-head { width:21%; }
+  .comparison-table tbody tr { border-bottom:1px solid #cddbe3; }
+  .comparison-table tbody th { font-size:clamp(16px,1.3vw,20px); }
+  .comparison-table td { color:#354b60; line-height:1.58; }
+  .comparison-table td:nth-child(2) { background:#eef5f8; }
+  .measurement-note { max-width:70ch; margin-top:17px; font-size:15px; color:#415369; }
+  .sources { margin-top:clamp(40px,5vw,78px); padding-top:24px; border-top:1px solid #cddbe3; }
+  .sources h3 { margin-bottom:9px; font-size:19px; }
+  .sources nav { display:flex; flex-wrap:wrap; gap:0 24px; }
+  .sources a { display:inline-flex; align-items:center; min-height:44px; font-size:15px; }
+  @media(max-width:760px) {
+    .comparison-table { display:block; }
+    .comparison-table thead, .comparison-table tbody { display:block; }
+    .comparison-table tr { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); }
+    .comparison-table .feature-head { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); }
+    .comparison-table thead th { padding:12px; }
+    .comparison-table tbody th { grid-column:1/-1; background:#dceaf1; padding:9px 12px; }
+    .comparison-table td { padding:12px; font-size:15px; line-height:1.5; }
+    .sources nav { flex-direction:column; align-items:start; }
+  }
+</style>

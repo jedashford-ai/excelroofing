@@ -1,0 +1,22 @@
+---
+import VanStory from "./VanStory.astro";
+
+interface Props {
+  localIntroduction?: string;
+}
+const { localIntroduction } = Astro.props;
+---
+<section class="about section" id="about" aria-labelledby="about-stuart">
+  <div class="about-copy">
+    <p class="eyebrow">{localIntroduction ? "Meet Stuart" : "Experience that shows"}</p>
+    <h2 id="about-stuart">Over 35 years of roofing{localIntroduction ? "." : <><br/>in Staffordshire.</>}</h2>
+    <p class="lead">Some of the flat roofs Stuart has worked on have lasted <strong>well over 30 years.</strong></p>
+    <p>{localIntroduction ?? "Stuart runs Excel Roofing from Whittington. He installs built-up felt roofs for garages, extensions and business premises. When you call about a new roof or a leaking one, you speak to Stuart himself."}</p>
+    <a class="text-link dark" href="#contact">Talk to Stuart about your roof</a>
+    <div class="signature">
+      <span class="year">1989</span>
+      <span>{localIntroduction ? <>Excel Roofing established.<br/>Based in Whittington.</> : <>Our story started here.<br/>Our work continues above you.</>}</span>
+    </div>
+  </div>
+  <VanStory />
+</section>
