@@ -26,18 +26,6 @@ const reviews = [
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
-      <div class="review-navigation">
-        <p class="swipe-hint">Swipe for more reviews</p>
-        <div class="review-controls" hidden>
-          <button type="button" aria-controls="review-quotes" aria-label="Previous review" aria-disabled="true" data-review-step="-1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>
-          </button>
-          <span class="review-position" aria-live="polite" aria-atomic="true">1 of {reviews.length}</span>
-          <button type="button" aria-controls="review-quotes" aria-label="Next review" data-review-step="1">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
-          </button>
-        </div>
-      </div>
       <div class="quotes" id="review-quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
         {reviews.map(({ name, excerpt }) => (
           <figure class="reveal">
@@ -45,6 +33,15 @@ const reviews = [
             <figcaption>{name} <span>· Google review</span></figcaption>
           </figure>
         ))}
+      </div>
+      <div class="review-controls" hidden>
+        <button type="button" aria-controls="review-quotes" aria-label="Previous review" aria-disabled="true" data-review-step="-1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>
+        </button>
+        <span class="review-position" aria-live="polite" aria-atomic="true">1 of {reviews.length}</span>
+        <button type="button" aria-controls="review-quotes" aria-label="Next review" data-review-step="1">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
+        </button>
       </div>
     </div>
   </section>
@@ -114,20 +111,16 @@ const reviews = [
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(2) { transition-delay:65ms; }
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(3) { transition-delay:130ms; }
   }
-  .review-navigation { display:none; }
+  .review-controls { display:none; }
   .quotes:focus-visible { outline:2px solid #10264d; outline-offset:4px; }
   @media(max-width:700px) {
-    .review-navigation { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin:18px 0 8px; }
-    .swipe-hint { margin:0; color:#526071; font-size:14px; font-weight:600; }
-    .review-controls:not([hidden]) { display:flex; align-items:center; gap:8px; }
+    .review-controls:not([hidden]) { display:flex; align-items:center; justify-content:center; gap:12px; margin-top:8px; }
     .review-controls button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #bcc9d3; border-radius:50%; background:transparent; color:#10264d; cursor:pointer; }
     .review-controls button[aria-disabled="true"] { color:#657489; cursor:default; }
     .review-controls button:focus-visible { outline:2px solid #10264d; outline-offset:2px; }
     .review-controls svg { width:20px; height:20px; }
-    .review-position { min-width:34px; color:#526071; font-size:13px; font-variant-numeric:tabular-nums; text-align:center; }
-    .swipe-hint span { color:#10264d; font-size:22px; line-height:1; }
+    .review-position { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
     .quotes {
-      margin-top:0;
       grid-template-columns:none;
       grid-auto-flow:column;
       grid-auto-columns:82%;
