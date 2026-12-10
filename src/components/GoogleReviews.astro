@@ -26,7 +26,7 @@ const reviews = [
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
-      <div class="quotes">
+      <div class="quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
         {reviews.map(({ name, excerpt }) => (
           <figure class="reveal">
             <blockquote>“{excerpt}”</blockquote>
@@ -68,5 +68,23 @@ const reviews = [
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(2) { transition-delay:65ms; }
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(3) { transition-delay:130ms; }
   }
-  @media(max-width:700px) { .quotes { grid-template-columns:1fr; } }
+  .quotes:focus-visible { outline:2px solid #10264d; outline-offset:4px; }
+  @media(max-width:700px) {
+    .quotes {
+      grid-template-columns:none;
+      grid-auto-flow:column;
+      grid-auto-columns:84%;
+      gap:16px;
+      overflow-x:auto;
+      overscroll-behavior-x:contain;
+      scroll-snap-type:x mandatory;
+      padding-bottom:12px;
+    }
+    .quotes figure {
+      scroll-snap-align:start;
+      opacity:1;
+      transform:none;
+      transition:none;
+    }
+  }
 </style>
