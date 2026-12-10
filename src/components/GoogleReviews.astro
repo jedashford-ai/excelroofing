@@ -26,8 +26,19 @@ const reviews = [
           <small>Rating checked <time datetime={date}>{dateLabel}</time></small>
         </div>
       </div>
-      <p class="swipe-hint">Swipe to read more reviews <span aria-hidden="true">→</span></p>
-      <div class="quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
+      <div class="review-navigation">
+        <p class="swipe-hint">Swipe for more reviews</p>
+        <div class="review-controls" hidden>
+          <button type="button" aria-controls="review-quotes" aria-label="Previous review" aria-disabled="true" data-review-step="-1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6" /></svg>
+          </button>
+          <span class="review-position" aria-live="polite" aria-atomic="true">1 of {reviews.length}</span>
+          <button type="button" aria-controls="review-quotes" aria-label="Next review" data-review-step="1">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 6l6 6-6 6" /></svg>
+          </button>
+        </div>
+      </div>
+      <div class="quotes" id="review-quotes" role="region" aria-label="Customer review excerpts" tabindex="0">
         {reviews.map(({ name, excerpt }) => (
           <figure class="reveal">
             <blockquote>“{excerpt}”</blockquote>
@@ -43,6 +54,40 @@ const reviews = [
     <span>Rated {score}/5 on Google</span>
   </a>
 )}
+<script>
+  const track = document.querySelector<HTMLElement>('#review-quotes');
+  const controls = document.querySelector<HTMLElement>('.review-controls');
+  const position = controls?.querySelector('.review-position');
+  const previous = controls?.querySelector<HTMLButtonElement>('[data-review-step="-1"]');
+  const next = controls?.querySelector<HTMLButtonElement>('[data-review-step="1"]');
+  const cards = track?.querySelectorAll('figure');
+
+  if (track && controls && position && previous && next && cards && cards.length > 1) {
+    let current = 0;
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    const updatePosition = () => {
+      const step = cards[1].offsetLeft - cards[0].offsetLeft;
+      current = Math.min(cards.length - 1, Math.max(0, Math.round(track.scrollLeft / step)));
+      const label = `${current + 1} of ${cards.length}`;
+      if (position.textContent !== label) position.textContent = label;
+      previous.setAttribute('aria-disabled', String(current === 0));
+      next.setAttribute('aria-disabled', String(current === cards.length - 1));
+    };
+
+    const go = (direction: number) => {
+      const card = cards[current + direction];
+      if (!card) return;
+      track.scrollTo({ left: card.offsetLeft - cards[0].offsetLeft, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    previous.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    track.addEventListener('scroll', updatePosition, { passive: true });
+    new ResizeObserver(updatePosition).observe(track);
+    controls.hidden = false;
+  }
+</script>
 <style>
   .review-summary { display:inline-flex; flex-wrap:wrap; align-items:center; gap:4px 9px; min-height:44px; color:white; font-size:14px; line-height:1.35; font-weight:600; text-underline-offset:4px; }
   .review-summary .stars { color:#ffda7b; }
@@ -69,16 +114,23 @@ const reviews = [
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(2) { transition-delay:65ms; }
     .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(3) { transition-delay:130ms; }
   }
-  .swipe-hint { display:none; }
+  .review-navigation { display:none; }
   .quotes:focus-visible { outline:2px solid #10264d; outline-offset:4px; }
   @media(max-width:700px) {
-    .swipe-hint span { font-size:22px; line-height:1; color:#10264d; }
-    .swipe-hint { display:flex; align-items:center; gap:8px; margin:24px 0 8px; color:#526071; font-size:14px; }
+    .review-navigation { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:4px 12px; margin:18px 0 8px; }
+    .swipe-hint { margin:0; color:#526071; font-size:14px; font-weight:600; }
+    .review-controls:not([hidden]) { display:flex; align-items:center; gap:8px; }
+    .review-controls button { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid #bcc9d3; border-radius:50%; background:transparent; color:#10264d; cursor:pointer; }
+    .review-controls button[aria-disabled="true"] { color:#657489; cursor:default; }
+    .review-controls button:focus-visible { outline:2px solid #10264d; outline-offset:2px; }
+    .review-controls svg { width:20px; height:20px; }
+    .review-position { min-width:34px; color:#526071; font-size:13px; font-variant-numeric:tabular-nums; text-align:center; }
+    .swipe-hint span { color:#10264d; font-size:22px; line-height:1; }
     .quotes {
       margin-top:0;
       grid-template-columns:none;
       grid-auto-flow:column;
-      grid-auto-columns:84%;
+      grid-auto-columns:82%;
       gap:16px;
       overflow-x:auto;
       overscroll-behavior-x:contain;
@@ -91,5 +143,6 @@ const reviews = [
       transform:none;
       transition:none;
     }
+    .quotes figure:last-child { scroll-snap-align:end; }
   }
 </style>
