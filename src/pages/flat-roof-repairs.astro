@@ -1,0 +1,91 @@
+---
+import RoofGuide from '../layouts/RoofGuide.astro';
+
+const photo = (name: string, width: number) => `/images/projects/repair-${name}-${width}.webp`;
+const photoSet = (name: string) => [600,1200].map(w => `${photo(name,w)} ${w}w`).join(', ');
+const stages = [
+  { photo:'before', title:'Before the work', caption:'Water had collected around the satellite dish, and moss lined the junction with the tiled roof.', alt:'Standing water beside a satellite dish and moss along the tiled slope on the old Lichfield flat roof.' },
+  { photo:'during', title:'Waterproofing in progress', caption:'With the dish and timber platform out of the way, you can see the overlapping runs of felt across the roof.', alt:'Felt laid in overlapping runs on the Lichfield roof before the chippings went on.' },
+  { photo:'finished', title:'The finished roof', caption:'A pale stone finish covers the new roof, with a dark mineral edge above the gutter.', alt:'The replacement Lichfield flat roof with pale chippings and a dark perimeter above the fascia.' }
+];
+---
+<RoofGuide
+  title="Flat Roof Repairs in Lichfield & Staffordshire | Excel Roofing"
+  description="Leaking garage, extension or commercial flat roof? Speak to Stuart about flat roof repairs around Lichfield, Staffordshire and Sutton Coldfield. See a local roof renewal."
+  heading="Flat roof repairs" kind="repairs"
+  introduction="A leak above your garage, extension or business premises? Stuart repairs flat roofs in and around Lichfield, across Staffordshire and in Sutton Coldfield."
+  image={photo('before-detail',1200)} imageSet={photoSet('before-detail')}
+  imageAlt="Water gathered on a weathered Lichfield flat roof before Stuart renewed the covering."
+  jump="#lichfield-renewal" jumpText="See the Lichfield roof renewal"
+  contactLabel="Flat roof repairs" message="Hi Stuart, I’d like advice about a flat roof repair."
+  schema={{
+    '@type':'Service', name:'Flat roof repairs', serviceType:'Flat roof repair',
+    provider:{'@id':new URL('/#business',Astro.site).href},
+    areaServed:['Lichfield','Staffordshire','Sutton Coldfield']
+  }}>
+  <section class="guide-section" id="roof-assessment" aria-labelledby="repair-heading">
+    <div class="guide-inner guide-columns">
+      <h2 id="repair-heading" class="guide-heading reveal">Can a leaking flat roof be repaired?</h2>
+      <div class="guide-prose">
+        <div class="reveal"><h3>When a local repair makes sense</h3>
+          <p>Yes, if the damage is confined to one area and the surrounding covering and deck are sound. An opening at a seam, an edge or the junction with a wall is worth checking before deciding on a replacement.</p>
+        </div>
+        <div class="reveal"><h3>When to look at the whole roof</h3>
+          <p>If leaks keep returning, several areas are worn or the timber underneath has been affected by water, another patch may leave the underlying problem in place. Stuart can look at the deck, drainage and existing covering with you and explain what needs renewing.</p>
+        </div>
+        <div class="reveal"><h3>What to send Stuart</h3>
+          <p>Send your postcode, a photo of the damp patch indoors and a view of the roof taken from the ground. Mention when the leak appears and any previous repairs. Those details help Stuart decide what to check on a visit.</p>
+          <p><a class="guide-link" href={'https://wa.me/447973673255?text=' + encodeURIComponent('Hi Stuart, I have a flat roof leak. My postcode is ')}>Send your roof photos on WhatsApp</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="guide-section guide-tint" id="lichfield-renewal" aria-labelledby="case-title">
+    <div class="guide-inner">
+      <header class="case-heading reveal">
+        <div><p class="case-date"><time datetime="2021-04">April 2021</time></p><h2 id="case-title" class="guide-heading">A flat roof renewal in Lichfield</h2></div>
+        <p>Stuart replaced the covering on this roof. His photos show the condition he found, the felt going down and the final finish.</p>
+      </header>
+      <div class="case-stages">
+        {stages.map(stage => <figure class="case-stage reveal">
+          <div class="stage-frame"><img src={photo(stage.photo,600)} srcset={photoSet(stage.photo)} sizes="(max-width:760px) 88vw, 30vw" width="1200" height={stage.photo === 'finished' ? 612 : 900} loading="lazy" decoding="async" alt={stage.alt}/></div>
+          <figcaption><h3>{stage.title}</h3><p>{stage.caption}</p></figcaption>
+        </figure>)}
+      </div>
+      <p class="case-link"><a class="guide-link" href="/flat-roofing-lichfield/#work">See Stuart’s dental surgery roof in Lichfield</a></p>
+    </div>
+  </section>
+  <section class="guide-section" aria-labelledby="guarantee-heading">
+    <div class="guide-inner guide-columns">
+      <h2 id="guarantee-heading" class="guide-heading reveal">What guarantee comes with a repair?</h2>
+      <div class="guide-prose reveal">
+        <p>Stuart gives a minimum 10-year workmanship guarantee on flat roof repairs and replacements. Some of the roofs he has worked on have lasted well over 30 years.</p>
+        <p>If you’re considering a new covering, see <a class="guide-link" href="/felt-vs-rubber-flat-roofs/">how built-up felt compares with EPDM rubber</a> or view a <a class="guide-link" href="/flat-roofing-sutton-coldfield/">finished flat roof in Sutton Coldfield</a>.</p>
+      </div>
+    </div>
+  </section>
+</RoofGuide>
+<style>
+  .case-heading { display:grid; grid-template-columns:1.1fr .9fr; gap:clamp(22px,5vw,80px); align-items:end; margin-bottom:clamp(25px,3vw,46px); }
+  .case-heading h2 { max-width:18ch; }
+  .case-heading > p { max-width:45ch; color:#415369; }
+  .case-date { font-size:15px; color:#39586f; margin-bottom:10px; }
+  .case-stages { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(16px,2.4vw,36px); }
+  .stage-frame { overflow:hidden; background:#d8e3eb; }
+  .stage-frame img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+  .case-stage figcaption { padding-top:15px; }
+  .case-stage h3 { font-size:clamp(22px,2vw,28px); line-height:1.14; }
+  .case-stage figcaption p { color:#415369; margin-top:8px; max-width:46ch; }
+  .case-link { margin-top:26px; }
+  @media(max-width:760px) {
+    .case-heading,.case-stages { grid-template-columns:1fr; }
+    .case-heading { gap:14px; }
+    .case-stages { gap:32px; }
+    .stage-frame img { max-height:360px; }
+    .case-stage:last-child img { aspect-ratio:auto; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .case-stage.visible:not(.quick-reveal) img { animation:stage-settle 480ms cubic-bezier(.23,1,.32,1) backwards; }
+    @keyframes stage-settle { from {transform:scale(1.025)} }
+  }
+</style>

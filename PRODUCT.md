@@ -28,4 +28,4 @@ Use the existing Excel Roofing identity, roof photography and logo animation. Th
 
 ## Evidence on Hand
 
-The project includes roof photographs in public/images/flat-roofs and business-history photographs of the vans and Stuart in public/images. The Lichfield photos show roof details. A specific Lichfield job, its original problem and its outcome still need confirmation from Stuart.
+Stuart’s confirmed local work includes a dental surgery roof in Lichfield on 8 April 2020, a Lichfield roof replacement in April 2021, and the Sutton Coldfield rear extension shown in the brick-extension photos. The September 2019 installation photos show the deck, felt and final limestone finish. Its town has not been confirmed. Some flat roofs Stuart has worked on have lasted well over 30 years.

@@ -1,0 +1,75 @@
+---
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+import ContactSection from "./ContactSection.astro";
+import "../styles/local.css";
+
+interface Props {
+  city: string;
+  title: string;
+  description: string;
+  path: string;
+  heroText: string;
+  image: string;
+  imageAlt: string;
+  imageWidth: number;
+  imageHeight: number;
+  imageSources?: string;
+  whatsappUrl: string;
+}
+
+const { city, title, description, path, heroText, image, imageAlt, imageWidth, imageHeight, imageSources, whatsappUrl } = Astro.props;
+const canonical = new URL(path, Astro.site);
+const service = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: `Flat roof repairs and replacements in ${city}`,
+  url: canonical.href,
+  areaServed: { "@type": "Place", name: city },
+  provider: { "@id": new URL("/#business", Astro.site).href }
+};
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <title>{title}</title><meta name="description" content={description}/>
+    <link rel="canonical" href={canonical}/>
+    {!import.meta.env.PUBLIC_INDEXABLE && <meta name="robots" content="noindex,nofollow"/>}
+    <meta property="og:type" content="website"/><meta property="og:title" content={title}/>
+    <meta property="og:description" content={description}/><meta property="og:url" content={canonical}/>
+    <meta property="og:image" content={new URL(image,Astro.site)}/><meta property="og:image:alt" content={imageAlt}/>
+    <meta name="theme-color" content="#10264d"/><link rel="icon" href="/images/excel-initial.svg"/>
+    <link rel="stylesheet" href="/styles.css"/>
+    <script type="application/ld+json" set:html={JSON.stringify(service)} />
+  </head>
+  <body class="city-page">
+    <a class="skip" href="#main">Skip to content</a>
+    <SiteHeader local />
+    <main id="main">
+      <div class="overlap-track">
+        <section class="hero local-hero" aria-labelledby="local-heading">
+          <div class="intro-copy">
+            <h1 id="local-heading"><b class="headline-line">Flat roofing</b> <b class="headline-line">in {city}<span>.</span></b></h1>
+            <p class="hero-copy">{heroText}</p>
+            <div class="hero-actions">
+              <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
+              <a class="photo-link" href={whatsappUrl}>Send roof photos on WhatsApp</a>
+            </div>
+            <div class="local-credentials">
+              <p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p>
+              <span>Based in Whittington.</span>
+            </div>
+          </div>
+          <div class="opening-photo">
+            <img src={image} srcset={imageSources} sizes={imageSources ? "(max-width:760px) max(100vw, 90svh), 100vw" : undefined} width={imageWidth} height={imageHeight} fetchpriority="high" alt={imageAlt}/>
+          </div>
+        </section>
+      </div>
+      <slot />
+      <ContactSection {whatsappUrl} local area={city} />
+    </main>
+    <SiteFooter local />
+    <script src="../scripts/site.js"></script>
+  </body>
+</html>

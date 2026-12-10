@@ -1,4 +1,5 @@
 ---
+import RoofProcess from "../components/RoofProcess.astro";
 import VanStory from "../components/VanStory.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ContactSection from "../components/ContactSection.astro";
@@ -36,7 +37,7 @@ const projects = [
   "image": "https://excelroofingltd.com/images/van-today.webp",
   "telephone": "+447973673255",
   "foundingDate": "1989",
-  "areaServed": "Staffordshire",
+  "areaServed": [{"@type": "AdministrativeArea", "name": "Staffordshire"}, {"@type": "Place", "name": "Sutton Coldfield"}],
   "address": {
     "@type": "PostalAddress",
     "addressLocality": "Whittington",
@@ -59,8 +60,9 @@ const projects = [
     <span class="heritage-details"><strong>Workmanship guarantee<br/>on repairs &amp; replacements</strong></span>
   </aside>
 </div></section></div>
-<section class="about section" id="about"><div class="about-copy"><p class="eyebrow">EXPERIENCE THAT SHOWS</p><h2>Over 35 years of roofing<br/>in Staffordshire.</h2><p class="lead">Some of the roofs Stuart has worked on have lasted well over 30 years.</p><p>Excel Roofing is run by Stuart. From a small repair to a replacement flat roof, he takes the time to understand what your home needs. Speak to him directly for considered advice and a clear conversation about the work.</p><a class="text-link dark" href="#contact">Talk to Stuart about your roof</a><div class="signature"><span class="year">1989</span><span>Our story started here.<br/>Our work continues above you.</span></div></div><VanStory /></section>
-<section class="services section" id="services"><div class="section-heading reveal"><div><p class="eyebrow">WHAT WE DO</p><h2>Flat roof repairs<br/>and replacements</h2></div><p>Based in Whittington, near Lichfield, Stuart repairs and replaces flat roofs on garages and extensions across Staffordshire.<br/><a class="local-service-link" href="/flat-roofing-lichfield/">Flat roof repairs and replacements in Lichfield</a></p></div><div class="service-grid"><a href="#contact" aria-label="Discuss flat roofing with Stuart" class="service-card reveal" id="flat-roofing"><span class="number">01</span><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path pathLength="1" d="M6 20 32 8l26 12-26 12L6 20Zm0 8 26 12 26-12M6 36l26 12 26-12"/></svg><h3>Flat roofing</h3><p><span class="service-description-long">New flat roofs and replacements for extensions, garages and the spaces that make your house a home.</span><span class="service-description-short">New and replacement flat roofs for extensions and garages.</span></p><span class="text-link dark">Discuss your project</span></a><a href="#contact" aria-label="Discuss roof repairs with Stuart" class="service-card reveal" id="repairs"><span class="number">02</span><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path pathLength="1" d="m6 24 26-18 26 18M14 20v25h36V20M28 23l-5 10h11l-5 10"/></svg><h3>Roof repairs</h3><p><span class="service-description-long">A leak, worn finish or an area of concern? We’ll help you understand the problem and the next step.</span><span class="service-description-short">Leaks or wear? Get advice on the problem and the next step.</span></p><span class="text-link dark">Tell us what’s wrong</span></a></div></section>
+<section class="about section" id="about"><div class="about-copy"><p class="eyebrow">EXPERIENCE THAT SHOWS</p><h2>Over 35 years of roofing<br/>in Staffordshire.</h2><p class="lead">Some of the flat roofs Stuart has worked on have lasted <strong>well over 30 years.</strong></p><p>Excel Roofing is run by Stuart. From a small repair to a replacement flat roof, he takes the time to understand what your home needs. Speak to him directly for considered advice and a clear conversation about the work.</p><a class="text-link dark" href="#contact">Talk to Stuart about your roof</a><div class="signature"><span class="year">1989</span><span>Our story started here.<br/>Our work continues above you.</span></div></div><VanStory /></section>
+<section class="services section" id="services"><div class="section-heading reveal"><div><p class="eyebrow">WHAT WE DO</p><h2>Flat roof repairs<br/>and replacements</h2></div><p>Based in Whittington, Stuart works on garages, extensions and commercial roofs across Staffordshire and in Sutton Coldfield. See his work in <a class="town-link" href="/flat-roofing-lichfield/">Lichfield</a> and <a class="town-link" href="/flat-roofing-sutton-coldfield/">Sutton Coldfield</a>.</p></div><div class="service-grid"><a href="#installation" aria-label="See how Stuart installs a flat roof" class="service-card reveal" id="flat-roofing"><span class="number">01</span><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path pathLength="1" d="M6 20 32 8l26 12-26 12L6 20Zm0 8 26 12 26-12M6 36l26 12 26-12"/></svg><h3>Flat roofing</h3><p><span class="service-description-long">New flat roofs and replacements for extensions, garages and the spaces that make your house a home.</span><span class="service-description-short">New and replacement flat roofs for extensions and garages.</span></p><span class="text-link dark">See the installation process</span></a><a href="/flat-roof-repairs/" aria-label="Read about flat roof repairs" class="service-card reveal" id="repairs"><span class="number">02</span><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path pathLength="1" d="m6 24 26-18 26 18M14 20v25h36V20M28 23l-5 10h11l-5 10"/></svg><h3>Roof repairs</h3><p><span class="service-description-long">A leak, worn finish or an area of concern? We’ll help you understand the problem and the next step.</span><span class="service-description-short">Leaks or wear? Get advice on the problem and the next step.</span></p><span class="text-link dark">Explore flat roof repairs</span></a></div></section>
+<RoofProcess />
 <section class="material-spotlight section" id="materials" aria-labelledby="materials-title">
   <div class="material-card">
   <div class="material-photo">
@@ -91,3 +93,7 @@ const projects = [
 <SiteFooter />
 <script src="../scripts/site.js"></script>
 </body></html>
+
+<style>
+  .town-link { color: #10264d; text-decoration: underline; text-underline-offset: .2em; }
+</style>

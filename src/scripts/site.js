@@ -1,3 +1,5 @@
+import { roofingPages } from '../data/roofing-pages.mjs';
+
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('#intro');
 const introSpeed = intro.hasAttribute('data-local') ? 1.65 : 1;
@@ -342,11 +344,11 @@ window.addEventListener('resize',updateProjectCounter);
 configureGallery();
 }
 
-const contactPage = location.pathname.replace(/\/$/, '') === '/flat-roofing-lichfield' ? 'lichfield' : 'home';
+const contactPage = roofingPages[location.pathname.replace(/\/?$/, '/')] ?? 'unknown';
 let landingPage = contactPage;
 try {
  const previousPage = sessionStorage.getItem('excel-landing-page');
- if (previousPage === 'home' || previousPage === 'lichfield') landingPage = previousPage;
+ if (Object.values(roofingPages).includes(previousPage)) landingPage = previousPage;
  else sessionStorage.setItem('excel-landing-page', contactPage);
 } catch {}
 
