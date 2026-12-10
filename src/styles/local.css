@@ -53,7 +53,7 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   .local-hero.hero-arriving .headline-line {
-    animation:headline-arrive 460ms cubic-bezier(.23,1,.32,1) 35ms backwards;
+    animation:headline-arrive 600ms cubic-bezier(.23,1,.32,1) 35ms backwards;
   }
   .local-hero.hero-arriving .headline-line + .headline-line { animation-delay:105ms; }
   @keyframes headline-arrive {
@@ -69,12 +69,13 @@
   }
   @keyframes rule-arrive { from { transform:scaleX(0); } }
   figure.visible:not(.quick-reveal) .detail-frame img {
-    animation:detail-arrive 540ms cubic-bezier(.23,1,.32,1) backwards;
+    animation:detail-arrive 720ms cubic-bezier(.23,1,.32,1) backwards;
   }
-  @keyframes detail-arrive { from { transform:translateY(2%) scale(1.05); } }
-  .local-hero.hero-arriving .opening-photo img { animation:roof-settle 720ms cubic-bezier(.23,1,.32,1) both; }
+  @keyframes detail-arrive { from { transform:scale(1.045); } }
+  body:not(:has(:target)) .local-hero .opening-photo img { animation:roof-settle 900ms cubic-bezier(.2,.7,.25,1) backwards; }
+  body:has(#intro:not([hidden]):not(.leaving)) .opening-photo img { animation-play-state:paused; }
   @keyframes roof-settle { from { transform:scale(1.035); } to { transform:scale(1); } }
-  figure.visible:not(.quick-reveal) figcaption { animation:caption-in 260ms cubic-bezier(.23,1,.32,1) 65ms backwards; }
+  figure.visible:not(.quick-reveal) figcaption { animation:caption-in 400ms cubic-bezier(.23,1,.32,1) 65ms backwards; }
   @keyframes caption-in { from { opacity:0; transform:translateY(5px); } }
 }
 

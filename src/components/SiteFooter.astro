@@ -34,10 +34,12 @@ const {local = false, secondary = false} = Astro.props;
   .footer-main .footer-links a { display:inline-flex; align-items:center; min-height:44px; }
 }
 
-.local-footer .footer-bottom { font-size:13px; line-height:1.5; }
-.local-footer .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
+.footer-bottom { font-size:13px; line-height:1.5; }
+.footer-bottom a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
 @media(max-width:760px) {
-  .local-footer .footer-main nav { gap:0; }
+  .footer-bottom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 14px; align-items:center; }
+  .footer-bottom a { width:fit-content; margin:0; }
+  .footer-bottom span { align-self:start; }
   .local-footer .footer-main nav a { display:inline-flex; align-items:center; min-height:44px; }
 }
 @media (max-width:480px) {

@@ -28,7 +28,7 @@ const reviews = [
       </div>
       <div class="quotes">
         {reviews.map(({ name, excerpt }) => (
-          <figure>
+          <figure class="reveal">
             <blockquote>“{excerpt}”</blockquote>
             <figcaption>{name} <span>· Google review</span></figcaption>
           </figure>
@@ -64,5 +64,9 @@ const reviews = [
   .quotes blockquote { margin:0; max-width:30ch; font-size:clamp(18px,1.6vw,24px); line-height:1.42; }
   .quotes figcaption { margin-top:12px; font-size:14px; font-weight:600; }
   .quotes figcaption span { font-weight:400; }
+  @media(min-width:701px) and (prefers-reduced-motion:no-preference) {
+    .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(2) { transition-delay:65ms; }
+    .quotes figure:global(.visible):not(:global(.quick-reveal)):nth-child(3) { transition-delay:130ms; }
+  }
   @media(max-width:700px) { .quotes { grid-template-columns:1fr; } }
 </style>

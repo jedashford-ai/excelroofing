@@ -96,7 +96,11 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
     .guide-actions .button { width:auto; min-width:108px; min-height:46px; padding:13px 21px; }
   }
   @media (prefers-reduced-motion:no-preference) {
-    .guide-hero.hero-arriving .guide-photo { animation:guide-image-settle 620ms cubic-bezier(.23,1,.32,1) both; }
+    :global(body:not(:has(:target))) .guide-photo { animation:guide-image-settle 900ms cubic-bezier(.2,.7,.25,1) backwards; }
+    :global(body:not(:has(:target))) .guide-hero h1 { animation:guide-title-arrive 620ms cubic-bezier(.23,1,.32,1) backwards; }
+    :global(body:has(#intro:not([hidden]):not(.leaving))) .guide-photo,
+    :global(body:has(#intro:not([hidden]):not(.leaving))) .guide-hero h1 { animation-play-state:paused; }
+    @keyframes guide-title-arrive { from { opacity:.45; transform:translateY(9px); } }
     @keyframes guide-image-settle { from {transform:scale(1.035)} }
     .guide-actions .button:active { transform:scale(.98); }
   }
