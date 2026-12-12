@@ -14,7 +14,7 @@
       animation: var(--entrance, detail-in) .82s cubic-bezier(.22,1,.36,1) var(--wait, 0ms) backwards;
     }
     [data-enter="heading"] { animation: none !important; }
-    [data-shown] .entrance-word {
+    [data-enter="heading"][data-shown] .entrance-word {
       animation: word-in .95s cubic-bezier(.22,1,.36,1) var(--beat) backwards;
     }
     [data-enter="panel"] { --entrance: panel-in; }

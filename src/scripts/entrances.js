@@ -46,7 +46,7 @@ function prepare() {
     .material-card,.material-specs > div,.heritage-badge,.contact-person,.direct-call,
     .whatsapp-contact,.alternative-call,.contact-email,.review-summary,.comparison-table,
     .case-stage,.project,form,.button,button,.archive-print)`, 'panel');
-  add('main img:not(.hero-image,.guide-photo,.opening-photo img), .project-image', 'photo');
+  add('main img:not(.hero-image,.guide-photo,.opening-photo img)', 'photo');
   for (const button of document.querySelectorAll('main .button')) {
     if (button.childElementCount) continue;
     const label = document.createElement('span');
@@ -54,12 +54,12 @@ function prepare() {
     label.append(...button.childNodes);
     button.append(label);
   }
-  add('.entrance-label', 'detail', 110);
+  add('.entrance-label', 'detail', 185);
   add('.hero-copy,.guide-intro,.hero-actions a,.guide-actions a', 'detail', 220);
   add(`main :is(p:not(.hero-established),blockquote,figcaption,.review-source > *,
     .quality-label,.signature,.material-specs dt,.material-specs dd,.heritage-badge > *,
     .direct-call > *,.whatsapp-contact small,.alternative-call > *,.contact-email > *,
-    .review-summary > *, .project-caption,.service-card svg,button > svg,form > *,
+    .review-summary > *, .project-caption,.service-card .number,.service-card svg,button > svg,form > *,
     .comparison-table tr,.guide-prose li), main a:not(p a,li a,figcaption a),
     footer :is(a,p)`, 'detail', 65);
 
@@ -69,7 +69,7 @@ function prepare() {
       observer.unobserve(entry.target);
       entry.target.dataset.shown = '';
     }
-  }, {rootMargin: '0px 0px 64px 0px', threshold: 0});
+  }, {rootMargin: '0px 0px 80px 0px', scrollMargin: '0px 64px', threshold: 0});
 
   // Wait for the logo to move away so it doesn't cover the first entrances.
   const gate = new MutationObserver(start);
@@ -82,22 +82,23 @@ function prepare() {
     targets.forEach(el => observer.observe(el));
   }
   start();
+  function finish(el) {
+    observer.unobserve(el);
+    targets.delete(el);
+    el.removeAttribute('data-enter');
+    el.removeAttribute('data-shown');
+  }
   document.addEventListener('focusin', event => {
+    event.target.querySelectorAll('[data-enter]').forEach(finish);
     // Finish focused controls permanently, including their containing card.
     for (let el = event.target; el; el = el.parentElement) {
-      if (!targets.has(el)) continue;
-      observer.unobserve(el);
-      el.removeAttribute('data-enter');
-      el.removeAttribute('data-shown');
+      if (targets.has(el)) finish(el);
     }
   });
   reduced.addEventListener('change', () => {
     gate.disconnect();
     observer.disconnect();
-    targets.forEach(el => {
-      el.removeAttribute('data-enter');
-      el.removeAttribute('data-shown');
-    });
+    targets.forEach(finish);
   }, {once:true});
 }
 
