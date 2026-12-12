@@ -12,7 +12,7 @@ const stages = [
 <RoofGuide
   title="Flat Roof Repairs in Lichfield & Staffordshire | Excel Roofing"
   description="Leaking garage, extension or commercial flat roof? Speak to Stuart about flat roof repairs around Lichfield, Staffordshire and Sutton Coldfield. See a local roof renewal."
-  heading="Flat roof repairs" kind="repairs"
+  kind="repairs"
   introduction="A leak above your garage, extension or business premises? Stuart repairs flat roofs in and around Lichfield, across Staffordshire and in Sutton Coldfield."
   image={photo('before-detail',1200)} imageSet={photoSet('before-detail')}
   imageAlt="Water gathered on a weathered Lichfield flat roof before Stuart renewed the covering."
@@ -23,9 +23,10 @@ const stages = [
     provider:{'@id':new URL('/#business',Astro.site).href},
     areaServed:['Lichfield','Staffordshire','Sutton Coldfield']
   }}>
+  <Fragment slot="heading">Flat roof <span class="title-accent">repairs</span></Fragment>
   <section class="guide-section" id="roof-assessment" aria-labelledby="repair-heading">
     <div class="guide-inner guide-columns">
-      <h2 id="repair-heading" class="guide-heading reveal">Can a leaking flat roof be repaired?</h2>
+      <h2 id="repair-heading" class="guide-heading reveal">Can a leaking flat roof <span class="title-accent">be repaired?</span></h2>
       <div class="guide-prose">
         <div class="reveal"><h3>When a local repair makes sense</h3>
           <p>Yes, if the damage is confined to one area and the surrounding covering and deck are sound. An opening at a seam, an edge or the junction with a wall is worth checking before deciding on a replacement.</p>
@@ -43,7 +44,7 @@ const stages = [
   <section class="guide-section guide-tint" id="lichfield-renewal" aria-labelledby="case-title">
     <div class="guide-inner">
       <header class="case-heading reveal">
-        <div><p class="case-date"><time datetime="2021-04">April 2021</time></p><h2 id="case-title" class="guide-heading">A flat roof renewal in Lichfield</h2></div>
+        <div><p class="case-date"><time datetime="2021-04">April 2021</time></p><h2 id="case-title" class="guide-heading">A flat roof renewal <span class="title-accent">in Lichfield</span></h2></div>
         <p>Stuart replaced the covering on this roof. His photos show the condition he found, the felt going down and the final finish.</p>
       </header>
       <div class="case-stages">
