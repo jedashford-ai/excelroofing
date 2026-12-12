@@ -1,4 +1,5 @@
 ---
+import Location from "./Location.astro";
 const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
 ---
 <section class:list={["contact section", { "local-contact": local }]} id="contact">
@@ -36,6 +37,7 @@ const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
     <div class="contact-email"><span>Email Stuart</span><a href="mailto:excelroofing@hotmail.co.uk">excelroofing@hotmail.co.uk</a></div>
   </div>
 </section>
+<Location />
 <style>
 .local-contact .contact-label { font-size:13px; letter-spacing:.07em; }
 @media(max-width:760px) {
