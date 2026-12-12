@@ -1,11 +1,12 @@
 ---
+import Guarantee from "../components/Guarantee.astro";
 import GoogleReviews from "../components/GoogleReviews.astro";
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import ContactSection from '../components/ContactSection.astro';
 
 const {
-  title, description, heading, introduction, image, imageAlt, imageSet, jump, jumpText,
+  title, description, introduction, image, imageAlt, imageSet, jump, jumpText,
   contactLabel, message, kind, schema
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
@@ -41,7 +42,7 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
           alt={imageAlt} width="1200" height="900" fetchpriority="high" />
         <div class="guide-hero-copy">
           <p class="hero-established"><span class="established-full">Established 1989.</span><span class="established-typing" aria-hidden="true"></span></p>
-          <h1 id="guide-title">{heading}</h1>
+          <h1 id="guide-title"><slot name="heading" /></h1>
           <p class="guide-intro">{introduction}</p>
           <div class="guide-actions">
             <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
@@ -49,6 +50,7 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
           </div>
           <GoogleReviews variant="hero" />
         </div>
+        <Guarantee />
       </section>
       <slot />
       <GoogleReviews />

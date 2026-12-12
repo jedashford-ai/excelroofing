@@ -27,7 +27,7 @@ const rows = [
 <RoofGuide
   title="Felt vs Rubber Flat Roofs | Built-up Felt & EPDM Compared"
   description="Compare Stuart’s three-layer felt flat roofs with EPDM rubber. See the differences in thickness, finish, maintenance access, fire performance and service life."
-  heading="Felt or rubber for a flat roof?" kind="comparison"
+  kind="comparison"
   introduction="Stuart builds up three layers of felt and finishes them with limestone chippings. An EPDM rubber roof uses a single waterproof sheet. Here’s what that means for your garage or extension."
   image="/images/flat-roofs/roof-abutment-1440.webp"
   imageSet="/images/flat-roofs/roof-abutment-480.webp 480w, /images/flat-roofs/roof-abutment-800.webp 800w, /images/flat-roofs/roof-abutment-1440.webp 1440w"
@@ -39,9 +39,10 @@ const rows = [
     about:['Built-up bitumen felt roofing','EPDM rubber flat roofing'],
     publisher:{'@id':new URL('/#business',Astro.site).href}
   }}>
+  <Fragment slot="heading">Felt or rubber for a <span class="title-accent">flat roof?</span></Fragment>
   <section class="guide-section comparison-section" id="comparison" aria-labelledby="table-title">
     <div class="guide-inner">
-      <h2 id="table-title" class="guide-heading reveal">Built-up felt and EPDM side by side</h2>
+      <h2 id="table-title" class="guide-heading reveal">Built-up felt and EPDM <span class="title-accent">side by side</span></h2>
       <table role="table" aria-labelledby="table-title" class="comparison-table">
         <thead role="rowgroup"><tr role="row"><th class="feature-head" scope="col" role="columnheader">Feature</th><th scope="col" role="columnheader">Stuart’s built-up felt</th><th scope="col" role="columnheader">EPDM rubber</th></tr></thead>
         <tbody role="rowgroup">{rows.map(row => <tr role="row"><th scope="row" role="rowheader">{row.feature}</th><td role="cell">{row.felt}</td><td role="cell">{row.rubber}</td></tr>)}</tbody>
@@ -51,7 +52,7 @@ const rows = [
   </section>
   <section class="guide-section guide-tint" aria-labelledby="method-title">
     <div class="guide-inner guide-columns">
-      <div class="reveal"><h2 class="guide-heading" id="method-title">Traditional method, modern materials.</h2></div>
+      <div class="reveal"><h2 class="guide-heading" id="method-title">Traditional method, <span class="title-accent">modern materials.</span></h2></div>
       <div class="guide-prose reveal">
         <p>Stuart uses Polyglass FLEXO S6 PREMIUM, a reinforced bitumen membrane. The reinforcement helps resist punctures and the modified bitumen gives the felt flexibility. The layered construction, the way the felt turns up the wall and the protection over the surface are why he chooses this approach for his roofs.</p>
         <p><a class="guide-link" href="/#installation">See Stuart’s installation, from decking to chippings</a></p>

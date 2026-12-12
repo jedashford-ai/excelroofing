@@ -1,0 +1,35 @@
+<div class="hero-bottom guarantee-position">
+  <aside class="heritage-badge" aria-label="Workmanship guarantee">
+    <span class="heritage-date"><span>MINIMUM</span><strong>10 years</strong></span>
+    <span class="heritage-details"><strong>Workmanship guarantee<br/>on repairs &amp; replacements</strong></span>
+  </aside>
+</div>
+<style is:global>
+  h2 .title-accent { color: #12678f; }
+  .hero h1 .title-accent, .contact h2 .title-accent { color: #92d5fa; }
+  .hero .heritage-date strong { white-space: nowrap; }
+  .local-hero .guarantee-position { z-index: 1; }
+  .local-hero:has(.local-photo-caption) .guarantee-position { bottom: 55px; }
+
+  /* Stack below the review link when there isn't room next to the copy. */
+  @media (max-width: 1120px) {
+    .hero:is(.local-hero, .guide-hero) { align-content: center; }
+    .hero:is(.local-hero, .guide-hero) .guarantee-position {
+      position: relative; inset: auto; justify-content: flex-start; margin-top: 16px;
+    }
+    .local-hero .guarantee-position { margin-inline: 6vw; margin-bottom: 36px; }
+    .local-hero:has(.local-photo-caption) .guarantee-position { margin-bottom: 60px; }
+    .hero.local-hero .intro-copy { padding-bottom: 0; }
+    .hero.local-hero:has(.local-photo-caption) .intro-copy { padding-bottom: 0; }
+  }
+  @media (max-width: 760px) {
+    .hero:is(.local-hero, .guide-hero) { align-content: end; }
+    .local-hero .guarantee-position { margin-bottom: 30px; }
+  }
+  @media (max-width: 400px) {
+    .hero .heritage-badge { gap: 3vw; padding: 14px 3.5vw; }
+    .hero .heritage-date { padding-right: 3vw; }
+    .hero .heritage-date strong { font-size: 7.5vw; }
+    .hero .heritage-details strong { font-size: clamp(11px, 3.35vw, 13px); }
+  }
+</style>

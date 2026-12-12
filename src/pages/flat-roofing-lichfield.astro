@@ -62,7 +62,7 @@ const details = [
     </div>
   </section>
   <section class="local-section"><div class="work-inner">
-    <div class="reveal"><h2>Flat roofs installed by Stuart.</h2></div>
+    <div class="reveal"><h2>Flat roofs <span class="title-accent">installed by Stuart.</span></h2></div>
     <div class="photo-pair">{details.map(d => <figure class="reveal">
       <div class="detail-frame"><img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/></div>
       <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>

@@ -1,4 +1,5 @@
 ---
+import Guarantee from "./Guarantee.astro";
 import StuartIntro from "./StuartIntro.astro";
 import GoogleReviews from "./GoogleReviews.astro";
 import SiteHeader from "./SiteHeader.astro";
@@ -55,7 +56,7 @@ const service = {
       <div class="overlap-track">
         <section class="hero local-hero" aria-labelledby="local-heading">
           <div class="intro-copy">
-            <h1 id="local-heading"><b class="headline-line">Flat roofing</b> <b class="headline-line">in {city}<span>.</span></b></h1>
+            <h1 id="local-heading"><b class="headline-line">Flat roofing</b> <b class="headline-line">in <span class="title-accent">{city}.</span></b></h1>
             <p class="hero-copy">{heroText}</p>
             <div class="hero-actions">
               <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
@@ -70,6 +71,7 @@ const service = {
           <div class="opening-photo">
             <img src={image} srcset={imageSources} sizes={imageSources ? "(max-width:760px) max(100vw, 90svh), 100vw" : undefined} width={imageWidth} height={imageHeight} fetchpriority="high" alt={imageAlt}/>
           </div>
+          <Guarantee />
           {photoCaption && <p class="local-photo-caption">{photoCaption}</p>}
         </section>
       </div>
