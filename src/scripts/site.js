@@ -8,7 +8,6 @@ const introEvents = new AbortController();
 let introTimer;
 let introFailsafe;
 function endIntro() {
- document.querySelector('.hero').classList.remove('hero-arriving');
  clearIntro();
 }
 function clearIntro() {
@@ -44,15 +43,13 @@ if (!intro.hidden && !reduced.matches) {
   const from = logo.getBoundingClientRect();
   const to = document.querySelector('#header-logo').getBoundingClientRect();
   intro.classList.add('leaving');
-  const heroSection = document.querySelector('.hero');
-  heroSection.classList.add('hero-arriving');
   logo.style.transformOrigin = 'top left';
   const animation = animateIntro(logo,[{transform:'translate(0, 0) scale(1)'},{transform:`translate(${to.left-from.left}px, ${to.top-from.top}px) scale(${to.width/from.width})`}],{duration:800,easing:'cubic-bezier(.65,0,.2,1)'});
   animation.finished.then(() => {
    if (intro.hidden) return;
    clearIntro();
    if (reduced.matches) return;
-   const line = heroSection.querySelector('.hero-established');
+   const line = document.querySelector('.hero-established');
    const text = line.querySelector('.established-full').textContent;
    const typed = line.querySelector('.established-typing');
    line.classList.add('is-typing');
@@ -66,9 +63,7 @@ if (!intro.hidden && !reduced.matches) {
      finishTyping();
      return;
     }
-    if (count === 0) heroSection.classList.add('headline-started');
     typed.textContent = text.slice(0, ++count);
-    if (count === text.lastIndexOf('9') + 1) heroSection.classList.add('date-revealed');
     if (count === text.length) {
      line.classList.add('typing-finished');
      setTimeout(finishTyping, 1000);
@@ -180,48 +175,8 @@ document.querySelector('footer [aria-label="Back to top"]').addEventListener('cl
 });
 for (const event of ['wheel','touchstart','keydown']) window.addEventListener(event, () => { returningHome = false; }, {passive:true});
 brand.addEventListener('animationend', () => brand.classList.remove('roof-accent'));
-if (document.documentElement.classList.contains('js-motion')) {
- let previousY = scrollY;
- let previousTime = performance.now();
- let fastUntil = 0;
- window.addEventListener('scroll', () => {
-  const now = performance.now();
-  if (Math.abs(scrollY - previousY) / Math.max(16, now - previousTime) > 1.25) fastUntil = now + 180;
-  previousY = scrollY;
-  previousTime = now;
- }, {passive:true});
- const observer = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-   if (!entry.isIntersecting) continue;
-   if (performance.now() < fastUntil) entry.target.classList.add('quick-reveal');
-   entry.target.classList.add('visible');
-   observer.unobserve(entry.target);
-  }
- }, {threshold:.07});
- document.querySelectorAll('.reveal, .material-specs, .project-0 .project-image').forEach(el => observer.observe(el));
-
- // Observe each print after decoding so slow images cannot miss their entrance.
- const photoObserver = new IntersectionObserver(entries => {
-  for (const entry of entries) {
-   if (entry.intersectionRatio < 0.18) continue;
-   if (entry.target.matches('.archive-print')) entry.target.closest('.van-story').querySelector('.modern-frame').classList.add('visible');
-   entry.target.classList.add('visible');
-   photoObserver.unobserve(entry.target);
-  }
- }, {threshold: 0.18, rootMargin: '0px 0px -6% 0px'});
- document.querySelectorAll('.van-story img').forEach(async image => {
-  const target = image.parentElement;
-  try {
-   await image.decode();
-   if (target.matches('.archive-print')) await document.querySelector('.modern-frame img').decode().catch(() => {});
-   photoObserver.observe(target);
-  } catch {
-   target.classList.add('visible');
-  }
- });
-}
 clearTimeout(window.excelMotionFallback);
-reduced.addEventListener('change',()=>{if(reduced.matches){endIntro();document.documentElement.classList.remove('js-motion');}});
+reduced.addEventListener('change',()=>{if(reduced.matches){endIntro();}});
 
 // Native horizontal scrolling preserves normal vertical touch scrolling.
 const projectGallery = document.querySelector('#project-grid');

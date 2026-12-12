@@ -1,7 +1,9 @@
 ---
+import Entrances from "./Entrances.astro";
 import IntroLogo from "./IntroLogo.astro";
 const {local = false, secondary = false} = Astro.props;
 ---
+<Entrances />
 <div id="intro" class="intro" data-local={local || undefined} hidden><div class="intro-logo"><IntroLogo /></div><span class="intro-caption">CRAFT & CONFIDENCE · ESTABLISHED 1989</span></div>
 <script is:inline>
   // Establish the first frame before the header and photos can paint.
@@ -10,10 +12,8 @@ const {local = false, secondary = false} = Astro.props;
     let seen = false;
     try { seen = sessionStorage.getItem('excel-intro-v2') === 'seen'; } catch {}
     intro.hidden = (seen || Boolean(location.hash)) && new URLSearchParams(location.search).get('intro') !== 'replay';
-    if ('IntersectionObserver' in window) document.documentElement.classList.add('js-motion');
     window.excelMotionFallback = setTimeout(() => {
       intro.hidden = true;
-      document.documentElement.classList.remove('js-motion');
     }, 4000);
   }
 </script>
