@@ -1,0 +1,155 @@
+import { roofingPages } from '../data/roofing-pages.mjs';
+
+const id = 'G-37F0TMM0ML';
+const panel = document.querySelector('#cookie-panel');
+const preferences = document.querySelector('[data-preferences]');
+const live = panel.dataset.live === 'yes' && location.hostname === 'excelroofingltd.com';
+const key = 'excel-consent-v1';
+const lifetime = 180 * 86400;
+const page = roofingPages[location.pathname] || 'privacy';
+let enabled = false;
+let landing = page;
+let returnFocus = false;
+
+function choice() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(key));
+    if (saved?.expires > Date.now() && ['yes','no'].includes(saved.value)) return saved.value;
+  } catch { /* Storage may be blocked. */ }
+}
+function clearAnalytics() {
+  try { sessionStorage.removeItem('excel-landing-page'); } catch {}
+  for (const cookie of document.cookie.split(';')) {
+    const name = cookie.split('=')[0].trim();
+    if (!/^_ga(?:_[A-Z0-9]+)?$/i.test(name)) continue;
+    for (const domain of ['', '; Domain=excelroofingltd.com']) {
+      document.cookie = name + '=; Max-Age=0; Path=/' + domain;
+    }
+  }
+}
+function gtag() { window.dataLayer.push(arguments); }
+function track(event, params = {}) {
+  if (!enabled) return;
+  gtag('event',event,{send_to:id,entry_page:landing,site_page:page,...params});
+}
+
+function start() {
+  if (enabled) return;
+  enabled = true;
+  try {
+    const first = sessionStorage.getItem('excel-landing-page');
+    if ([...Object.values(roofingPages),'privacy'].includes(first)) landing = first;
+    else sessionStorage.setItem('excel-landing-page',page);
+  } catch {}
+  // Preview builds exercise the same queue locally, with no external tag or beacon.
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = gtag;
+  gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied'});
+  gtag('consent','update',{analytics_storage:'granted'});
+  gtag('js',new Date());
+  const config = {
+    allow_google_signals:false,allow_ad_personalization_signals:false,
+    cookie_expires:lifetime,cookie_update:false,
+    page_location:location.origin + location.pathname,
+    page_referrer:document.referrer ? new URL(document.referrer).origin : ''
+  };
+  if (location.hash === '#analytics-debug') config.debug_mode = true;
+  gtag('config',id,config);
+  if (live) {
+    const script = document.createElement('script');
+    script.async = true;
+    script.referrerPolicy = 'origin';
+    script.src = 'https://www.googletagmanager.com/gtag/js?id=' + id;
+    document.head.append(script);
+  }
+  measureEngagement();
+}
+
+function stop() {
+  clearAnalytics();
+  if (!enabled) return;
+  enabled = false;
+  window['ga-disable-' + id] = true;
+  location.reload();
+}
+preferences.hidden = false;
+preferences.onclick = () => {
+  returnFocus = true;
+  panel.hidden = false;
+  panel.querySelector('button').focus();
+};
+panel.querySelectorAll('button').forEach(button => button.onclick = () => {
+  const value = button.value;
+  try { localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+lifetime*1000})); } catch {}
+  panel.hidden = true;
+  if (returnFocus) preferences.focus();
+  if (value === 'yes') start();
+  else stop();
+});
+const saved = choice();
+panel.hidden = Boolean(saved);
+if (saved === 'yes') start();
+else clearAnalytics();
+function sync() {
+  const current = choice();
+  if (current !== 'yes') stop();
+  else start();
+  panel.hidden = Boolean(current);
+}
+window.addEventListener('storage', e => { if (!e.key || e.key === key) sync(); });
+window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && enabled && choice() !== 'yes') stop();
+});
+
+document.addEventListener('click', e => {
+  if (!enabled) return;
+  const a = e.target.closest('a[href]');
+  if (!a) return;
+  if (a.matches('#directions .route')) return track('directions_click');
+  if (a.matches('.review-source a,.review-privacy')) return track('google_reviews_click');
+  const method = a.protocol === 'mailto:' ? 'email' : a.hostname === 'wa.me' ? 'whatsapp'
+    : a.protocol === 'tel:' ? (a.pathname.startsWith('01543') ? 'landline' : 'mobile') : null;
+  if (!method) return;
+  const placement = a.closest('.floating-call') ? 'floating' : a.closest('.header') ? 'header'
+    : a.closest('.hero') ? 'hero' : a.closest('#directions') ? 'directions'
+    : a.closest('#contact') ? 'contact' : 'body';
+  track('click_' + method,{contact_method:method,button_location:placement});
+  if (live) navigator.sendBeacon('/.netlify/functions/contact-tap',
+    new URLSearchParams({type:method,landingPage:landing,contactPage:page}));
+},{capture:true});
+
+function measureEngagement() {
+  const thresholds = [25,50,75,90];
+  let pending = false;
+  window.addEventListener('scroll', () => {
+    if (pending || !thresholds.length || scrollY <= 0) return;
+    pending = true;
+    requestAnimationFrame(() => {
+      pending = false;
+      const percent = 100*(scrollY + innerHeight)/document.documentElement.scrollHeight;
+      while (percent >= thresholds[0]) track('scroll_depth',{depth_percent:thresholds.shift()});
+    });
+  },{passive:true});
+  const contact = document.querySelector('#contact');
+  if (contact && 'IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      if (!entries.some(e=>e.isIntersecting)) return;
+      observer.disconnect();
+      track('contact_section_view');
+    },{threshold:.1});
+    observer.observe(contact);
+  }
+  for (const [selector,name] of [['#project-grid','gallery'],['#review-quotes','review'],['#installation-stages','installation']]) {
+    const rail = document.querySelector(selector);
+    if (!rail) continue;
+    let last = rail.scrollLeft, timer;
+    rail.addEventListener('scroll', () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (Math.abs(rail.scrollLeft-last)>20) track(name+'_interaction');
+        last = rail.scrollLeft;
+      },200);
+    },{passive:true});
+  }
+}

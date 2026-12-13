@@ -1,6 +1,6 @@
 import { roofingPages } from '../../src/data/roofing-pages.mjs';
 
-const contactTypes = new Set(['mobile', 'landline', 'whatsapp']);
+const contactTypes = new Set(['mobile', 'landline', 'whatsapp', 'email']);
 
 export default async function recordContactTap(request) {
   if (request.method !== 'POST') return new Response(null, { status: 405 });
