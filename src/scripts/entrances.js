@@ -63,13 +63,26 @@ function prepare() {
     .comparison-table tr,.guide-prose li), main a:not(p a,li a,figcaption a),
     footer :is(a,p)`, 'detail', 65);
 
+  // Sample scroll speed without measuring any elements or changing active animations.
+  let previousY = scrollY;
+  let previousTime = performance.now();
+  let quickUntil = 0;
+  function sampleScroll() {
+    const now = performance.now();
+    const distance = Math.abs(scrollY - previousY);
+    if (distance > 1.4 * Math.min(40, Math.max(8, now - previousTime))) quickUntil = now + 150;
+    previousTime = now;
+    previousY = scrollY;
+  }
+  window.addEventListener('scroll', sampleScroll, {passive:true});
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
       observer.unobserve(entry.target);
+      if (entry.time < quickUntil) entry.target.dataset.quick = '';
       entry.target.dataset.shown = '';
     }
-  }, {rootMargin: '0px 0px 80px 0px', scrollMargin: '0px 64px', threshold: 0});
+  }, {rootMargin: '100px 0px 135px 0px', scrollMargin: '0px 64px', threshold: 0});
 
   // Wait for the logo to move away so it doesn't cover the first entrances.
   const gate = new MutationObserver(start);
@@ -87,6 +100,7 @@ function prepare() {
     targets.delete(el);
     el.removeAttribute('data-enter');
     el.removeAttribute('data-shown');
+    el.removeAttribute('data-quick');
   }
   document.addEventListener('focusin', event => {
     event.target.querySelectorAll('[data-enter]').forEach(finish);
@@ -97,6 +111,7 @@ function prepare() {
   });
   reduced.addEventListener('change', () => {
     gate.disconnect();
+    window.removeEventListener('scroll', sampleScroll);
     observer.disconnect();
     targets.forEach(finish);
   }, {once:true});
