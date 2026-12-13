@@ -72,20 +72,47 @@ function stop() {
   window['ga-disable-' + id] = true;
   location.reload();
 }
+const options = panel.querySelector('#cookie-options');
+const toggle = panel.querySelector('#cookie-toggle');
+const checkbox = options.querySelector('input');
+const accept = panel.querySelector('#cookie-accept');
+function setOptions(open) {
+  options.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+}
+function updateAction() {
+  accept.textContent = checkbox.checked ? 'Accept' : 'Save without analytics';
+}
+toggle.onclick = () => setOptions(options.hidden);
+checkbox.onchange = updateAction;
 preferences.hidden = false;
 preferences.onclick = () => {
   returnFocus = true;
+  checkbox.checked = choice() !== 'no';
+  updateAction();
+  setOptions(true);
   panel.hidden = false;
-  panel.querySelector('button').focus();
+  checkbox.focus();
 };
-panel.querySelectorAll('button').forEach(button => button.onclick = () => {
-  const value = button.value;
+panel.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (returnFocus) {
+    panel.hidden = true;
+    preferences.focus();
+  } else {
+    setOptions(false);
+    toggle.focus();
+  }
+});
+function saveChoice(value) {
   try { localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+lifetime*1000})); } catch {}
   panel.hidden = true;
   if (returnFocus) preferences.focus();
   if (value === 'yes') start();
   else stop();
-});
+}
+accept.onclick = () => saveChoice(checkbox.checked ? 'yes' : 'no');
+options.querySelector('button').onclick = () => saveChoice('no');
 const saved = choice();
 panel.hidden = Boolean(saved);
 if (saved === 'yes') start();
