@@ -20,6 +20,11 @@
     [data-enter="panel"] { --entrance: panel-in; }
     [data-enter="photo"] { --entrance: photo-in; }
     [data-enter="detail"] { --entrance: detail-in; }
+    [data-enter][data-shown][data-quick],
+    [data-enter="heading"][data-shown][data-quick] .entrance-word {
+      animation: quick-in .32s ease-out backwards;
+    }
+    @keyframes quick-in { from { opacity: .45; } }
     @keyframes word-in {
       from { opacity: 0; transform: translateY(.65em); clip-path: inset(0 -5% 65%); }
       to { opacity: 1; transform: none; clip-path: inset(-15% -5%); }
