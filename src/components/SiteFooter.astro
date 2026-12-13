@@ -1,4 +1,5 @@
 ---
+import Analytics from "./Analytics.astro";
 const {local = false, secondary = false} = Astro.props;
 ---
 <footer class:list={[{"local-footer": local}]}><div class="footer-main"><a href="#" aria-label="Back to top"><img src="/images/logo.svg" alt="Excel Roofing" width="175" height="126" loading="lazy"/></a><p>Flat roofing.<br/><strong>Established 1989.</strong></p><nav aria-label="Footer navigation" class="footer-links">
@@ -17,10 +18,13 @@ const {local = false, secondary = false} = Astro.props;
     <a href="/flat-roofing-tamworth/">Roofing in Tamworth</a>
     <a href="/flat-roofing-sutton-coldfield/">Roofing in Sutton Coldfield</a>
   </div>
-</nav></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Excel Roofing Ltd.</span><span>Lichfield & Staffordshire</span><a href="/privacy">Privacy</a><a href="https://jedashford.com/">Website by Jed Ashford</a></div></footer>
+</nav></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Excel Roofing Ltd.</span><span>Lichfield & Staffordshire</span><a href="/privacy/">Privacy</a><button type="button" data-preferences hidden>Cookie settings</button><a href="https://jedashford.com/">Website by Jed Ashford</a></div></footer>
 <a class="floating-call" href="tel:07973673255" aria-label="Call Stuart on 07973 673255" hidden><span class="floating-call-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4.8C3.8 3 3 3.8 3 4.8c0 9 7.2 16.2 16.2 16.2 1 0 1.8-.8 1.8-1.8V17l-5-2-1.8 2a13 13 0 0 1-7.2-7.2L9 8 7 3Z"/></svg></span><span><small>Tap to call Stuart</small><strong>07973 673255</strong></span></a>
 
+<Analytics />
 <style>
+.footer-bottom [data-preferences] { font:inherit; color:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
+.footer-bottom { flex-wrap:wrap; gap:12px; }
 .footer-main nav.footer-links { display:grid; grid-template-columns:repeat(3,auto); gap:clamp(14px,2.5vw,42px); }
 .footer-links div { display:flex; flex-direction:column; align-items:flex-start; }
 .footer-links a { padding-block:6px; line-height:1.4; }

@@ -1,0 +1,34 @@
+<aside id="cookie-panel" hidden aria-labelledby="cookie-title" data-live={import.meta.env.PUBLIC_INDEXABLE ? "yes" : "no"}>
+  <strong id="cookie-title">Help us improve our website</strong>
+  <p>May we use Google Analytics cookies and Netlify to see which pages you visit and when you tap a contact link? <a href="/privacy/">Privacy details</a></p>
+  <div>
+    <button type="button" value="yes">Accept analytics</button>
+    <button type="button" value="no">Reject analytics</button>
+  </div>
+</aside>
+<script src="../scripts/analytics.js"></script>
+<style>
+  #cookie-panel {
+    position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:18px;
+    z-index:40; width:min(415px,calc(100% - 36px)); max-height:70svh; overflow:auto;
+    background:#10264d; color:white; padding:20px; border:1px solid #aacfea80;
+    box-shadow:0 8px 36px #04142d40; border-radius:12px; text-align:left;
+    font:15px/1.45 Arial,sans-serif; letter-spacing:normal;
+  }
+  #cookie-panel[hidden],:global(body:has(#intro:not([hidden]))) #cookie-panel {display:none}
+  #cookie-title {font-size:18px; letter-spacing:-.02em}
+  #cookie-panel p {margin:6px 0 15px; color:#e0effa; font:inherit}
+  #cookie-panel a {color:#bce6ff; text-decoration:underline}
+  #cookie-panel div {display:flex; flex-wrap:wrap; gap:9px}
+  #cookie-panel button {flex:1 1 110px; min-height:44px; border:0; border-radius:6px; background:#bce6ff; color:#10264d; font:600 14px/1.2 Arial,sans-serif; padding:9px 4px; cursor:pointer}
+  #cookie-panel button:hover {background:white}
+  #cookie-panel :focus-visible {outline:2px solid white; outline-offset:3px}
+  @media(max-width:760px) {
+    #cookie-panel {left:10px; width:calc(100% - 20px); padding:15px; font-size:14px}
+    :global(body:has(.floating-call:not([hidden]))) #cookie-panel {bottom:calc(90px + env(safe-area-inset-bottom)); max-height:calc(100svh - 115px)}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    #cookie-panel {animation:cookie-in .38s ease-out}
+    @keyframes cookie-in {from{opacity:0;translate:0 9px}}
+  }
+</style>
