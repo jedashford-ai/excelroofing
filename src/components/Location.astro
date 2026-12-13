@@ -1,0 +1,63 @@
+---
+const address = "6 Middleton Road, Whittington, Lichfield WS14 9NB";
+const destination = encodeURIComponent(address + ", UK");
+---
+<section id="directions" aria-label="Excel Roofing location">
+  <div class="location-row">
+    <svg class="pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+    </svg>
+    <div class="location-copy">
+      <address>{address}</address>
+      <p>Stuart comes to you for roofing work. Please <a href="tel:07973673255">call ahead</a> if you plan to visit.</p>
+    </div>
+    <div class="location-actions">
+      <a class="route" href={`https://www.google.com/maps/dir/?api=1&destination=${destination}`} target="_blank" rel="noopener noreferrer">
+        Get directions
+        <svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16 16 4M4 4h12v12"/></svg>
+      </a>
+      <button type="button" aria-controls="location-map" aria-expanded="false" hidden>Show Google map</button>
+    </div>
+  </div>
+  <div id="location-map" hidden>
+    <iframe title="Excel Roofing on Middleton Road in Whittington" data-src={`https://www.google.com/maps?q=${destination}&z=15&output=embed`} referrerpolicy="no-referrer" allowfullscreen></iframe>
+  </div>
+</section>
+<script>
+  const button = document.querySelector<HTMLButtonElement>('#directions button');
+  const map = document.getElementById('location-map');
+  const frame = map?.querySelector('iframe');
+  if (button && map && frame) {
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      if (!frame.hasAttribute('src') && frame.dataset.src) frame.src = frame.dataset.src;
+      map.hidden = !map.hidden;
+      button.setAttribute('aria-expanded', String(!map.hidden));
+      button.textContent = map.hidden ? 'Show Google map' : 'Hide Google map';
+    });
+  }
+</script>
+<style>
+  #directions {background:#edf8fe;color:#10264d;padding:32px 5.6%;scroll-margin-top:100px}
+  .location-row,.location-actions,.route {display:flex;align-items:center}
+  .location-row {gap:20px;flex-wrap:wrap}
+  .pin {width:28px;box-sizing:content-box;padding:14px;border-radius:50%;background:#c9ebfc}
+  .location-copy {flex:1 1 390px}
+  address {font:inherit;font-size:clamp(18px,1.5vw,24px);font-weight:700;line-height:1.3;letter-spacing:-.025em}
+  .location-copy p {margin:6px 0 0;font-size:16px;line-height:1.5;color:#354c69}
+  .location-copy a,button {text-decoration:underline;text-underline-offset:4px;color:inherit}
+  .location-actions {gap:12px 24px;flex-wrap:wrap}
+  .route,button {font:inherit;font-size:16px;font-weight:700;min-height:48px;cursor:pointer}
+  .route {gap:12px;padding:12px 22px;background:#10264d;color:white;border-radius:50px;text-decoration:none}
+  .route:hover {background:#204676}
+  button {background:none;border:0;padding:0}
+  button:hover {text-decoration-thickness:2px}
+  iframe {display:block;width:100%;height:clamp(280px,40vh,440px);border:0;border-radius:16px;margin-top:24px}
+  @media(max-width:760px){
+    #directions {padding:28px 6%}
+    .pin {display:none}
+    .location-actions {width:100%;gap:8px 18px}
+    .route,button {font-size:15px}
+    .route {padding:12px 16px;gap:8px}
+  }
+</style>
