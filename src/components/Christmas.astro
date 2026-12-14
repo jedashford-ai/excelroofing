@@ -1,0 +1,112 @@
+---
+const flakes = Array.from({length: 48}, (_,i) => ({
+  x: (i*173)%460, y: (i*73)%240, r: 1+(i%4)*.45
+}));
+---
+<dialog id="christmas" aria-labelledby="christmas-title" aria-describedby="christmas-note">
+  <form method="dialog"><button aria-label="Close Christmas message" autofocus>×</button></form>
+  <div class="sky">
+    <svg viewBox="0 0 460 256" aria-hidden="true">
+      <defs>
+        <g id="festive-fir">
+          <path fill="#174962" d="M0 0l-16 32h7l-15 24h10l-17 28h62L14 56h10L9 32h7Z"/>
+          <path fill="#cfebff" d="M0 0l-16 32 16-7 16 7ZM-9 32l-15 24 24-9 24 9L9 32l9 16-18-7-18 7ZM-14 56l-17 28L0 73l31 11-17-28 9 19L0 66l-23 9Z"/>
+        </g>
+        <g id="festive-window" stroke="#243f61" stroke-width="3">
+          <rect width="27" height="30" fill="#ffda83" rx="2"/>
+          <path d="M13 0v30M0 14h27"/>
+        </g>
+      </defs>
+      <circle cx="56" cy="120" r="20" fill="#ffe6ac"/>
+      <circle cx="56" cy="120" r="27" fill="#ffe6ac" opacity=".1"/>
+      <path d="M0 174Q85 124 210 185T460 151V256H0" fill="#699cc6"/>
+      <use href="#festive-fir" transform="translate(25 142) scale(.9)"/>
+      <use href="#festive-fir" transform="translate(85 113) scale(1.25)"/>
+      <use href="#festive-fir" transform="translate(420 101) scale(1.5)"/>
+      <use href="#festive-fir" transform="translate(367 144) scale(.9)"/>
+      <path fill="#d9edff" d="M0 209Q100 180 230 210T460 195V256H0"/>
+      <g fill="#375579">
+        <path d="M133 164h181v65H133zM277 130h19v33h-19z"/>
+        <path stroke="#fff" stroke-width="7" stroke-linecap="round" d="M275 130h23"/>
+        <path stroke="#102749" stroke-width="13" d="M121 164h205"/>
+        <path stroke="#fff" stroke-width="12" stroke-linecap="round" d="M122 157q26-5 52 0t51 0 51 0 49 0"/>
+        <path d="M202 225v-42a19 19 0 0 1 38 0v42" fill="#b6393f"/>
+        <circle cx="221" cy="191" r="9" fill="none" stroke="#62b897" stroke-width="5"/>
+        <circle cx="232" cy="209" r="2" fill="#ffdc80"/>
+        <use href="#festive-window" x="153" y="181"/>
+        <use href="#festive-window" x="263" y="181"/>
+        {Array.from({length:17},(_,i)=><circle class="bulb" cx={127+i*12} cy="169" r="3" fill={['#ffbc60','#ff6964','#82ebd1'][i%3]} style={`animation-delay:-${i*.38}s`}/>)}
+      </g>
+      <g transform="translate(351 193)">
+        <path d="M-14 11l-18-10m46 10L32-4" stroke="#482e27" stroke-width="3"/>
+        <circle cy="14" r="20" fill="white"/><circle cy="-12" r="15" fill="white"/>
+        <path d="M-16-22h32M-9-23v-11H9v11" stroke="#112543" stroke-width="5"/>
+        <path d="M-13-1q12 6 26 0M8 1l7 14" stroke="#db3f43" stroke-width="6" fill="none"/>
+        <circle cx="-8" cy="-15" r="1.8"/><circle cx="2" cy="-15" r="1.8"/><path d="M-4-12l-17 4h17" fill="#ed852d"/>
+      </g>
+      <path d="M0 214Q60 239 174 222T460 224V256H0" fill="white"/>
+      <g fill="white">{flakes.map(({x,y,r},i)=><circle class="flake" cx={x} cy={y} r={r} style={`animation-duration:${5+i%7}s;animation-delay:-${i*.73}s`}/>)}</g>
+    </svg>
+    <div class="greeting">
+      <h2 id="christmas-title">Merry Christmas!</h2>
+      <span>From Stuart at Excel Roofing</span>
+    </div>
+  </div>
+  <div class="message">
+    <strong>24–26 December</strong>
+    <p id="christmas-note">From Christmas Eve to Boxing Day, please contact me <b>only by WhatsApp message or email.</b></p>
+    <div class="actions">
+      <a href="https://wa.me/447973673255" target="_blank" rel="noopener">Message on WhatsApp</a>
+      <a href="mailto:excelroofing@hotmail.co.uk">Email Stuart</a>
+    </div>
+  </div>
+</dialog>
+<script>
+  const card = document.querySelector<HTMLDialogElement>('#christmas');
+  const today = new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+  const preview = location.hostname.endsWith('.netlify.app') || import.meta.env.DEV;
+  const key = 'excel-christmas-2026';
+  let seen = false;
+  try { seen = sessionStorage.getItem(key) === '1'; } catch {}
+  const reload = (performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming)?.type === 'reload';
+  if (card && (preview || /^(0[1-9]|1\d|2[0-6])\/12\/2026$/.test(today)) && (!seen || (preview && reload))) {
+    const show = () => {
+      if (document.querySelector('#intro:not([hidden])')) return window.setTimeout(show, 250);
+      if (window.scrollY > 80 || location.hash || document.querySelector('dialog[open]')) return;
+      card.showModal();
+      try { sessionStorage.setItem(key,'1'); } catch {}
+    };
+    window.setTimeout(show, 850);
+    card.addEventListener('click', e => { if (e.target === card) card.close(); });
+  }
+</script>
+<style>
+  :global(html:has(#christmas[open])) { overflow:hidden }
+  #christmas { position:fixed; inset:0; margin:auto; width:min(460px,92vw); max-width:none; max-height:92dvh; border:0; border-radius:24px; padding:0; text-align:center; background:white; color:#10264d; box-shadow:0 24px 90px #00133666; overscroll-behavior:contain }
+  #christmas::backdrop { background:#051830a8; backdrop-filter:blur(5px) }
+  form { position:absolute; right:6px; top:6px; z-index:2 }
+  button { border:none; background:transparent; color:white; font:26px/1 Arial; cursor:pointer; width:40px; height:40px; border-radius:50% }
+  button:hover { background:#ffffff22 }
+  button:focus-visible { outline:2px solid white; outline-offset:-5px }
+  .sky { position:relative; background:linear-gradient(#0b1e43,#255386 65%,#83b7e2); container-type:inline-size }
+  svg { display:block; width:100%; height:auto }
+  .greeting { position:absolute; inset:14% 0 auto; color:white; text-shadow:0 2px 5px #10264d }
+  #christmas-title { font:italic 10cqw/1.15 Georgia,serif; letter-spacing:-.05em; text-transform:none; margin:0 0 1.6cqw; color:#ffe6ac }
+  .greeting span { font-size:3.6cqw; font-weight:500 }
+  .message { padding:0 6% 7%; margin-top:-1px; position:relative; background:white }
+  .message strong { display:block; font-size:clamp(22px,5vw,27px); line-height:1.2; letter-spacing:-.04em }
+  #christmas-note { margin:12px auto 22px; max-width:34ch; font-size:16px; line-height:1.5; color:#334866 }
+  .actions { display:flex; gap:10px }
+  .actions a { flex:auto; border-radius:30px; text-decoration:none; font-size:14px; line-height:1.25; font-weight:700; padding:16px 10px; background:#e1effc; color:#10264d }
+  .actions a:first-child { background:#106951; color:white }
+  .actions a:hover { background:#10264d; color:white }
+  @media(max-width:450px){ .actions { flex-direction:column } }
+  @media(prefers-reduced-motion:no-preference){
+    #christmas[open] { animation:unwrap .55s cubic-bezier(.2,.86,.34,1.16) }
+    .flake { animation:snow linear infinite; opacity:.65 }
+    .bulb { animation:twinkle 1s ease-in-out infinite alternate }
+  }
+  @keyframes unwrap { from { opacity:0; transform:translateY(25px) scale(.9) } }
+  @keyframes snow { from { transform:translate(-10px,-250px) } to { transform:translate(15px,250px) } }
+  @keyframes twinkle { to { opacity:.5; filter:drop-shadow(0 0 4px gold) } }
+</style>
