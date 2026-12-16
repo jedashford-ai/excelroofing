@@ -70,11 +70,15 @@ const questions = [
   <section class="guide-section guide-tint">
     <div class="guide-inner">
       <h2 class="guide-heading reveal">Felt roofing projects <span class="title-accent">in Staffordshire</span></h2>
-      <div class="projects">
-        {projects.map(([photo,place,title,copy,alt,url,label]) => <article class="reveal">
+      <div class="projects reveal" id="felt-projects" role="region" aria-label="Felt roofing projects" tabindex="0">
+        {projects.map(([photo,place,title,copy,alt,url,label]) => <article>
           <a href={url} aria-label={label}><img src={`/images/projects/${photo}-600.webp`} srcset={`/images/projects/${photo}-600.webp 600w, /images/projects/${photo}-1200.webp 1200w`} sizes="(max-width:760px) 88vw, 30vw" loading="lazy" alt={alt} width="600" height="450" /></a>
           <small>{place}</small><h3>{title}</h3><p class="guide-caption">{copy}</p><a class="guide-link" href={url}>{label}</a>
         </article>)}
+      </div>
+      <div class="project-controls" hidden>
+        <button type="button" aria-controls="felt-projects" aria-label="Previous project" disabled></button>
+        <button type="button" aria-controls="felt-projects" aria-label="Next project"></button>
       </div>
     </div>
   </section>
@@ -88,6 +92,26 @@ const questions = [
   </section>
 </RoofGuide>
 <script>
+  const track = document.querySelector<HTMLElement>('#felt-projects');
+  const controls = document.querySelector<HTMLElement>('.project-controls');
+  if (track && controls && track.children.length > 1) {
+    const [prev, next] = controls.querySelectorAll('button');
+    const update = () => {
+      prev.disabled = track.scrollLeft <= 1;
+      next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 1;
+    };
+    const move = (direction: number) => {
+      const [first, second] = track.children;
+      const step = second.getBoundingClientRect().left - first.getBoundingClientRect().left;
+      track.scrollBy({left: direction * step});
+    };
+    prev.addEventListener('click', () => move(-1));
+    next.addEventListener('click', () => move(1));
+    track.addEventListener('scroll', update, {passive:true});
+    new ResizeObserver(update).observe(track);
+    controls.hidden = false;
+  }
+
   const clip = document.querySelector<HTMLVideoElement>('.boiler video');
   if (clip) {
     const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -127,8 +151,30 @@ const questions = [
   summary:after{content:'+';color:#12678f}
   details[open] summary:after{content:'−'}
   details p{padding-bottom:22px}
+  .project-controls{display:none}
   @media(max-width:760px){
-    .method,.projects{grid-template-columns:1fr;gap:34px}
+    .method{grid-template-columns:1fr;gap:34px}
+    .projects{
+      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;
+      gap:16px;margin-top:26px;padding-block:4px 12px;overflow-x:auto;
+      scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
+    }
+    .projects::-webkit-scrollbar{display:none}
+    article{scroll-snap-align:start;display:flex;flex-direction:column}
+    article:last-child{scroll-snap-align:end}
+    article a:last-child{margin-top:auto}
+    .project-controls:not([hidden]){display:flex;gap:8px;margin-top:6px}
+    .project-controls button{
+      display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;
+      border:1px solid #8aa7c0;border-radius:50%;background:transparent;color:#10264d;
+    }
+    .project-controls button:disabled{opacity:.4;cursor:default}
+    .project-controls button::before{
+      content:'';width:9px;height:9px;border-top:2px solid;border-right:2px solid;
+      transform:translateX(-2px) rotate(45deg);
+    }
+    .project-controls button:first-child::before{transform:translateX(2px) rotate(225deg)}
+    @media(prefers-reduced-motion:no-preference){.projects{scroll-behavior:smooth}}
     :global(.guide-hero.felt #guide-title){font-size:clamp(36px,10vw,60px)}
     .boiler{width:min(100%,300px)}
   }
