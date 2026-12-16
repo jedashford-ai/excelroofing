@@ -5,5 +5,6 @@ export const roofingPages = {
   '/flat-roofing-tamworth/': 'tamworth',
   '/commercial-flat-roofing/': 'commercial',
   '/flat-roof-repairs/': 'repairs',
+  '/felt-roofing/': 'felt-roofing',
   '/felt-vs-rubber-flat-roofs/': 'felt-vs-rubber'
 };
