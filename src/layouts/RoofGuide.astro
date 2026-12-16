@@ -46,14 +46,15 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
           <p class="guide-intro">{introduction}</p>
           <div class="guide-actions">
             <a class="button button-blue" href="tel:07973673255">Call Stuart</a>
-            <a class="guide-jump" href={jump}>{jumpText}</a>
+            <a class="guide-jump" href={jump ?? whatsappUrl}>{jumpText}</a>
           </div>
           <GoogleReviews variant="hero" />
         </div>
         <Guarantee />
       </section>
+      <slot name="afterHero" />
       <slot />
-      <GoogleReviews />
+      {!Astro.slots.has("afterHero") && <GoogleReviews />}
       <ContactSection local eyebrow={contactLabel} whatsappUrl={whatsappUrl} />
     </main>
     <SiteFooter local secondary />

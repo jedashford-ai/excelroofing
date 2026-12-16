@@ -1,4 +1,5 @@
 ---
+const { detailed = false } = Astro.props;
 const stages = [
   {
     image: 'process-deck',
@@ -23,7 +24,7 @@ const stages = [
 <section class="roof-process" id="installation" aria-labelledby="installation-title">
   <div class="installation-inner">
     <header class="installation-heading reveal">
-      <h2 id="installation-title">How Stuart builds a flat roof</h2>
+      <h2 id="installation-title">{detailed ? "How Stuart installs a felt roof" : "How Stuart builds a flat roof"}</h2>
       <p>One installation, from the bare deck to the finished roof. Photographed in <time datetime="2019-09">September 2019</time>.</p>
     </header>
     <ol id="installation-stages" role="list" aria-label="Flat roof installation stages" tabindex="0">
@@ -38,7 +39,11 @@ const stages = [
             />
             <figcaption>
               <h3><span aria-hidden="true">0{index + 1}</span>{stage.title}</h3>
-              <p>{stage.description}</p>
+              <p>{stage.description}{detailed && [
+                " A sound, even base supports the felt, so any damaged boards need attention before the covering goes on.",
+                " Each strip overlaps the next. Where the roof meets a wall, the felt turns up the brickwork to keep water out of the joint.",
+                " The stones shield the felt from sunlight. Look along the outside edge to see the darker strip that finishes the roof above the gutter."
+              ][index]}</p>
             </figcaption>
           </figure>
         </li>

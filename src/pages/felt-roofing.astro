@@ -1,0 +1,135 @@
+---
+import RoofGuide from '../layouts/RoofGuide.astro';
+import StuartIntro from '../components/StuartIntro.astro';
+import GoogleReviews from '../components/GoogleReviews.astro';
+import RoofProcess from '../components/RoofProcess.astro';
+
+const projects = [
+  ['repair-during','Lichfield · April 2021','Replacing the covering','The old roof held water around a satellite dish. With the dish and its timber base out of the way, Stuart could lay the felt across the roof.','Overlapping runs of new felt beside a tiled roof in Lichfield.','/flat-roof-repairs/#lichfield-renewal','See the roof before and after'],
+  ['tamworth-before','Tamworth · October 2020','Repairing the edge','The felt had come loose above the brick wall. The photos show how the edge looked before Stuart repaired the fascia and how he finished it above the new white board.','Torn felt hanging down above a brick wall in Tamworth.','/flat-roofing-tamworth/#work','See the repaired edge'],
+  ['surgery-edge','Lichfield · April 2020','A dental surgery roof','From the street, you can see the dark mineral edge just above the gutter. The view from above shows how the pale stone finish meets the adjoining walls.','Mineral felt edge above the gutter at a Lichfield dental surgery.','/flat-roofing-lichfield/#work','See both views of the surgery']
+];
+const questions = [
+  ['How long does a felt flat roof last?', 'Some roofs Stuart has worked on have lasted well over 30 years. The condition of the deck, how well the roof drains and the quality of the joints all affect its life. If you know when yours was laid, mention it when you call.'],
+  ['How much does a new felt roof cost?', 'Two roofs of the same size can cost different amounts if one needs new decking or has more corners and wall junctions. Send Stuart your postcode, approximate roof size and a photo from ground level. He can then arrange a visit to price the work.'],
+  ['Can new felt go over an old covering?', 'Sometimes. Stuart needs to check whether the old covering is secure and whether there’s moisture or damage underneath. If the boards are soft or wet, covering them over would leave the problem in place.'],
+  ['Why are there stones on a felt roof?', 'Stuart uses pale limestone chippings to shield the felt from sunlight. The felt underneath keeps the water out. Around the perimeter you’ll see a darker strip of felt with a mineral surface.'],
+  ['How many layers of felt does Stuart use?', 'Three. Together the waterproofing layers measure about 6 mm. That measurement excludes the timber deck below and the limestone chippings above.'],
+  ['Can you repair a leaking felt roof?', 'If the leak is confined to a joint or edge and the surrounding roof is sound, a local repair may be enough. Tell Stuart where you first noticed water indoors and whether it only appears in heavy rain.'],
+  ['Is felt suitable for a garage roof?', 'Yes. Stuart installs felt on standalone garages and garages attached to the house. For an attached garage, he’ll also look at the joint where the roof meets the house wall.'],
+  ['What guarantee does Excel Roofing offer?', 'Stuart gives a minimum 10-year workmanship guarantee on flat roof repairs and replacements. Ask him to explain what the guarantee covers for your particular job.']
+];
+---
+<RoofGuide
+  title="Felt Roofer in Lichfield & Staffordshire | Excel Roofing"
+  description="Stuart installs and repairs three-layer felt flat roofs across Staffordshire. See local work in Lichfield and Tamworth, then call or WhatsApp Stuart for a quote."
+  kind="felt"
+  introduction="Based in Whittington, near Lichfield, Stuart installs and repairs three-layer felt roofs for garages, extensions and business premises."
+  image="/images/projects/process-felt-1200.webp"
+  imageSet="/images/projects/process-felt-600.webp 600w, /images/projects/process-felt-1200.webp 1200w"
+  imageAlt="Overlapping strips of felt on Stuart’s flat roof before the limestone chippings go on."
+  jumpText="WhatsApp Stuart"
+  contactLabel="Looking for a felt roofer?"
+  message="Hi Stuart, I’d like to discuss a felt flat roof. My postcode is "
+  schema={{'@type':'Service',name:'Felt roofing in Lichfield and Staffordshire',serviceType:'Built-up felt flat roof installation, replacement and repair',provider:{'@id':new URL('/#business',Astro.site).href},areaServed:['Staffordshire','Lichfield','Tamworth','Sutton Coldfield']}}>
+  <Fragment slot="heading">Specialist felt roofer in <span class="title-accent">Staffordshire</span></Fragment>
+  <Fragment slot="afterHero">
+    <StuartIntro localIntroduction="When you call Excel Roofing, you speak to Stuart himself. He’s been fitting felt roofs since 1989. If you’ve spotted a leak, he can check the felt, the edges and the boards underneath and explain whether a repair will do." />
+    <GoogleReviews />
+  </Fragment>
+  <section class="guide-section guide-tint">
+    <div class="guide-inner method">
+      <div class="guide-prose reveal">
+        <p class="eyebrow">Stuart’s method</p>
+        <h2 class="guide-heading">What is <span class="title-accent">built-up felt?</span></h2>
+        <p>On a finished roof, you’ll mostly see pale stone. The waterproofing sits underneath. Stuart bonds three layers of reinforced felt together, overlapping the strips to form a continuous covering about 6 mm thick.</p>
+        <h3>Why Stuart uses felt</h3>
+        <p>On an extension, the roof often meets a brick wall on one side and a gutter on another. Stuart can shape the felt around those corners, turn it up the wall and finish the outer edge above the gutter.</p>
+        <p>Stuart uses Polyglass FLEXO S6 PREMIUM. The polyester inside the sheet gives it strength and the bitumen lets it flex. If one edge gets damaged, it may be possible to repair just that section.</p>
+        <p><a class="guide-link" href="/felt-vs-rubber-flat-roofs/">Compare felt and rubber roofs</a></p>
+      </div>
+      <figure class="boiler reveal">
+        <video muted playsinline loop preload="none" poster="/video/roofing-boiler.jpg" width="360" height="640" aria-label="Close-up of a roofing boiler in use">
+          <source src="/video/roofing-boiler.mp4" type="video/mp4" />
+        </video>
+        <figcaption>On site with Stuart · Roofing boiler</figcaption>
+      </figure>
+    </div>
+  </section>
+  <RoofProcess detailed />
+  <section class="guide-section">
+    <div class="guide-inner guide-columns">
+      <h2 class="guide-heading reveal">Where does <span class="title-accent">felt roofing</span> work well?</h2>
+      <div class="guide-prose">
+        <div class="reveal"><h3>Garages and porches</h3><p>On a small roof, a loose edge can be the first sign of trouble. If you see felt lifting above the gutter, a photo taken from the drive can help Stuart see what’s happening.</p></div>
+        <div class="reveal"><h3>House extensions</h3><p>Where the flat roof meets the house, the joint along the wall needs a watertight finish. See how Stuart finished a <a class="guide-link" href="/flat-roofing-sutton-coldfield/">rear extension in Sutton Coldfield</a>.</p></div>
+        <div class="reveal"><h3>Business premises</h3><p>For a surgery, office or shop, let Stuart know when the building is open and which entrances need to stay clear. He can discuss access when he visits to assess your <a class="guide-link" href="/commercial-flat-roofing/">commercial flat roof</a>.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="guide-section guide-tint">
+    <div class="guide-inner">
+      <h2 class="guide-heading reveal">Felt roofing projects <span class="title-accent">in Staffordshire</span></h2>
+      <div class="projects">
+        {projects.map(([photo,place,title,copy,alt,url,label]) => <article class="reveal">
+          <a href={url} aria-label={label}><img src={`/images/projects/${photo}-600.webp`} srcset={`/images/projects/${photo}-600.webp 600w, /images/projects/${photo}-1200.webp 1200w`} sizes="(max-width:760px) 88vw, 30vw" loading="lazy" alt={alt} width="600" height="450" /></a>
+          <small>{place}</small><h3>{title}</h3><p class="guide-caption">{copy}</p><a class="guide-link" href={url}>{label}</a>
+        </article>)}
+      </div>
+    </div>
+  </section>
+  <section class="guide-section">
+    <div class="guide-inner guide-columns">
+      <h2 class="guide-heading reveal">Questions about <span class="title-accent">felt roofs</span></h2>
+      <div class="guide-prose">
+        {questions.map(([question,answer],i) => <details><summary>{question}</summary><p>{answer} {i===5 && <a class="guide-link" href="/flat-roof-repairs/">Read about flat roof repairs</a>}</p></details>)}
+      </div>
+    </div>
+  </section>
+</RoofGuide>
+<script>
+  const clip = document.querySelector<HTMLVideoElement>('.boiler video');
+  if (clip) {
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => {
+      clip.controls = reduced.matches;
+      if (reduced.matches || document.hidden || !visible) clip.pause();
+      else clip.play().catch(() => { clip.controls = true; });
+    };
+    let visible = false;
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      sync();
+    }, {threshold:[0,.25]}).observe(clip);
+    reduced.addEventListener('change', sync);
+    document.addEventListener('visibilitychange', sync);
+  }
+</script>
+<style>
+  :global(.guide-hero.felt #guide-title){max-width:15ch;font-size:clamp(38px,5.2vw,82px)}
+  :global(.guide-hero.felt .guide-photo){object-position:50% 30%}
+  .method{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5vw}
+  .method h2{margin:12px 0 24px}
+  .method h3{margin-top:26px}
+  .boiler{justify-self:center;width:min(100%,320px)}
+  video,article img{display:block;width:100%;height:auto;object-fit:cover;border-radius:14px}
+  video{aspect-ratio:3/4;object-position:center 35%}
+  figcaption,small{display:block;color:#405a72;font-size:14px;margin-top:14px}
+  .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:38px}
+  article img{aspect-ratio:4/3;transition:filter .25s}
+  article a:hover img{filter:brightness(.87)}
+  article h3{font-size:clamp(22px,2vw,30px);margin:8px 0 12px;line-height:1.15}
+  article p{margin-bottom:16px}
+  details{border-top:1px solid #cbd8e2}
+  details:last-child{border-bottom:1px solid #cbd8e2}
+  summary{display:flex;justify-content:space-between;gap:18px;cursor:pointer;padding:22px 0;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.3}
+  summary::-webkit-details-marker{display:none}
+  summary:after{content:'+';color:#12678f}
+  details[open] summary:after{content:'−'}
+  details p{padding-bottom:22px}
+  @media(max-width:760px){
+    .method,.projects{grid-template-columns:1fr;gap:34px}
+    :global(.guide-hero.felt #guide-title){font-size:clamp(36px,10vw,60px)}
+    .boiler{width:min(100%,300px)}
+  }
+</style>
