@@ -496,7 +496,7 @@ html:has(.floating-contact:not([hidden])) { scroll-padding-bottom:140px; }
 }
 
 @media (prefers-reduced-motion:no-preference) {
-  .mobile-answer[open] > :not(summary), .enquiry[open] .enquiry-body {
+  .mobile-answer[open] > :not(summary) {
     animation:answer-in .28s cubic-bezier(.22,1,.36,1) backwards;
   }
   @keyframes answer-in { from { opacity:.25; transform:translateY(-4px); } }
