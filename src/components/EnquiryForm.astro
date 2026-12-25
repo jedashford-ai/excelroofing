@@ -17,7 +17,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
       <input name="contact" autocapitalize="none" spellcheck="false" required maxlength="160" />
     </label>
     <label>How can Stuart help?
-      <textarea name="message" rows="3" maxlength="2500" required placeholder="Tell Stuart about your roof and where the job is."></textarea>
+      <textarea name="message" rows="3" maxlength="2500" required placeholder="Tell us about your roof and location."></textarea>
     </label>
     <button type="submit">Send to Stuart</button>
     <p class="enquiry-note">Your details go to Excel Roofing via Web3Forms. <a href="/privacy/">Privacy</a></p>
@@ -28,8 +28,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
   import '../scripts/enquiry.js';
 </script>
 <style>
-  .enquiry { background:#f0f7fc; color:#10264d; border-radius:14px; min-width:0; }
-  .enquiry { padding:clamp(24px,2.7vw,42px); }
+  .enquiry { background:#f0f7fc; color:#10264d; border-radius:14px; min-width:0; padding:clamp(24px,2.7vw,42px); }
   h3 { font-size:clamp(28px,2.3vw,38px); line-height:1.1; letter-spacing:-.035em; margin:0 0 24px; }
   form:not([hidden]) { display:grid; gap:16px; }
   label { display:grid; gap:7px; font-size:15px; font-weight:600; line-height:1.35; }
@@ -62,12 +61,12 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
     form:not([hidden]) { gap:13px; }
   }
   @media(max-width:760px) {
-    .enquiry { padding:16px; border-radius:10px; }
+    .enquiry { padding:22px; border-radius:10px; }
     h3 { display:none; }
-    form:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:10px; }
-    label { gap:4px; }
-    input:not([hidden]),textarea { padding:9px 10px; }
-    textarea { min-height:74px; height:74px; }
-    button { min-height:48px; }
+    form:not([hidden]) { grid-template-columns:minmax(0,1fr); gap:18px; }
+    input:not([hidden]),textarea { padding:10px 12px; }
+    textarea { min-height:100px; }
+    button { min-height:48px; margin-top:2px; }
+    .enquiry-note { text-wrap:pretty; }
   }
 </style>

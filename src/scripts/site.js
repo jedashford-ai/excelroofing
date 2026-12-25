@@ -188,6 +188,7 @@ function currentProject() {
 }
 function updateProjectCounter() {
  const index = currentProject();
+ projectCards.forEach((card,i) => card.toggleAttribute('data-adjacent', !desktop.matches && i !== index));
  const digit = galleryCounter.querySelector('.gallery-digit');
  const value = String(index + 1);
  if (digit.textContent !== value) {

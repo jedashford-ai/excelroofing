@@ -65,14 +65,15 @@ const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
   @media(max-width:760px) {
     .contact.section { padding:22px 5%; }
     .direct { padding:0; }
+    .direct .eyebrow { margin-bottom:14px; }
     .contact-blurb { display:none; }
     .message-link { margin-top:0; }
-    .contact-inner { display:flex; flex-direction:column; max-width:520px; gap:12px; }
+    .contact-inner { display:flex; flex-direction:column; max-width:520px; gap:16px; }
     .contact-inner :global(.enquiry),.other-contacts { align-self:stretch; }
-    .contact-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
-    .direct h2 { font-size:clamp(32px,9vw,42px); margin:6px 0 2px; }
+    .contact-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+    .direct h2 { font-size:clamp(32px,9vw,42px); margin:0 0 8px; }
     .phone-link,.message-link { min-height:50px; padding:10px; }
     .phone-link { font-size:24px; }
-    .other-contacts div { padding:3px 0; }
+    .other-contacts div { padding:6px 0; }
   }
 </style>

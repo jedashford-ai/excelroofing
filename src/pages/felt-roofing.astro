@@ -156,17 +156,20 @@ const questions = [
     .method{grid-template-columns:1fr;gap:18px}
     .boiler{width:min(62%,205px)}
     .boiler figcaption{text-align:center}
-    .guide-prose details summary{padding:15px 0;font-size:17px}
+    .guide-prose details summary{padding:16px 0;font-size:17px}
     .projects{
-      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;
+      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;
       gap:16px;margin-top:26px;padding-block:4px 12px;overflow-x:auto;
       scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
     }
     .projects::-webkit-scrollbar{display:none}
     article{scroll-snap-align:start;display:flex;flex-direction:column}
     article:last-child{scroll-snap-align:end}
-    article a:last-child{margin-top:auto}
-    .project-controls:not([hidden]){display:flex;gap:8px;margin-top:6px}
+    article small{margin-top:16px}
+    article h3{margin-top:10px}
+    article p{margin-bottom:6px}
+    article a:last-child{margin-top:auto;display:flex;align-items:center;min-height:44px;line-height:1.5}
+    .project-controls:not([hidden]){display:flex;gap:12px;margin-top:4px}
     .project-controls button{
       display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;
       border:1px solid #8aa7c0;border-radius:50%;background:transparent;color:#10264d;

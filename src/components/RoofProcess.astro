@@ -70,6 +70,7 @@ const stages = [
     const currentStage = () => Math.round(track.scrollLeft / stageWidth());
     const updateButtons = () => {
       const current = currentStage();
+      stages.forEach((stage, i) => stage.toggleAttribute('data-adjacent', i !== current));
       previous.disabled = current <= 0;
       next.disabled = current >= stages.length - 1;
     };
@@ -195,7 +196,12 @@ const stages = [
     .stage-controls button:disabled { opacity: .45; cursor: default; }
     .stage-controls button:focus-visible { outline: 2px solid #c9ebfc; outline-offset: 2px; }
     figure img { aspect-ratio: 3 / 2; object-position: 50% 12%; }
-    figcaption { margin-top: 13px; }
+    figcaption { margin-top: 16px; }
+    figcaption p { margin-top: 12px; }
+    li[data-adjacent] figcaption { opacity:0; }
+    @media(prefers-reduced-motion:no-preference) {
+      figcaption { transition:opacity 140ms ease; }
+    }
     h3 { font-size: 23px; }
   }
 </style>

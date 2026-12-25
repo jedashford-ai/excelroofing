@@ -47,7 +47,6 @@ const {local = false, secondary = false} = Astro.props;
 @media (max-width:600px) {
   .footer-main nav.footer-links { grid-template-columns:1fr 1fr; gap:12px 16px; font-size:14px; }
   .footer-links div:first-child { grid-column:1/-1; flex-direction:row; gap:18px; }
-  .footer-main .footer-links a { display:inline-flex; align-items:center; min-height:44px; }
 }
 
 .footer-bottom { font-size:13px; line-height:1.5; }
@@ -93,7 +92,8 @@ const {local = false, secondary = false} = Astro.props;
   .footer-bottom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 14px; align-items:center; }
   .footer-bottom a { width:fit-content; margin:0; }
   .footer-bottom span { align-self:start; }
-  .local-footer .footer-main nav a { display:inline-flex; align-items:center; min-height:44px; }
+  .footer-main .footer-links a { display:inline-flex; align-items:center; min-height:44px; padding-block:8px; }
+  .footer-bottom [data-preferences] { min-height:44px; }
 }
 @media(max-height:480px) {
   .floating-contact { min-height:52px; padding:10px 18px; font-size:17px; }
