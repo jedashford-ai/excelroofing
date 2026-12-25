@@ -81,7 +81,7 @@ if (!intro.hidden && !reduced.matches) {
  window.addEventListener('scroll',()=>{if(scrollY>40)endIntro();},{passive:true,signal:introEvents.signal});
  introFailsafe = setTimeout(endIntro,3600);
 }
-const floatingCall = document.querySelector('.floating-call');
+const floatingContact = document.querySelector('.floating-contact');
 const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
@@ -91,13 +91,12 @@ const sections = sectionLinks
  .map(link => ({link, section: document.querySelector(link.hash)}))
  .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
 const contact = document.querySelector('#contact');
-const directCall = contact.querySelector('.direct-call');
-const whatsappAction = contact.querySelector('.whatsapp-contact a');
+const headerContact = siteHeader.querySelector('.header-contact');
 const desktop = matchMedia('(min-width: 761px)');
 const brand = siteHeader.querySelector('.brand');
 let returningHome = false;
 let updatePending = false;
-const heroTrack = hero.parentElement;
+const heroTrack = hero.closest('.overlap-track') || hero;
 const pinnedPanels = document.querySelectorAll('.overlap-track > section');
 const panelSizes = new ResizeObserver(entries => {
  for (const {target} of entries) {
@@ -121,12 +120,8 @@ function updateNavigation() {
   if (sectionBounds(item.section).top <= headerBottom + 24) active = item.link;
  }
  const markerLeft = active && desktop.matches ? active.offsetLeft + active.offsetWidth / 2 - 11 : null;
- const callBounds = directCall.getBoundingClientRect();
- const messageBounds = whatsappAction.getBoundingClientRect();
- const callVisible = callBounds.top < innerHeight - 24 && callBounds.bottom > headerBottom + 24;
- const messageVisible = messageBounds.top < innerHeight && messageBounds.bottom > headerBottom;
- const hideCall = heroBottom > headerBottom || callVisible || messageVisible;
- if (floatingCall.hidden !== hideCall) floatingCall.hidden = hideCall;
+ const hideContact = heroBottom > headerBottom || contactBounds.top < innerHeight;
+ if (floatingContact.hidden !== hideContact) floatingContact.hidden = hideContact;
  siteHeader.classList.toggle('over-contact', contactBounds.top <= headerBottom + 1 && contactBounds.bottom > headerBottom);
  for (const link of sectionLinks) {
   if ((link === active) === link.hasAttribute('aria-current')) continue;
@@ -156,7 +151,7 @@ function setMenu(open) {
 siteHeader.addEventListener('focusout', event => {
  if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
 });
-siteHeader.querySelector('.mobile-contact').addEventListener('click', () => setMenu(false));
+headerContact.addEventListener('click', () => setMenu(false));
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', event => {

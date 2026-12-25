@@ -26,6 +26,19 @@ const pageLinks = shortcuts[Astro.url.pathname.replace(/\/?$/, '/')] ?? [];
     }, 4000);
   }
 </script>
-<header class="header"><a class="brand" href={local ? "/" : "#"} aria-label="Excel Roofing home"><img id="header-logo" src="/images/logo.svg" alt="Excel Roofing — Flat Roofing Specialist" width="170" height="122"/></a><span class="est">Established 1989</span><a class="mobile-contact" href="#contact">Contact<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 2v12m-5-5 5 5 5-5"/></svg></a>
-<button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button><nav id="navigation" aria-label="Main navigation"><span class="nav-marker" aria-hidden="true"></span>
-{pageLinks.map(([id,label]) => <a class="mobile-section" href={'#'+id}>{label}</a>)}<a href={secondary ? "/#services" : "#services"}>Services</a><a href={secondary ? "/#work" : "#work"}>Our work</a><a href={secondary ? "/#about" : "#about"}>About</a><a href="#contact">Contact</a><a class="button button-navy" href="tel:07973673255">Call Stuart</a></nav></header>
+<header class="header">
+  <a class="brand" href={local ? "/" : "#"} aria-label="Excel Roofing home">
+    <img id="header-logo" src="/images/logo.svg" alt="Excel Roofing" width="170" height="122"/>
+  </a>
+  <span class="est">Established 1989</span>
+  <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button>
+  <nav id="navigation" aria-label="Main navigation">
+    <span class="nav-marker" aria-hidden="true"></span>
+    {pageLinks.map(([id,label]) => <a class="mobile-section" href={'#'+id}>{label}</a>)}
+    <a href={secondary ? "/#services" : "#services"}>Services</a>
+    <a href={secondary ? "/#work" : "#work"}>Our work</a>
+    <a href={secondary ? "/#about" : "#about"}>About</a>
+    <a class="mobile-section button button-navy" href="tel:07973673255">Call Stuart</a>
+  </nav>
+  <a class="header-contact" href="#contact">Contact</a>
+</header>

@@ -1,0 +1,76 @@
+---
+const source = new URL(Astro.url.pathname, Astro.site).href;
+---
+<details class="enquiry" open>
+  <summary>Send an enquiry</summary>
+  <div class="enquiry-body">
+    <h3>Send an enquiry</h3>
+    <form id="roof-enquiry" method="post" action="https://api.web3forms.com/submit">
+      <!-- Public Web3Forms form identifier for the Excel Roofing shared mailbox. -->
+      <input type="hidden" name="access_key" value="c33e37c6-f080-4dca-9c87-e1ebc074ad20" />
+      <input type="hidden" name="subject" value="Roofing enquiry from the Excel Roofing website" />
+      <input type="hidden" name="from_name" value="Excel Roofing website" />
+      <input type="hidden" name="page" value={source} />
+      <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <label>Your name
+        <input name="name" autocomplete="name" required maxlength="90" />
+      </label>
+      <label>Phone number or email
+        <input name="contact" autocapitalize="none" spellcheck="false" required maxlength="160" />
+      </label>
+      <label>How can Stuart help?
+        <textarea name="message" rows="3" maxlength="2500" required placeholder="Tell Stuart about your roof and where the job is."></textarea>
+      </label>
+      <button type="submit">Send to Stuart</button>
+      <p class="enquiry-note">Your details go to Excel Roofing via Web3Forms. <a href="/privacy/">Privacy</a></p>
+    </form>
+    <div role="status" aria-live="polite" tabindex="-1" class="enquiry-status"></div>
+  </div>
+</details>
+<script>
+  import '../scripts/enquiry.js';
+</script>
+<style>
+  .enquiry { background:#f0f7fc; color:#10264d; border-radius:14px; min-width:0; }
+  .enquiry summary { display:none; }
+  .enquiry-body { padding:clamp(24px,2.7vw,42px); }
+  h3 { font-size:clamp(28px,2.3vw,38px); line-height:1.1; letter-spacing:-.035em; margin:0 0 24px; }
+  form:not([hidden]) { display:grid; gap:16px; }
+  label { display:grid; gap:7px; font-size:15px; font-weight:600; line-height:1.35; }
+  input:not([hidden]), textarea {
+    font-size:16px; font-weight:400; line-height:1.4; color:#10264d; border-radius:6px;
+    width:100%; min-width:0; background:white; border:1px solid #859bb0; padding:11px 13px;
+    scroll-margin-block:15px;
+  }
+  textarea { resize:vertical; min-height:92px; }
+  textarea::placeholder { color:#51677c; opacity:1; }
+  button {
+    min-height:52px; border:0; border-radius:7px; cursor:pointer; padding:12px 22px;
+    background:#10264d; color:white; font-weight:600; font-size:17px;
+  }
+  button:disabled { opacity:.72; cursor:wait; }
+  .enquiry :is(input,textarea,button,summary):focus-visible { outline:3px solid #17719c; outline-offset:2px; }
+  .enquiry-note { margin:0; font-size:13px; color:#445870; line-height:1.45; }
+  .enquiry-note a { text-decoration:underline; text-underline-offset:3px; }
+  .enquiry-status:not(:empty) { margin-top:16px; color:#8b2b26; font-size:16px; line-height:1.5; }
+  .enquiry-status[data-sent] { color:#124b48; font-weight:600; }
+  @media(hover:hover) { button:enabled:hover { background:#214573; } }
+  @media(prefers-reduced-motion:no-preference) {
+    button { transition:background-color .18s, transform .15s; }
+    button:active { transform:scale(.985); }
+    input,textarea { transition:border-color .18s; }
+  }
+  @media(max-width:760px) {
+    .enquiry { border:1px solid #90bcda; background:none; color:white; border-radius:8px; }
+    .enquiry summary {
+      padding:12px 18px; min-height:52px; display:flex; align-items:center; justify-content:space-between;
+      font-size:17px; font-weight:600; cursor:pointer;
+    }
+    summary::-webkit-details-marker { display:none; }
+    summary::after { content:'+'; font-size:23px; font-weight:400; line-height:1; }
+    .enquiry[open] summary::after { content:'−'; }
+    .enquiry[open] { background:#f0f7fc; color:#10264d; }
+    .enquiry-body { padding:4px 18px 18px; }
+    h3 { display:none; }
+  }
+</style>

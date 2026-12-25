@@ -18,12 +18,10 @@ function splitHeading(heading) {
       const word = document.createElement('excel-word');
       word.className = 'entrance-word';
       word.textContent = part;
-      word.style.setProperty('--beat', Math.min(index++ * (heading.matches('h1') ? 110 : 80), 620) + 'ms');
+      word.style.setProperty('--beat', Math.min(index++ * (heading.matches('h1') ? 95 : 55), 390) + 'ms');
       group.append(word);
     }
-    // A numbered installation heading needs a single flex item for its text.
-    if (heading.closest('.roof-process') && heading.matches('h3')) node.replaceWith(group);
-    else node.replaceWith(...group.childNodes);
+    node.replaceWith(...group.childNodes);
   }
 }
 
@@ -31,7 +29,8 @@ function prepare() {
   const targets = new Set();
   function add(selector, type, delay = 0) {
     for (const el of document.querySelectorAll(selector)) {
-      if (targets.has(el)) continue;
+      // Never hold contact actions, fields or accordion answers behind a reveal.
+      if (targets.has(el) || el.closest('#contact, .service-entry, .guide-prose > div, details')) continue;
       targets.add(el);
       el.dataset.enter = type;
       if (type === 'heading') splitHeading(el);
@@ -41,27 +40,15 @@ function prepare() {
       }
     }
   }
-  add('main :is(h1,h2,h3)', 'heading');
-  add(`main :is(.service-card,.service-entry,.assurance,.quotes figure,.roof-process li,
-    .material-card,.material-specs > div,.heritage-badge,.contact-person,.direct-call,
-    .whatsapp-contact,.alternative-call,.contact-email,.review-summary,.comparison-table,
-    .case-stage,.project,form,.button,button,.archive-print)`, 'panel');
+  add('main :is(h1,h2)', 'heading');
+  add(`main :is(.service-card,.assurance,.quotes figure,.roof-process li,
+    .material-card,.heritage-badge,.review-summary,.comparison-table,
+    .case-stage,.project,.archive-print)`, 'panel');
   add('main img:not(.hero-image,.guide-photo,.opening-photo img)', 'photo');
-  for (const button of document.querySelectorAll('main .button')) {
-    if (button.childElementCount) continue;
-    const label = document.createElement('span');
-    label.className = 'entrance-label';
-    label.append(...button.childNodes);
-    button.append(label);
-  }
-  add('.entrance-label', 'detail', 185);
-  add('.hero-copy,.guide-intro,.hero-actions a,.guide-actions a', 'detail', 220);
-  add(`main :is(p:not(.hero-established),blockquote,figcaption,.review-source > *,
-    .quality-label,.signature,.material-specs dt,.material-specs dd,.heritage-badge > *,
-    .direct-call > *,.whatsapp-contact small,.alternative-call > *,.contact-email > *,
-    .review-summary > *, .project-caption,.service-card .number,.service-card svg,button > svg,form > *,
-    .comparison-table tr,.guide-prose li), main a:not(p a,li a,figcaption a),
-    footer :is(a,p)`, 'detail', 65);
+  // Let a whole panel settle together instead of animating each control and line.
+  add('.hero-copy,.guide-intro,.hero-actions,.guide-actions', 'detail', 155);
+  add(`main :is(.about-copy, .section-heading, .project-heading, .case-heading, .case-copy,
+    .review-source, .signature) > p:not(.eyebrow), main .guide-prose > p`, 'detail', 55);
 
   // Sample scroll speed without measuring any elements or changing active animations.
   let previousY = scrollY;
