@@ -25,7 +25,10 @@ function enableAnswers() {
   const specs = document.querySelector('.material-specs');
   if (specs) disclosure(specs.parentElement, 'Material test results', [specs]);
   const method = document.querySelector('.method .guide-prose > h3');
-  if (method) disclosure(method.parentElement, method, [method.nextElementSibling, method.nextElementSibling.nextElementSibling]);
+  if (method) {
+    const reasons = [...method.parentElement.querySelectorAll(':scope > h3 ~ p:not(:has(a))')];
+    if (reasons.length) disclosure(method.parentElement, method, reasons);
+  }
 }
 
 function enableGallery(track, index) {
@@ -64,7 +67,10 @@ function enableGallery(track, index) {
     prev.disabled = current === 0;
     next.disabled = current === slides.length - 1;
     const text = (current + 1) + ' / ' + slides.length;
-    if (count.textContent !== text) count.textContent = text;
+    if (count.textContent !== text) {
+      count.textContent = text;
+      slides.forEach((slide,i) => slide.toggleAttribute('data-adjacent', i !== current));
+    }
   }
   const observer = new ResizeObserver(update);
   observer.observe(track);
@@ -74,6 +80,7 @@ function enableGallery(track, index) {
     observer.disconnect();
     track.removeEventListener('scroll',update);
     controls.remove();
+    slides.forEach(slide => slide.removeAttribute('data-adjacent'));
     for (const key of ['role','aria-label','tabindex','id']) track.removeAttribute(key);
   });
 }

@@ -54,6 +54,9 @@ const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
   .whatsapp-contact > p:not(.contact-label) { margin:10px 0 0; line-height:1.4; }
   .contact-options :is(.alternative-call, .contact-email) { margin-top:10px; padding-top:8px; gap:0 12px; font-size:14px; }
   .contact-options :is(.alternative-call, .contact-email) a { font-size:16px; }
+  .contact-options .alternative-call { border:0; padding:0; flex-wrap:wrap; }
+  .contact-options .contact-email { justify-content:space-between; align-items:center; margin-top:4px; padding-top:4px; border-color:#ffffff42; }
+  .contact-email span, .alternative-call span { font-size:14px; color:#c8d3e1; }
   .alternative-call a, .contact-email a { display:inline-flex; align-items:center; min-height:44px; }
 }
 </style>

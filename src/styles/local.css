@@ -90,14 +90,15 @@
 .project-heading p { max-width:48ch; margin:0; line-height:1.6; color:#415369; }
 .project-heading time { display:block; color:#31536f; margin-bottom:12px; font-weight:600; font-size:15px; }
 .surgery-photos { align-items:end; grid-template-columns:minmax(0,1.62fr) minmax(0,1fr); max-width:1200px; gap:clamp(24px,4vw,58px); }
-.surgery-photos .detail-frame img { aspect-ratio:auto; }
+.surgery-photos .detail-frame img { aspect-ratio:auto 3/2; }
+.surgery-photos figure:last-child img { aspect-ratio:auto 4/3; }
 
 .local-section .section-link { margin:20px 0 0; }
 .local-section .service-link { font-weight:600; line-height:1.5; }
 .service-notes p + p { margin-top:12px; }
 .city-proof { max-width:50ch; margin-top:20px; color:#415369; }
 .local-section .sutton-photo { max-width:840px; margin:clamp(22px,3vw,40px) auto 0; }
-.local-section .sutton-photo img { aspect-ratio:auto; }
+.local-section .sutton-photo img { aspect-ratio:auto 1440/1037; }
 @media(max-width:760px) {
   .project-heading,.surgery-photos { grid-template-columns:1fr; gap:18px; }
   .surgery-photos { gap:28px; }

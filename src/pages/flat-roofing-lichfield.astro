@@ -97,7 +97,8 @@ const details = [
   </div></section>
 </CityPage>
 <style>
-  .replacement-photos .detail-frame img { aspect-ratio:auto; }
+  .replacement-photos .detail-frame img { aspect-ratio:auto 4/3; }
+  .replacement-photos figure:last-child img { aspect-ratio:auto 1200/613; }
   @media (min-width:761px) {
     .replacement-photos { grid-template-columns:1fr 1.47fr; }
   }
