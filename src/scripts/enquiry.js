@@ -2,12 +2,20 @@ const form = document.querySelector('#roof-enquiry');
 const panel = form.closest('details');
 const submit = form.querySelector('button');
 const status = panel.querySelector('[role="status"]');
-const phoneLayout = matchMedia('(max-width:760px)');
-if (phoneLayout.matches && !panel.contains(document.activeElement)) panel.open = false;
-phoneLayout.addEventListener('change', () => {
-  if (!phoneLayout.matches) panel.open = true;
-});
 const fields = ['name','contact','message'].map(name => form.elements.namedItem(name));
+const phoneLayout = matchMedia('(max-width:760px)');
+const reducedMotion = matchMedia('(prefers-reduced-motion:reduce)');
+function syncPanel() {
+  if (!phoneLayout.matches) panel.open = true;
+  else if (!panel.contains(document.activeElement) && !status.textContent && !fields.some(field => field.value)) panel.open = false;
+}
+syncPanel();
+phoneLayout.addEventListener('change',syncPanel);
+panel.addEventListener('toggle', () => {
+  if (panel.open && phoneLayout.matches && panel.getBoundingClientRect().bottom > innerHeight - 60) {
+    panel.scrollIntoView({block:'start',behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+  }
+});
 for (const field of fields) field.addEventListener('input', () => field.setCustomValidity(''));
 
 function validPhone(value) {
@@ -50,6 +58,9 @@ form.addEventListener('submit', async event => {
     submit.textContent = 'Try again';
   } finally {
     clearTimeout(timeout);
-    if (panel.open && panel.contains(document.activeElement)) status.focus();
+    if (panel.open && (document.activeElement === document.body || panel.contains(document.activeElement))) {
+      status.focus({preventScroll:true});
+      status.scrollIntoView({block:'nearest',behavior:'instant'});
+    }
   }
 });

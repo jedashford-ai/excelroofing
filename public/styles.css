@@ -251,7 +251,7 @@
   .hero-shade { background: linear-gradient(175deg,#091e3bf2 2%,#091e3bd9 25%,#091e3b66 60%,#091e3b11 84%),linear-gradient(0deg,#091e3b55,transparent 24%); }
 }
 
-.header { transition: background-color .24s, color .24s; }
+/* Change the logo and background together so white lettering stays legible. */
 .header.over-contact { background: #10264d; color: white; }
 .header.over-contact .brand img { filter: brightness(0) invert(1); }
 .header.over-contact .button-navy, .header nav.open .button-navy { background: #dceffa; color: #10264d; }
@@ -397,7 +397,6 @@
 .header-contact {
   display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 34px;
   font-size:17px; font-weight:600; color:white; background:#10264d; border-radius:7px;
-  transition:background-color .2s,color .2s;
 }
 .header.over-contact .header-contact { color:#10264d; background:#bce6ff; }
 .header-contact:focus-visible { outline:3px solid #4987aa; outline-offset:3px; }
@@ -416,7 +415,6 @@ html:has(#contact:target) { scroll-behavior:auto; }
   .header .menu-toggle { gap:9px; }
   .header .brand img { max-width:27vw; }
   .header:has(.menu-toggle[aria-expanded="true"]) { z-index:45; }
-
 
   main :is(.section.about,.services,.work,.reviews,.local-section,.roof-process),
   main.roof-guide .guide-section { padding-block:32px; }

@@ -52,7 +52,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
   .enquiry :is(input,textarea,button,summary):focus-visible { outline:3px solid #17719c; outline-offset:2px; }
   .enquiry-note { margin:0; font-size:13px; color:#445870; line-height:1.45; }
   .enquiry-note a { text-decoration:underline; text-underline-offset:3px; }
-  .enquiry-status:not(:empty) { margin-top:16px; color:#8b2b26; font-size:16px; line-height:1.5; }
+  .enquiry-status:not(:empty) { margin-top:16px; color:#8b2b26; font-size:16px; line-height:1.5; scroll-margin-block:16px 62px; }
   .enquiry-status[data-sent] { color:#124b48; font-weight:600; }
   @media(hover:hover) { button:enabled:hover { background:#214573; } }
   @media(prefers-reduced-motion:no-preference) {
@@ -61,7 +61,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
     input,textarea { transition:border-color .18s; }
   }
   @media(max-width:760px) {
-    .enquiry { border:1px solid #90bcda; background:none; color:white; border-radius:8px; }
+    .enquiry { border:1px solid #90bcda; background:none; color:white; border-radius:8px; scroll-margin-top:12px; }
     .enquiry summary {
       padding:12px 18px; min-height:52px; display:flex; align-items:center; justify-content:space-between;
       font-size:17px; font-weight:600; cursor:pointer;

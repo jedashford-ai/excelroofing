@@ -57,6 +57,10 @@ const {local = false, secondary = false} = Astro.props;
   position:fixed; right:clamp(14px,2vw,32px); bottom:max(22px,env(safe-area-inset-bottom)); z-index:26;
   pointer-events:none;
 }
+/* On deploy previews the bottom 48px can intercept taps even with the drawer minimised. */
+:global(body:has(> [data-netlify-deploy-id] iframe[title="Netlify Drawer"])) .floating-tools {
+  bottom:max(60px,env(safe-area-inset-bottom));
+}
 :global(#cookie-panel) { pointer-events:auto; }
 .floating-contact {
   pointer-events:auto; display:inline-flex; align-items:center; justify-content:center;
@@ -90,5 +94,8 @@ const {local = false, secondary = false} = Astro.props;
   .footer-bottom a { width:fit-content; margin:0; }
   .footer-bottom span { align-self:start; }
   .local-footer .footer-main nav a { display:inline-flex; align-items:center; min-height:44px; }
+}
+@media(max-height:480px) {
+  .floating-contact { min-height:52px; padding:10px 18px; font-size:17px; }
 }
 </style>

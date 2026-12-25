@@ -119,6 +119,7 @@ function updateNavigation() {
  for (const item of sections) {
   if (sectionBounds(item.section).top <= headerBottom + 24) active = item.link;
  }
+ if (contactBounds.top <= headerBottom + 1) active = undefined;
  const markerLeft = active && desktop.matches ? active.offsetLeft + active.offsetWidth / 2 - 11 : null;
  const hideContact = heroBottom > headerBottom || contactBounds.top < innerHeight;
  if (floatingContact.hidden !== hideContact) floatingContact.hidden = hideContact;
