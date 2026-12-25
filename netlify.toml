@@ -42,3 +42,38 @@ status = 301
 from = "/flat-roofing-gallery.php"
 to = "/#work"
 status = 301
+
+# Browser caching only for public static files. Revalidate on expiry.
+[[headers]]
+  for = "/video/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600, must-revalidate"
+
+# Netlify enforces these per IP and hostname. Keep existing redirects first.
+# Matching requests keep their original path. Allow bursts and video range reads.
+[[redirects]]
+  from = "/video/*"
+  to = "/video/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 300
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/images/*"
+  to = "/images/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 420
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
+
+[[redirects]]
+  from = "/*"
+  to = "/:splat"
+  status = 200
+  [redirects.rate_limit]
+    window_limit = 900
+    window_size = 60
+    aggregate_by = ["ip", "domain"]
