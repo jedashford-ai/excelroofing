@@ -82,6 +82,36 @@ if (!intro.hidden && !reduced.matches) {
  introFailsafe = setTimeout(endIntro,3600);
 }
 const floatingContact = document.querySelector('.floating-contact');
+// Keep the header contact link available while reading. Observe just the corner
+// occupied by the floating link, without measuring text on every scroll event.
+const readingBlocks = document.querySelectorAll(`
+  .service-layout, .guide-columns, .sources, .project-heading, .case-heading,
+  .section-link, .case-link, .comparison-table, .case-stage figcaption,
+  .work-inner figcaption, .guide-caption, .guide-caption + a, .photo-controls
+`);
+if (readingBlocks.length && 'IntersectionObserver' in window) {
+ let corner;
+ function observeContactCorner() {
+  corner?.disconnect();
+  const {offsetWidth: width, offsetHeight: height} = floatingContact;
+  if (!width) return;
+  // Use the fixed wrapper so the button's entrance animation cannot skew its bounds.
+  const {right, bottom} = floatingContact.parentElement.getBoundingClientRect();
+  const top = Math.max(0, bottom - height - 12);
+  const left = Math.max(0, right - width - 12);
+  const covered = new Set();
+  corner = new IntersectionObserver(entries => {
+   for (const entry of entries) {
+    if (entry.isIntersecting) covered.add(entry.target);
+    else covered.delete(entry.target);
+   }
+   floatingContact.toggleAttribute('data-over-copy', covered.size > 0);
+  }, {rootMargin: `-${top}px 0px 0px -${left}px`});
+  readingBlocks.forEach(block => corner.observe(block));
+ }
+ new ResizeObserver(observeContactCorner).observe(floatingContact);
+ window.addEventListener('resize', observeContactCorner, {passive:true});
+}
 const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');

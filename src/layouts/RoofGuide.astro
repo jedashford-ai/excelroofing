@@ -127,7 +127,9 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
   .roof-guide .guide-prose p, .roof-guide .guide-caption { color:#415369; line-height:1.6; }
   .roof-guide .guide-prose h3 { margin:0 0 8px; font-size:clamp(21px,1.9vw,29px); line-height:1.18; }
   .roof-guide .guide-prose p + p { margin-top:12px; }
-  .roof-guide .guide-prose > div + div { border-top:1px solid #cedbe4; margin-top:22px; padding-top:22px; }
   .roof-guide .guide-link { color:#184e70; text-decoration:underline; text-underline-offset:4px; }
-  @media(max-width:760px) { .roof-guide .guide-columns { grid-template-columns:1fr; } }
+  @media(max-width:760px) {
+    .roof-guide .guide-columns { grid-template-columns:1fr; }
+    .roof-guide .guide-prose > div + div { border-top:1px solid #cedbe4; margin-top:22px; padding-top:22px; }
+  }
 </style>
