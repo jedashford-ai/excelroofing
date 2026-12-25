@@ -31,11 +31,19 @@
   .local-hero.hero { min-height:clamp(485px,68svh,620px); align-items:end; }
   .intro-copy { min-width:0; padding:132px 6% 30px; }
   .city-page .local-hero h1 { font-size:clamp(48px,12vw,78px); margin:16px 0; }
-  .local-hero .hero-actions { margin:22px 0 18px; gap:8px 20px; }
+  .local-hero .hero-actions { margin:20px 0 16px; gap:8px clamp(14px,4.5vw,22px); }
+  .local-hero .hero-actions .button { min-width:clamp(108px,34vw,145px); min-height:46px; justify-content:center; font-size:15px; }
   .opening-photo img { object-position:52% 65%; }
-  .opening-photo::after { background:linear-gradient(0deg,rgba(13,14,16,.82),rgba(13,14,16,.68) 45%,rgba(13,14,16,.40) 68%,rgba(13,14,16,.08)); }
+  .opening-photo::after { background:linear-gradient(0deg,rgba(13,14,16,.82),rgba(7,22,44,.72) 45%,rgba(7,22,44,.58) 73%,rgba(7,22,44,.08)); }
   .service-layout { gap:30px; }
   .photo-pair { gap:32px; }
+}
+@media(max-width:760px) and (max-height:690px) {
+  .intro-copy { padding-top:clamp(36px,12svh,82px); }
+  .city-page .local-hero h1 { font-size:clamp(39px,11.5vw,48px); margin:10px 0 14px; }
+  .local-hero .hero-copy { font-size:16px; }
+  .local-hero .hero-actions { margin:14px 0; }
+  .opening-photo::after { background:linear-gradient(0deg,#081a2fea,#081a2f9e 86%,#081a2f40); }
 }
 .local-section figcaption strong { font-size:clamp(18px,1.5vw,23px); }
 .local-section figcaption p { text-wrap:pretty; max-width:48ch; margin:7px 0 0; font-weight:400; color:#415369; line-height:1.5; }

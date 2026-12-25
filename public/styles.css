@@ -405,6 +405,18 @@
   .header.over-contact .header-contact:hover { background:#e5f6ff; }
 }
 html:has(#contact:target) { scroll-behavior:auto; }
+html:has(.floating-contact:not([hidden])) { scroll-padding-bottom:140px; }
+@media (min-width:761px) and (max-height:820px) {
+  html { --header-height:90px; }
+  .header .brand img { width:108px; }
+  main .services, main .work { padding-block:clamp(45px,7vh,60px); }
+}
+@media (max-height:480px) {
+  html:root { --header-height:62px; }
+  .header .brand img { width:74px; }
+  .header .header-contact { min-height:44px; }
+  html:has(.floating-contact:not([hidden])) { scroll-padding-bottom:115px; }
+}
 @media (max-width:760px) {
   .header { gap:clamp(10px,4vw,22px); }
   .header .header-contact { min-height:46px; padding:0 19px; font-size:16px; }
@@ -491,6 +503,6 @@ html:has(#contact:target) { scroll-behavior:auto; }
 }
 @media(max-width:760px) {
   html { --header-height:78px; }
-  .header .brand img { width:88px; }
+  .header .brand img { width:min(88px,calc(var(--header-height) * 1.2)); }
   .header nav { max-height:calc(100dvh - var(--header-height)); }
 }
