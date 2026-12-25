@@ -41,10 +41,19 @@ const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
 <style>
 .local-contact .contact-label { font-size:13px; letter-spacing:.07em; }
 @media(max-width:760px) {
-  .contact.section { gap:24px; padding-block:38px; }
-  .contact-person { margin-top:16px; }
-  .contact-copy > p.contact-intro { margin-top:10px; }
-  .contact-copy p.area { margin-top:14px; font-size:13px; line-height:1.5; letter-spacing:0; }
+  .contact.section { gap:18px; padding-block:30px; }
+  .contact-copy > p:not(.eyebrow), .contact-person,
+  .whatsapp-contact :is(.contact-label, h3, small) { display:none; }
+  .contact-copy h2 { font-size:clamp(30px,8.6vw,44px); line-height:1.06; margin:8px 0 0; }
+  .contact-copy h2 br { display:none; }
+  .contact-copy h2 .title-accent { margin-left:.2em; }
+  .direct-call { padding:17px 20px; border-radius:8px; }
+  .direct-call strong { font-size:clamp(28px,8.4vw,36px); margin:5px 0 13px; }
+  .whatsapp-contact { display:flex; flex-direction:column; padding-top:12px; }
+  .whatsapp-contact .button { order:-1; font-size:15px; min-height:50px; border-radius:6px; }
+  .whatsapp-contact > p:not(.contact-label) { margin:10px 0 0; line-height:1.4; }
+  .contact-options :is(.alternative-call, .contact-email) { margin-top:10px; padding-top:8px; gap:0 12px; font-size:14px; }
+  .contact-options :is(.alternative-call, .contact-email) a { font-size:16px; }
   .alternative-call a, .contact-email a { display:inline-flex; align-items:center; min-height:44px; }
 }
 </style>

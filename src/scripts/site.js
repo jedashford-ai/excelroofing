@@ -1,3 +1,4 @@
+import './mobile.js';
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const intro = document.querySelector('#intro');
 const introSpeed = intro.hasAttribute('data-local') ? 1.65 : 1;
@@ -85,7 +86,7 @@ const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
-const sectionLinks = [...nav.querySelectorAll('a[href^="#"]')];
+const sectionLinks = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-section)')];
 const sections = sectionLinks
  .map(link => ({link, section: document.querySelector(link.hash)}))
  .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
@@ -155,6 +156,7 @@ function setMenu(open) {
 siteHeader.addEventListener('focusout', event => {
  if (event.relatedTarget && !siteHeader.contains(event.relatedTarget)) setMenu(false);
 });
+siteHeader.querySelector('.mobile-contact').addEventListener('click', () => setMenu(false));
 menu.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
 nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setMenu(false)));
 document.addEventListener('keydown', event => {

@@ -53,7 +53,7 @@ const details = [
         </div>
         <p>Water had collected around the satellite dish, and moss lined the joint with the tiled roof. Stuart renewed the covering with overlapping runs of felt and finished it with pale stone chippings.</p>
       </div>
-      <div class="photo-pair replacement-photos">
+      <div class="photo-pair replacement-photos" data-gallery="Lichfield roof replacement">
         <figure class="reveal">
           <div class="detail-frame"><img src="/images/projects/repair-before-600.webp" srcset="/images/projects/repair-before-600.webp 600w, /images/projects/repair-before-1200.webp 1200w" sizes="(max-width:760px) 88vw, 35vw" width="1200" height="900" loading="lazy" alt="Standing water around the satellite dish on the old flat roof in Lichfield."/></div>
           <figcaption>Before the replacement</figcaption>
@@ -75,7 +75,7 @@ const details = [
         </div>
         <p>The view from above shows where the stone-covered roof meets the adjoining walls. The close-up shows how Stuart finished the felt edge above the gutter.</p>
       </div>
-      <div class="photo-pair surgery-photos">
+      <div class="photo-pair surgery-photos" data-gallery="Dental surgery roof">
         <figure class="reveal">
           <div class="detail-frame"><img src="/images/projects/surgery-overview-landscape-600.webp" srcset="/images/projects/surgery-overview-landscape-600.webp 600w, /images/projects/surgery-overview-landscape-1200.webp 1200w" sizes="(max-width:760px) 88vw, (min-width:1364px) 705px, 52vw" width="600" height="400" alt="Stone-covered roof of the Lichfield surgery, seen from above between adjoining buildings." loading="lazy" decoding="async"/></div>
           <figcaption><strong>The finished roof from above</strong></figcaption>
@@ -90,7 +90,7 @@ const details = [
   </section>
   <section class="local-section finishes"><div class="work-inner">
     <div class="reveal"><h2>Flat roofs <span class="title-accent">installed by Stuart.</span></h2></div>
-    <div class="photo-pair">{details.map(d => <figure class="reveal">
+    <div class="photo-pair" data-gallery="Roof details">{details.map(d => <figure class="reveal">
       <div class="detail-frame"><img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/></div>
       <figcaption><strong>{d.title}</strong><p>{d.note}</p></figcaption>
     </figure>)}</div>

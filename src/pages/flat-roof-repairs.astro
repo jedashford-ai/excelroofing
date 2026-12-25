@@ -56,7 +56,7 @@ const stages = [
         </div>
         <p>The felt had pulled away above the brick wall. Stuart repaired the fascia, the board just below the roof edge, and finished the edge with mineral felt.</p>
       </header>
-      <div class="case-stages edge-pair">
+      <div class="case-stages edge-pair" data-gallery="Tamworth edge repair">
         {[
           {stage:'before', alt:'Torn felt hanging over the brick wall in Tamworth.', caption:'Loose felt above the wall'},
           {stage:'after', alt:'Repaired fascia with a continuous strip of reddish mineral felt above it.', caption:'The finished edge and fascia'}
@@ -76,7 +76,7 @@ const stages = [
         <div><p class="case-date"><time datetime="2021-04">April 2021</time></p><h2 id="case-title" class="guide-heading">A flat roof replacement <span class="title-accent">in Lichfield</span></h2></div>
         <p>Here Stuart replaced the whole covering. The second photo shows the waterproofing usually hidden beneath the stone chippings.</p>
       </header>
-      <div class="case-stages">
+      <div class="case-stages" data-gallery="Lichfield replacement stages">
         {stages.map(stage => <figure class="case-stage reveal">
           <div class="stage-frame"><img src={photo(stage.photo,600)} srcset={photoSet(stage.photo)} sizes="(max-width:760px) 88vw, 30vw" width="1200" height={stage.photo === 'finished' ? 613 : 900} loading="lazy" decoding="async" alt={stage.alt}/></div>
           <figcaption><h3>{stage.title}</h3><p>{stage.caption}</p></figcaption>

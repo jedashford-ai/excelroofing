@@ -84,7 +84,7 @@ const questions = [
   </section>
   <section class="guide-section">
     <div class="guide-inner guide-columns">
-      <h2 class="guide-heading reveal">Questions about <span class="title-accent">felt roofs</span></h2>
+      <h2 class="guide-heading reveal" id="felt-questions">Questions about <span class="title-accent">felt roofs</span></h2>
       <div class="guide-prose">
         {questions.map(([question,answer],i) => <details><summary>{question}</summary><p>{answer} {i===5 && <a class="guide-link" href="/flat-roof-repairs/">Read about flat roof repairs</a>}</p></details>)}
       </div>
@@ -153,7 +153,10 @@ const questions = [
   details p{padding-bottom:22px}
   .project-controls{display:none}
   @media(max-width:760px){
-    .method{grid-template-columns:1fr;gap:34px}
+    .method{grid-template-columns:1fr;gap:18px}
+    .boiler{width:min(62%,205px)}
+    .boiler figcaption{text-align:center}
+    .guide-prose details summary{padding:15px 0;font-size:17px}
     .projects{
       grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;
       gap:16px;margin-top:26px;padding-block:4px 12px;overflow-x:auto;
