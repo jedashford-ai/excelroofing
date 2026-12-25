@@ -1,6 +1,6 @@
 ---
 import CityPage from "../components/CityPage.astro";
-const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Lichfield.");
+const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent("Hi Stuart, I'd like to discuss my flat roof in Lichfield. My postcode is ");
 const photo = (name: string, width: number) => `/images/flat-roofs/${name}-${width}.webp`;
 const sources = (name: string) => [480,800,1440].map(w => `${photo(name,w)} ${w}w`).join(', ');
 const details = [
@@ -10,11 +10,11 @@ const details = [
 ---
 <CityPage
   city="Lichfield"
-  title="Flat Roofing in Lichfield – Installation &amp; Repairs | Excel Roofing"
-  description="Flat roof installations, replacements and repairs in Lichfield. See Stuart’s work at a local dental surgery and an April 2021 replacement. Call Excel Roofing in Whittington."
+  title="Flat Roofing in Lichfield | 10-Year Workmanship Guarantee"
+  description="See a Lichfield flat roof before and after replacement. Call Stuart in Whittington about your garage or extension. Repairs and replacements guaranteed for 10 years."
   path="/flat-roofing-lichfield/"
-  heroText="New flat roofs and replacements for garages, extensions and business premises in Lichfield."
-  localIntroduction="Stuart runs Excel Roofing from Whittington, just outside Lichfield. He installs built-up felt roofs on homes and business premises. When you call about a new roof, you speak directly to the person who will lay it."
+  heroText="Felt roofs, repairs and replacements for garages, extensions and local businesses."
+  localIntroduction="Stuart runs Excel Roofing from Whittington, just outside Lichfield. He installs built-up felt roofs on homes and business premises. When you call about a leak or a new roof, you speak directly to Stuart."
   image="/images/overview.jpg"
   imageAlt="The finished Lichfield flat roof in April 2021, with light stone chippings and dark mineral edges."
   imageWidth={1100}
@@ -23,15 +23,20 @@ const details = [
 >
   <section class="local-section" id="services">
     <div class="service-layout">
-      <div class="reveal"><h2>Repair or replace<br/>a flat roof?</h2></div>
+      <div class="reveal"><h2>Does your roof need <span class="title-accent">replacing?</span></h2></div>
       <div class="service-notes">
         <div class="service-entry reveal">
-          <h3>Can a leaking garage or extension roof be repaired?</h3>
-          <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement. <a class="service-link" href="/flat-roof-repairs/">See how Stuart assesses a flat roof repair</a>.</p>
+          <h3>A leak in one spot</h3>
+          <p>A leak where the roof meets a wall may only need a local repair. If water is getting in at several points, Stuart can assess the covering and talk you through a replacement. <a class="service-link" href="/flat-roof-repairs/">Check when a flat roof repair is enough</a>.</p>
         </div>
         <div class="service-entry reveal">
-          <h3>Commercial flat roofing</h3>
-          <p>Stuart’s local commercial work includes <a class="service-link" href="#work">a flat roof at a Lichfield dental surgery</a>. If your premises are in use, tell him which rooms are affected, when the building is occupied and who can arrange access. He can talk through a visit and how the work might affect your opening hours. <a class="service-link" href="/commercial-flat-roofing/">Commercial flat roofing and contract enquiries</a>.</p>
+          <h3>New garage and extension roofs</h3>
+          <p>On a garage, Stuart checks the boards beneath the felt and where rainwater drains away. On an extension, he also looks at the joint with the house wall. If you’re planning a new extension, a drawing or the approximate dimensions will help him discuss a quote.</p>
+          <p><a class="service-link" href="#replacement">See a Lichfield flat roof before and after replacement</a>.</p>
+        </div>
+        <div class="service-entry reveal">
+          <h3>Business premises in Lichfield</h3>
+          <p>Stuart fitted the roof at <a class="service-link" href="#work">a local dental surgery</a>. If your building needs to stay open during the work, see <a class="service-link" href="/commercial-flat-roofing/">how to plan a commercial flat roof repair or replacement</a>.</p>
         </div>
         <p class="assurance reveal">Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
         <p>If you’re choosing a new covering, <a class="service-link" href="/felt-roofing/">see how Stuart installs felt roofing</a> or <a class="service-link" href="/felt-vs-rubber-flat-roofs/">compare his built-up felt system with EPDM rubber</a>.</p>
@@ -39,7 +44,29 @@ const details = [
       </div>
     </div>
   </section>
-  <section class="local-section finishes" id="work" aria-labelledby="surgery-title">
+  <section class="local-section finishes" id="replacement" aria-labelledby="replacement-title">
+    <div class="work-inner">
+      <div class="project-heading reveal">
+        <div>
+          <time datetime="2021-04">April 2021</time>
+          <h2 id="replacement-title">A flat roof replacement in Lichfield.</h2>
+        </div>
+        <p>Water had collected around the satellite dish, and moss lined the joint with the tiled roof. Stuart renewed the covering with overlapping runs of felt and finished it with pale stone chippings.</p>
+      </div>
+      <div class="photo-pair replacement-photos">
+        <figure class="reveal">
+          <div class="detail-frame"><img src="/images/projects/repair-before-600.webp" srcset="/images/projects/repair-before-600.webp 600w, /images/projects/repair-before-1200.webp 1200w" sizes="(max-width:760px) 88vw, 35vw" width="1200" height="900" loading="lazy" alt="Standing water around the satellite dish on the old flat roof in Lichfield."/></div>
+          <figcaption>Before the replacement</figcaption>
+        </figure>
+        <figure class="reveal">
+          <div class="detail-frame"><img src="/images/projects/repair-finished-1200.webp" srcset="/images/projects/repair-finished-600.webp 600w, /images/projects/repair-finished-1200.webp 1200w" sizes="(max-width:760px) 88vw, 51vw" width="1200" height="613" loading="lazy" alt="Finished Lichfield flat roof with stone chippings and a dark mineral edge above the gutter."/></div>
+          <figcaption>After Stuart laid the new felt</figcaption>
+        </figure>
+      </div>
+      <p class="section-link"><a class="service-link" href="/flat-roof-repairs/#lichfield-renewal">See the waterproofing beneath the stone</a></p>
+    </div>
+  </section>
+  <section class="local-section" id="work" aria-labelledby="surgery-title">
     <div class="work-inner">
       <div class="project-heading reveal">
         <div>
@@ -58,10 +85,10 @@ const details = [
           <figcaption><strong>The gutter edge</strong></figcaption>
         </figure>
       </div>
-      <p class="section-link"><a class="service-link" href="/flat-roof-repairs/#lichfield-renewal">See the April 2021 Lichfield roof replacement, before and after</a></p>
+      <p class="section-link"><a class="service-link" href="/commercial-flat-roofing/#commercial-work">Planning work on a commercial roof?</a></p>
     </div>
   </section>
-  <section class="local-section"><div class="work-inner">
+  <section class="local-section finishes"><div class="work-inner">
     <div class="reveal"><h2>Flat roofs <span class="title-accent">installed by Stuart.</span></h2></div>
     <div class="photo-pair">{details.map(d => <figure class="reveal">
       <div class="detail-frame"><img src={photo(d.name,800)} srcset={sources(d.name)} sizes="(max-width:760px) 88vw, 52vw" width="1448" height="1086" loading="lazy" decoding="async" alt={d.alt}/></div>
@@ -69,3 +96,9 @@ const details = [
     </figure>)}</div>
   </div></section>
 </CityPage>
+<style>
+  .replacement-photos .detail-frame img { aspect-ratio:auto; }
+  @media (min-width:761px) {
+    .replacement-photos { grid-template-columns:1fr 1.47fr; }
+  }
+</style>
