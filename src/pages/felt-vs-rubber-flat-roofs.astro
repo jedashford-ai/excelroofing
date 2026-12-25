@@ -4,35 +4,35 @@ import RoofGuide from '../layouts/RoofGuide.astro';
 const rows = [
   {
     feature:'Waterproofing',
-    felt:'Three layers of felt, with the joints overlapped. Stuart’s waterproofing measures about 6 mm in total.',
-    rubber:'A single sheet of synthetic rubber. Standard ClassicBond EPDM comes in 1.2 mm and 1.5 mm thicknesses.'
+    felt:'Three overlapping layers of felt, about 6 mm thick in total.',
+    rubber:'One rubber sheet. Standard ClassicBond EPDM is 1.2 or 1.5 mm thick.'
   },
   {
-    feature:'Across the roof',
-    felt:'Separate runs of reinforced felt form a continuous, bonded covering. Stuart works the layers into the edges and wall junctions.',
-    rubber:'Large sheets can cover a simple garage or extension with few field seams. Corners, outlets and wall junctions still need their own detailing.'
+    feature:'Seams and edges',
+    felt:'Stuart bonds the felt in strips and turns it up where the roof meets a wall.',
+    rubber:'Large sheets need fewer seams. Corners, outlets and walls still need sealing.'
   },
   {
     feature:'Surface finish',
-    felt:'Pale limestone chippings cover the main surface. Dark mineral-finished felt defines the perimeter.',
-    rubber:'The black rubber sheet is usually left exposed. Trims and flashings finish the perimeter.'
+    felt:'Pale limestone chippings with a dark mineral felt edge.',
+    rubber:'Exposed black rubber with trims and flashings at the edges.'
   },
   {
-    feature:'Maintenance access',
-    felt:'Reinforced layers give the covering resistance to punctures. Regular foot traffic needs a suitable deck and a protected route.',
-    rubber:'The sheet can accommodate occasional maintenance access. The supplier offers walkway pads for routes used regularly.'
+    feature:'Roof access',
+    felt:'Reinforced felt resists punctures. Regular access needs a suitable deck and a protected route.',
+    rubber:'Suitable for occasional maintenance. Walkway pads protect frequently used routes.'
   }
 ];
 ---
 <RoofGuide
-  title="Felt vs Rubber Flat Roofs | Built-up Felt & EPDM Compared"
-  description="Compare Stuart’s three-layer felt flat roofs with EPDM rubber. See the differences in thickness, finish, maintenance access, fire performance and service life."
+  title="Felt vs Rubber Flat Roofs | Lifespan, Finish & Maintenance"
+  description="Choosing between felt and EPDM rubber for a garage or extension? Compare lifespan, seams, maintenance access and finish side by side before you get a quote."
   kind="comparison"
-  introduction="Stuart builds up three layers of felt and finishes them with limestone chippings. An EPDM rubber roof uses a single waterproof sheet. Here’s what that means for your garage or extension."
+  introduction="Compare three-layer felt with EPDM rubber for your garage or extension, from the surface finish to how long each can last."
   image="/images/flat-roofs/roof-abutment-1440.webp"
   imageSet="/images/flat-roofs/roof-abutment-480.webp 480w, /images/flat-roofs/roof-abutment-800.webp 800w, /images/flat-roofs/roof-abutment-1440.webp 1440w"
   imageAlt="Stone-covered felt flat roof meeting a brick gable, with a dark waterproof upstand along the wall."
-  jump="#comparison" jumpText="Compare the coverings"
+  jump="#comparison" jumpText="Compare roofs"
   contactLabel="Choosing a flat roof" message="Hi Stuart, I’m comparing coverings for my flat roof."
   schema={{
     '@type':'WebPage', name:'Felt or rubber for a flat roof?',
@@ -47,22 +47,22 @@ const rows = [
         <thead role="rowgroup"><tr role="row"><th class="feature-head" scope="col" role="columnheader">Feature</th><th scope="col" role="columnheader">Stuart’s built-up felt</th><th scope="col" role="columnheader">EPDM rubber</th></tr></thead>
         <tbody role="rowgroup">{rows.map(row => <tr role="row"><th scope="row" role="rowheader">{row.feature}</th><td role="cell">{row.felt}</td><td role="cell">{row.rubber}</td></tr>)}</tbody>
       </table>
-      <p class="measurement-note">The 6 mm figure covers the felt layers. The decking and chippings are additional. The EPDM figures measure the rubber sheet alone.</p>
+      <p class="measurement-note">Thicknesses refer to the waterproof layer only, excluding the deck and chippings.</p>
     </div>
   </section>
   <section class="guide-section guide-tint" aria-labelledby="method-title">
     <div class="guide-inner guide-columns">
-      <div class="reveal"><h2 class="guide-heading" id="method-title">Traditional method, <span class="title-accent">modern materials.</span></h2></div>
+      <div class="reveal"><h2 class="guide-heading" id="method-title">Why Stuart uses <span class="title-accent">reinforced felt</span></h2></div>
       <div class="guide-prose reveal">
-        <p>Stuart uses Polyglass FLEXO S6 PREMIUM, a reinforced bitumen membrane. The reinforcement helps resist punctures and the modified bitumen gives the felt flexibility. The layered construction, the way the felt turns up the wall and the protection over the surface are why he chooses this approach for his roofs.</p>
-        <p><a class="guide-link" href="/felt-roofing/#installation">See Stuart’s installation, from decking to chippings</a></p>
+        <p>Stuart uses Polyglass FLEXO S6 PREMIUM. The reinforcement helps the felt resist punctures, while the flexible bitumen lets him shape it around corners and up walls.</p>
+        <p><a class="guide-link" href="/felt-roofing/#installation">See how Stuart installs a three-layer felt roof</a></p>
       </div>
     </div>
   </section>
-  <section class="guide-section" aria-labelledby="choice-title">
+  <section class="guide-section advice-section" aria-labelledby="choice-title">
     <div class="guide-inner guide-columns">
-      <h2 class="guide-heading reveal" id="choice-title">Questions to ask before choosing a roof</h2>
-      <div class="guide-prose">
+      <h2 class="guide-heading reveal" id="choice-title">Questions to ask before <span class="title-accent">choosing a roof</span></h2>
+      <div class="guide-prose advice-grid advice-pairs">
         <div class="reveal"><h3>Does felt last longer than rubber?</h3>
           <p>Both systems can last for decades. Some of the roofs Stuart has worked on have lasted well over 30 years. The BBA certificate for the ClassicBond EPDM system gives a service life of at least 35 years under normal conditions. Installation, drainage and maintenance all affect the result on your roof.</p>
         </div>

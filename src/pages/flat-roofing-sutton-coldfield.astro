@@ -4,14 +4,14 @@ import RoofProcess from "../components/RoofProcess.astro";
 
 const image = "/images/flat-roofs/brick-extension";
 const imageSources = [480, 800, 1440].map(width => `${image}-${width}.webp ${width}w`).join(", ");
-const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss a flat roof installation in Sutton Coldfield.");
+const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi Stuart, I'd like to discuss my flat roof in Sutton Coldfield. My postcode is ");
 ---
 <CityPage
   city="Sutton Coldfield"
-  title="Flat Roofing in Sutton Coldfield | Excel Roofing"
-  description="Flat roof installation, replacement and repairs in Sutton Coldfield. See Stuart’s rear extension roof, how he builds a felt roof and how to arrange a visit from Whittington."
+  title="Flat Roofing in Sutton Coldfield | Repairs & Replacements"
+  description="See a rear extension roof Stuart fitted in Sutton Coldfield. Call him about a leaking garage roof, a new extension or a felt roof replacement."
   path="/flat-roofing-sutton-coldfield/"
-  heroText="New and replacement felt roofs for garages and extensions in Sutton Coldfield."
+  heroText="Felt roof installations, repairs and replacements for garages and extensions."
   localIntroduction="Stuart runs Excel Roofing from nearby Whittington. He installed the rear extension roof pictured here in Sutton Coldfield. Call him directly to discuss the decking, felt and edges for your own roof."
   image={image + "-1440.webp"}
   imageAlt="Stuart’s flat roof across a rear extension in Sutton Coldfield, with dark edging against the brickwork."
@@ -20,22 +20,24 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
   {imageSources}
   {whatsappUrl}
 >
-  <section class="local-section" id="services" aria-labelledby="sutton-services">
+  <section class="local-section advice-section" id="services" aria-labelledby="sutton-services">
     <div class="service-layout">
       <div class="reveal">
-        <h2 id="sutton-services">Repairing a leak or renewing a roof.</h2>
-        <p class="city-proof">On a garage or extension, the condition of the covering and the deck beneath it helps Stuart decide how much work is needed.</p>
+        <h2 id="sutton-services">Repair the leak or <span class="title-accent">replace the roof?</span></h2>
+        <p class="city-proof">Stuart checks the felt and the deck beneath it before recommending a repair.</p>
       </div>
-      <div class="service-notes">
+      <div class="service-notes advice-grid advice-pairs">
         <div class="service-entry reveal">
-          <h3>Can the existing covering be repaired?</h3>
-          <p>A damp patch by the outside wall can be a reason to check the roof edge. Stuart looks at the nearby joints and the condition of the wider covering before recommending a repair. <a class="service-link" href="/flat-roof-repairs/">Read about flat roof repairs</a>.</p>
+          <h3>Repairing the roof edge</h3>
+          <p>A damp patch by the outside wall can point to a leak at the roof edge. Stuart checks the nearby joints and the surrounding felt.</p>
+          <a class="service-link" href="/flat-roof-repairs/">When a flat roof can be repaired</a>
         </div>
         <div class="service-entry reveal">
-          <h3>What if the covering needs replacing?</h3>
-          <p>Stuart can talk you through <a class="service-link" href="/felt-roofing/">the decking, felt layers and finish</a> for your garage or extension. If you’re weighing up materials, <a class="service-link" href="/felt-vs-rubber-flat-roofs/">compare built-up felt with a rubber roof</a>.</p>
+          <h3>Replacing the covering</h3>
+          <p>If the covering needs replacing, Stuart can explain which boards can stay and how he’ll fit and finish the new felt.</p>
+          <a class="service-link" href="/felt-roofing/">See how a felt roof is built</a>
         </div>
-        <p class="assurance reveal">Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+        <p class="assurance reveal">Minimum 10-year workmanship guarantee on flat roof repairs and replacements.</p>
       </div>
     </div>
   </section>

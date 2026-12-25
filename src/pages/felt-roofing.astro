@@ -15,14 +15,14 @@ const questions = [
   ['Can new felt go over an old covering?', 'Sometimes. Stuart needs to check whether the old covering is secure and whether there’s moisture or damage underneath. If the boards are soft or wet, covering them over would leave the problem in place.'],
   ['Why are there stones on a felt roof?', 'Stuart uses pale limestone chippings to shield the felt from sunlight. The felt underneath keeps the water out. Around the perimeter you’ll see a darker strip of felt with a mineral surface.'],
   ['How many layers of felt does Stuart use?', 'Three. Together the waterproofing layers measure about 6 mm. That measurement excludes the timber deck below and the limestone chippings above.'],
-  ['Can you repair a leaking felt roof?', 'If the leak is confined to a joint or edge and the surrounding roof is sound, a local repair may be enough. Tell Stuart where you first noticed water indoors and whether it only appears in heavy rain.'],
+  ['Can you repair a leaking felt roof?', 'If the leak is confined to a joint or edge and the surrounding roof is sound, a local repair may be enough. Tell Stuart where you first noticed water indoors and whether it only appears in heavy rain.', '/flat-roof-repairs/'],
   ['Is felt suitable for a garage roof?', 'Yes. Stuart installs felt on standalone garages and garages attached to the house. For an attached garage, he’ll also look at the joint where the roof meets the house wall.'],
   ['What guarantee does Excel Roofing offer?', 'Stuart gives a minimum 10-year workmanship guarantee on flat roof repairs and replacements. Ask him to explain what the guarantee covers for your particular job.']
 ];
 ---
 <RoofGuide
-  title="Felt Roofer in Lichfield & Staffordshire | Excel Roofing"
-  description="Stuart installs and repairs three-layer felt flat roofs across Staffordshire. See local work in Lichfield and Tamworth, then call or WhatsApp Stuart for a quote."
+  title="Felt Roofing in Lichfield & Staffordshire | Excel Roofing"
+  description="Looking for a felt roofer near Lichfield? See how Stuart fits three layers of felt, from the bare deck to the finished roof. Call for a quote."
   kind="felt"
   introduction="Based in Whittington, near Lichfield, Stuart installs and repairs three-layer felt roofs for garages, extensions and business premises."
   image="/images/projects/process-felt-1200.webp"
@@ -57,10 +57,10 @@ const questions = [
     </div>
   </section>
   <RoofProcess detailed />
-  <section class="guide-section">
+  <section class="guide-section advice-section">
     <div class="guide-inner guide-columns">
       <h2 class="guide-heading reveal">Where does <span class="title-accent">felt roofing</span> work well?</h2>
-      <div class="guide-prose">
+      <div class="guide-prose advice-grid">
         <div class="reveal"><h3>Garages and porches</h3><p>On a small roof, a loose edge can be the first sign of trouble. If you see felt lifting above the gutter, a photo taken from the drive can help Stuart see what’s happening.</p></div>
         <div class="reveal"><h3>House extensions</h3><p>Where the flat roof meets the house, the joint along the wall needs a watertight finish. See how Stuart finished a <a class="guide-link" href="/flat-roofing-sutton-coldfield/">rear extension in Sutton Coldfield</a>.</p></div>
         <div class="reveal"><h3>Business premises</h3><p>For a surgery, office or shop, let Stuart know when the building is open and which entrances need to stay clear. He can discuss access when he visits to assess your <a class="guide-link" href="/commercial-flat-roofing/">commercial flat roof</a>.</p></div>
@@ -82,11 +82,15 @@ const questions = [
       </div>
     </div>
   </section>
-  <section class="guide-section">
+  <section class="guide-section advice-section">
     <div class="guide-inner guide-columns">
-      <h2 class="guide-heading reveal">Questions about <span class="title-accent">felt roofs</span></h2>
-      <div class="guide-prose">
-        {questions.map(([question,answer],i) => <details><summary>{question}</summary><p>{answer} {i===5 && <a class="guide-link" href="/flat-roof-repairs/">Read about flat roof repairs</a>}</p></details>)}
+      <h2 class="guide-heading reveal" id="felt-questions">Questions about <span class="title-accent">felt roofs</span></h2>
+      <div class="question-columns">
+        {[questions.slice(0, 4), questions.slice(4)].map(group =>
+          <div class="guide-prose">
+            {group.map(([question,answer,link]) => <details><summary>{question}</summary><p>{answer} {link && <a class="guide-link" href={link}>Read about flat roof repairs</a>}</p></details>)}
+          </div>
+        )}
       </div>
     </div>
   </section>
@@ -146,6 +150,11 @@ const questions = [
   article p{margin-bottom:16px}
   details{border-top:1px solid #cbd8e2}
   details:last-child{border-bottom:1px solid #cbd8e2}
+  @media(min-width:761px) {
+    .question-columns {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px)}
+    .question-columns .guide-prose {max-width:none}
+    .question-columns details summary {padding-block:18px}
+  }
   summary{display:flex;justify-content:space-between;gap:18px;cursor:pointer;padding:22px 0;font-size:clamp(18px,1.5vw,22px);font-weight:600;line-height:1.3}
   summary::-webkit-details-marker{display:none}
   summary:after{content:'+';color:#12678f}
@@ -153,17 +162,24 @@ const questions = [
   details p{padding-bottom:22px}
   .project-controls{display:none}
   @media(max-width:760px){
-    .method{grid-template-columns:1fr;gap:34px}
+    .question-columns .guide-prose:first-child details:last-child {border-bottom:0}
+    .method{grid-template-columns:1fr;gap:18px}
+    .boiler{width:min(62%,205px)}
+    .boiler figcaption{text-align:center}
+    .guide-prose details summary{padding:16px 0;font-size:17px}
     .projects{
-      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:86%;
+      grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:100%;
       gap:16px;margin-top:26px;padding-block:4px 12px;overflow-x:auto;
       scroll-snap-type:x mandatory;overscroll-behavior-x:contain;scrollbar-width:none;
     }
     .projects::-webkit-scrollbar{display:none}
     article{scroll-snap-align:start;display:flex;flex-direction:column}
     article:last-child{scroll-snap-align:end}
-    article a:last-child{margin-top:auto}
-    .project-controls:not([hidden]){display:flex;gap:8px;margin-top:6px}
+    article small{margin-top:16px}
+    article h3{margin-top:10px}
+    article p{margin-bottom:6px}
+    article a:last-child{margin-top:auto;display:flex;align-items:center;min-height:44px;line-height:1.5}
+    .project-controls:not([hidden]){display:flex;gap:12px;margin-top:4px}
     .project-controls button{
       display:grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;
       border:1px solid #8aa7c0;border-radius:50%;background:transparent;color:#10264d;

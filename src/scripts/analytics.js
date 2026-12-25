@@ -138,7 +138,7 @@ document.addEventListener('click', e => {
   const method = a.protocol === 'mailto:' ? 'email' : a.hostname === 'wa.me' ? 'whatsapp'
     : a.protocol === 'tel:' ? (a.pathname.startsWith('01543') ? 'landline' : 'mobile') : null;
   if (!method) return;
-  const placement = a.closest('.floating-call') ? 'floating' : a.closest('.header') ? 'header'
+  const placement = a.closest('.header') ? 'header'
     : a.closest('.hero') ? 'hero' : a.closest('#directions') ? 'directions'
     : a.closest('#contact') ? 'contact' : 'body';
   track('click_' + method,{contact_method:method,button_location:placement});

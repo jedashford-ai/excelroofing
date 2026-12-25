@@ -1,50 +1,79 @@
 ---
 import Location from "./Location.astro";
+import EnquiryForm from "./EnquiryForm.astro";
 const { whatsappUrl, local = false, area = "Lichfield", eyebrow } = Astro.props;
 ---
-<section class:list={["contact section", { "local-contact": local }]} id="contact">
-  <div class="contact-copy">
-    <p class="eyebrow">{eyebrow ?? (local ? `Flat roofing in ${area}` : "Start with a conversation")}</p>
-    <h2>Your roof.<br/><span class="title-accent">Let’s talk.</span></h2>
-    {local ? (
-      <p>Speak to Stuart in Whittington about installing, replacing or repairing a flat roof.</p>
-    ) : (
-      <>
-        <p>Speak directly to Stuart, the person<br class="desktop-break"/> behind Excel Roofing.</p>
-        <p class="contact-intro">For a new flat roof, a replacement or a repair, give Stuart a call. Prefer to send a message? You can reach him on WhatsApp too.</p>
-      </>
-    )}
-    <div class="contact-person">
-      <span class="person-mark" aria-hidden="true">S</span>
-      <span><strong>Stuart</strong><small>Excel Roofing · Established 1989</small></span>
+<section class="contact section" id="contact" aria-labelledby="contact-title" tabindex="-1">
+  <div class="contact-inner">
+    <div class="direct">
+      <p class="eyebrow">{eyebrow ?? (local ? `Flat roofing in ${area}` : "Excel Roofing Ltd")}</p>
+      <h2 id="contact-title">Contact <span class="title-accent">Stuart</span></h2>
+      <p class="contact-blurb">Call Stuart about your roof or send a photo and your postcode on WhatsApp.</p>
     </div>
-    {!local && <p class="area">Based in Whittington, near Lichfield. Covering Staffordshire.</p>}
-  </div>
-  <div class="contact-options">
-    <a class="direct-call" href="tel:07973673255" aria-label="Call Stuart on 07973 673255">
-      <span class="contact-label">STUART’S MOBILE</span>
-      <strong>07973 673255</strong>
-      <span class="call-action"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4.8C3.8 3 3 3.8 3 4.8c0 9 7.2 16.2 16.2 16.2 1 0 1.8-.8 1.8-1.8V17l-5-2-1.8 2a13 13 0 0 1-7.2-7.2L9 8 7 3Z"/></svg><span>{local ? "Call Stuart" : "Tap to call Stuart"}</span></span>
-    </a>
-    <div class="whatsapp-contact">
-      <p class="contact-label">PREFER TO MESSAGE?</p>
-      <h3>A few words.<br/>A photo of your roof.</h3>
-      <p>{local ? "Add a photo of your roof and your postcode so Stuart can see what needs attention." : "Send Stuart a message on WhatsApp. You can add photos and a little about the work you have in mind."}</p>
-      <a class="button button-blue" href={whatsappUrl} target={local ? undefined : "_blank"} rel={local ? undefined : "noopener noreferrer"}>{local ? "Send roof photos on WhatsApp" : "Message Stuart on WhatsApp"}</a>
-      <small>A message is ready to edit before you send.</small>
+    <EnquiryForm />
+    <div class="contact-actions">
+      <a class="phone-link" href="tel:07973673255" aria-label="Call Stuart on 07973 673255">
+        <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3H4.8C3.8 3 3 3.8 3 4.8c0 9 7.2 16.2 16.2 16.2 1 0 1.8-.8 1.8-1.8V17l-5-2-1.8 2a13 13 0 0 1-7.2-7.2L9 8 7 3Z"/></svg>
+        07973 673255
+      </a>
+      <a class="message-link" href={whatsappUrl} target={local ? undefined : "_blank"} rel={local ? undefined : "noopener noreferrer"}>Message Stuart on WhatsApp</a>
     </div>
-    <div class="alternative-call"><span>You can also call</span><a href="tel:01543433289">01543 433289</a></div>
-    <div class="contact-email"><span>Email Stuart</span><a href="mailto:excelroofing@hotmail.co.uk">excelroofing@hotmail.co.uk</a></div>
+    <div class="other-contacts">
+      <div><span>Landline</span><a href="tel:01543433289">01543 433289</a></div>
+      <div><span>Email Stuart</span><a href="mailto:excelroofing@hotmail.co.uk">excelroofing@hotmail.co.uk</a></div>
+    </div>
   </div>
 </section>
 <Location />
 <style>
-.local-contact .contact-label { font-size:13px; letter-spacing:.07em; }
-@media(max-width:760px) {
-  .contact.section { gap:24px; padding-block:38px; }
-  .contact-person { margin-top:16px; }
-  .contact-copy > p.contact-intro { margin-top:10px; }
-  .contact-copy p.area { margin-top:14px; font-size:13px; line-height:1.5; letter-spacing:0; }
-  .alternative-call a, .contact-email a { display:inline-flex; align-items:center; min-height:44px; }
-}
+  .contact.section { display:block; padding:clamp(44px,5vw,82px) 6%; }
+  .contact-inner {
+    max-width:1240px; margin:auto; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.13fr);
+    column-gap:clamp(30px,8vw,132px); row-gap:22px; grid-template-rows:auto auto 1fr;
+  }
+  .contact-inner :global(.enquiry) { grid-row:1/4; grid-column:2; align-self:start; }
+  .direct { padding-top:clamp(10px,2vw,34px); }
+  .direct h2 { font-size:clamp(42px,4.7vw,72px); letter-spacing:-.05em; line-height:1.06; margin:18px 0; }
+  .contact-blurb { color:#dae9f7; max-width:40ch; font-size:18px; line-height:1.55; margin-bottom:6px; }
+  .phone-link,.message-link {
+    display:flex; justify-content:center; align-items:center; gap:12px; min-height:56px;
+    text-align:center; border-radius:8px; color:#10264d; font-weight:600; padding:14px;
+  }
+  .phone-link { background:#bce6ff; font-size:clamp(24px,2.1vw,32px); letter-spacing:-.03em; }
+  .message-link { background:white; margin-top:12px; font-size:17px; }
+  .other-contacts { grid-column:1; align-self:start; }
+  .other-contacts div { border-top:1px solid #ffffff40; display:flex; flex-wrap:wrap; gap:0 10px; align-items:center; justify-content:space-between; padding-block:6px; }
+  .other-contacts span { font-size:15px; color:#c9daec; }
+  .other-contacts a { display:inline-flex; align-items:center; min-height:44px; text-decoration:underline; text-underline-offset:4px; font-size:17px; overflow-wrap:anywhere; }
+  @media(hover:hover) {
+    .phone-link:hover { background:#def2ff; }
+    .message-link:hover { background:#e5f5ff; }
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .phone-link,.message-link { transition:transform 180ms ease,background-color 180ms ease; }
+    .phone-link:active,.message-link:active { transform:scale(.985); }
+  }
+  @media(min-width:761px) and (max-height:820px) {
+    .contact.section { padding-block:36px; }
+    .direct { padding-top:8px; }
+  }
+  @media(max-width:980px) {
+    .contact-inner { column-gap:28px; }
+    .other-contacts a,.message-link { font-size:16px; }
+    .other-contacts span { font-size:14px; }
+  }
+  @media(max-width:760px) {
+    .contact.section { padding:22px 5%; }
+    .direct { padding:0; }
+    .direct .eyebrow { margin-bottom:14px; }
+    .contact-blurb { display:none; }
+    .message-link { margin-top:0; }
+    .contact-inner { display:flex; flex-direction:column; max-width:520px; gap:16px; }
+    .contact-inner :global(.enquiry),.other-contacts { align-self:stretch; }
+    .contact-actions { display:grid; grid-template-columns:minmax(0,1fr); gap:12px; }
+    .direct h2 { font-size:clamp(32px,9vw,42px); margin:0 0 8px; }
+    .phone-link,.message-link { min-height:50px; padding:10px; }
+    .phone-link { font-size:24px; }
+    .other-contacts div { padding:6px 0; }
+  }
 </style>
