@@ -11,7 +11,7 @@ export const config = {
 export default async function enquiry(request) {
   try {
     const live = ['excelroofingltd.com', 'www.excelroofingltd.com'].includes(new URL(request.url).hostname);
-    const name = live ? 'enquiry-live' : 'enquiry-preview';
+    const name = live ? 'enquiry-live' : 'enquiry-preview-26-check';
     const store = getStore({ name, consistency: 'strong' });
     if (!live && createHash('sha256').update(request.headers.get('x-preview-test') || '').digest('hex') === '2a7f636ff35d220822797312ebe90a9fb190564bbebf9fa8919fd8f41ed93c8b') {
       if (!process.env.RESEND_API_KEY) return Response.json({configured:false},{status:503});
