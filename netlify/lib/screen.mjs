@@ -1,4 +1,5 @@
 import { createHmac, randomBytes } from 'node:crypto';
+import { confirmation, notification } from './mail.mjs';
 import { contactValue } from '../../src/scripts/contact-value.js';
 
 const windowMs = 600000;
@@ -22,11 +23,11 @@ async function getSalt(store) {
   return result.modified ? salt : store.get('salt');
 }
 
-export async function screen(request, store, formId, now = Date.now()) {
+export async function screen(request, store, send, now = Date.now()) {
   if (request.method !== 'POST') return reply(405);
   if (request.headers.get('origin') !== new URL(request.url).origin) return reply(403);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply(415);
-  if (!formId) return reply(503);
+  if (!send) return reply(503);
   if (Number(request.headers.get('content-length')) > 20000) return reply(413);
   const body = await request.text();
   if (body.length > 20000) return reply(413);
@@ -50,17 +51,53 @@ export async function screen(request, store, formId, now = Date.now()) {
   if (!parsed) return reply(400);
   if (salesPitch(message)) return reply(422);
 
-  // One small, strongly consistent rolling list. Concurrent requests must win
-  // the conditional write before they can proceed. Never store raw enquiries.
+  const lead = { name, contact: contact.trim(), message, page: typeof data.page === 'string' ? data.page : '/', email: parsed.type === 'email' };
   const key = hash('contact:' + parsed.key);
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const previous = await store.getWithMetadata('recent', { type: 'json' });
-    const recent = (previous?.data ?? []).filter(item => now - item.at < windowMs);
-    if (recent.some(item => item.key === key)) return reply(409);
-    recent.push({ key, at: now });
-    const result = await store.setJSON('recent', recent,
+  const id = hash(JSON.stringify([nonce, lead]));
+  // Reserve the allowance atomically. Keep contact hashes for ten minutes
+  // and anonymous usage totals for a rolling day across all eight pages.
+  for (let attempt = 0; attempt < 5; attempt++) {
+    const previous = await store.getWithMetadata('delivery', { type: 'json' });
+    const state = previous?.data ?? { recent: [], usage: [] };
+    state.recent = state.recent.filter(item => now - item.at < windowMs);
+    state.usage = state.usage.filter(item => now - item.at < 86400000);
+    let entry = state.recent.find(item => item.key === key);
+    if (entry) {
+      if (entry.id !== id || entry.sent || now - entry.at < 15000) return reply(409);
+      // After an ambiguous timeout, retry the same payload with the same provider key.
+      entry.at = now;
+    } else {
+      const used = state.usage.reduce((sum, item) => sum + item.count, 0);
+      if (used >= 60) return reply(503);
+      const confirm = lead.email && used < 40 && parsed.key !== 'contact@excelroofingltd.com';
+      entry = { id, key, at: now, confirm };
+      state.recent.push(entry);
+      state.usage.push({ at: now, count: confirm ? 2 : 1 });
+    }
+    const result = await store.setJSON('delivery', state,
       previous ? { onlyIfMatch: previous.etag } : { onlyIfNew: true });
-    if (result.modified) return reply(200, { formId });
+    if (!result.modified) continue;
+
+    try {
+      await send(notification(lead), 'lead-' + id);
+    } catch {
+      console.error('Enquiry delivery unconfirmed');
+      return reply(502);
+    }
+    if (entry.confirm) {
+      try {
+        await send(confirmation(lead), 'receipt-' + id);
+      } catch {
+        console.warn('Enquiry accepted but confirmation unavailable');
+      }
+    }
+    // Delivery is already successful. Never report failure for a bookkeeping error.
+    entry.sent = true;
+    if (result.etag) {
+      try { await store.setJSON('delivery', state, { onlyIfMatch: result.etag }); }
+      catch { console.warn('Delivery status update unavailable'); }
+    }
+    return reply(200, { success: true });
   }
   return reply(503);
 }
