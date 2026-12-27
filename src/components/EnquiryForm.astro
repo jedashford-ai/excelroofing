@@ -3,9 +3,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
 ---
 <div class="enquiry">
   <h3>Send an enquiry</h3>
-  <form id="roof-enquiry" aria-label="Send a roofing enquiry" method="post" action="https://api.web3forms.com/submit">
-    <!-- Public Web3Forms form identifier for the Excel Roofing shared mailbox. -->
-    <input type="hidden" name="access_key" value="c33e37c6-f080-4dca-9c87-e1ebc074ad20" />
+  <form id="roof-enquiry" aria-label="Send a roofing enquiry" method="post" action="/api/enquiry">
     <input type="hidden" name="subject" value="Roofing enquiry from the Excel Roofing website" />
     <input type="hidden" name="from_name" value="Excel Roofing website" />
     <input type="hidden" name="page" value={source} />
