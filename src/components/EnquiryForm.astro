@@ -1,12 +1,6 @@
----
-const source = new URL(Astro.url.pathname, Astro.site).href;
----
 <div class="enquiry">
   <h3>Send an enquiry</h3>
   <form id="roof-enquiry" aria-label="Send a roofing enquiry" method="post" action="/api/enquiry">
-    <input type="hidden" name="subject" value="Roofing enquiry from the Excel Roofing website" />
-    <input type="hidden" name="from_name" value="Excel Roofing website" />
-    <input type="hidden" name="page" value={source} />
     <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
     <label>Your name
       <input name="name" autocomplete="name" required maxlength="90" />
@@ -18,7 +12,7 @@ const source = new URL(Astro.url.pathname, Astro.site).href;
       <textarea name="message" rows="3" maxlength="2500" required placeholder="Tell us about your roof and location."></textarea>
     </label>
     <button type="submit">Send to Stuart</button>
-    <p class="enquiry-note">Your details go to Excel Roofing via Web3Forms. <a href="/privacy/">Privacy</a></p>
+    <p class="enquiry-note">Your details go to Excel Roofing. Enter an email address for a confirmation. <a href="/privacy/">Privacy</a></p>
   </form>
   <div role="status" aria-live="polite" tabindex="-1" class="enquiry-status"></div>
 </div>
