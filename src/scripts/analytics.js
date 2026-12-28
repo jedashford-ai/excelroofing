@@ -1,4 +1,5 @@
 import { roofingPages } from '../data/roofing-pages.mjs';
+import { profileCampaign } from './profile-campaign.js';
 
 const id = 'G-37F0TMM0ML';
 const panel = document.querySelector('#cookie-panel');
@@ -50,6 +51,7 @@ function start() {
   const config = {
     allow_google_signals:false,allow_ad_personalization_signals:false,
     cookie_expires:lifetime,cookie_update:false,
+    ...profileCampaign(location),
     page_location:location.origin + location.pathname,
     page_referrer:document.referrer ? new URL(document.referrer).origin : ''
   };
