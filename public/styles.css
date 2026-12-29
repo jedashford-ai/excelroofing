@@ -399,7 +399,6 @@
   display:inline-flex; align-items:center; justify-content:center; min-height:52px; padding:0 34px;
   font-size:17px; font-weight:600; color:white; background:#10264d; border-radius:7px; white-space:nowrap;
 }
-.header-contact span { white-space:pre; }
 @media (min-width:761px) and (max-width:1020px) {
   .header .est { display:none; }
   .header .header-contact { padding-inline:18px; }
@@ -508,8 +507,8 @@ html:has(.floating-contact[data-visible]) { scroll-padding-bottom:140px; }
 }
 @media(max-width:359px) {
   .header { gap:8px; padding-inline:4%; }
-  .header-contact span { display:none; }
-  .header .header-contact { padding:0 14px; font-size:14px; }
+  .header .brand img { max-width:24vw; }
+  .header .header-contact { padding:0 10px; font-size:14px; }
   .header .menu-toggle { gap:6px; }
 }
 

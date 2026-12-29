@@ -82,7 +82,7 @@ if (!intro.hidden && !reduced.matches) {
  introFailsafe = setTimeout(endIntro,3600);
 }
 const floatingContact = document.querySelector('.floating-contact');
-// Only the opening panel and the contact section determine visibility.
+// On phones the fixed header provides the one persistent contact link.
 floatingContact.hidden = false;
 const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
@@ -126,9 +126,9 @@ function updateNavigation() {
  if (contactBounds.top <= headerBottom + 1) active = undefined;
  const markerLeft = active && desktop.matches ? active.offsetLeft + active.offsetWidth / 2 - 11 : null;
  const visible = floatingContact.hasAttribute('data-visible');
- // Leave a little room at both thresholds for small changes in the mobile toolbar.
+ // Leave some room at both thresholds to prevent flickering near the boundary.
  const threshold = visible ? 0 : 24;
- floatingContact.toggleAttribute('data-visible', heroBottom <= headerBottom - threshold && contactBounds.top >= innerHeight + threshold);
+ floatingContact.toggleAttribute('data-visible', desktop.matches && heroBottom <= headerBottom - threshold && contactBounds.top >= innerHeight + threshold);
  siteHeader.classList.toggle('over-contact', contactBounds.top <= headerBottom + 1 && contactBounds.bottom > headerBottom);
  for (const link of sectionLinks) {
   if ((link === active) === link.hasAttribute('aria-current')) continue;
