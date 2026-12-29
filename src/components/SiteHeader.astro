@@ -1,4 +1,5 @@
 ---
+import Analytics from "./Analytics.astro";
 import Entrances from "./Entrances.astro";
 import IntroLogo from "./IntroLogo.astro";
 const {local = false, secondary = false} = Astro.props;
@@ -33,7 +34,8 @@ const workLink = path === '/flat-roofing-lichfield/' ? '#replacement' : secondar
     <img id="header-logo" src="/images/logo.svg" alt="Excel Roofing" width="170" height="122"/>
   </a>
   <span class="est">Established 1989</span>
-  <button class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button>
+  <button hidden class="menu-toggle" aria-expanded="false" aria-controls="navigation">Menu <span class="menu-icon" aria-hidden="true"></span></button>
+  <a class="menu-toggle" href="#footer-navigation">Menu <span class="menu-icon" aria-hidden="true"></span></a>
   <nav id="navigation" aria-label="Main navigation">
     <span class="nav-marker" aria-hidden="true"></span>
     {pageLinks.map(([id,label]) => <a class="mobile-section" href={'#'+id}>{label}</a>)}
@@ -44,3 +46,8 @@ const workLink = path === '/flat-roofing-lichfield/' ? '#replacement' : secondar
   </nav>
   <a class="header-contact" href="#contact">Contact Stuart</a>
 </header>
+<Analytics />
+<style is:global>
+  .header .menu-toggle[hidden],
+  .header button.menu-toggle:not([hidden]) + a.menu-toggle { display:none; }
+</style>

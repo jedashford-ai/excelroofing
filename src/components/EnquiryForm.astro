@@ -1,6 +1,7 @@
 <div class="enquiry">
   <h3>Send an enquiry</h3>
-  <form id="roof-enquiry" aria-label="Send a roofing enquiry" method="post" action="/api/enquiry">
+  <p class="enquiry-fallback">If the form doesn’t load, call Stuart or message him on WhatsApp.</p>
+  <form id="roof-enquiry" hidden aria-label="Send a roofing enquiry" method="post" action="/api/enquiry">
     <input type="checkbox" name="botcheck" hidden tabindex="-1" autocomplete="off" aria-hidden="true" />
     <label>Your name
       <input name="name" autocomplete="name" required maxlength="90" />
@@ -22,6 +23,7 @@
 <style>
   .enquiry { background:#f0f7fc; color:#10264d; border-radius:14px; min-width:0; padding:clamp(24px,2.7vw,42px); }
   h3 { font-size:clamp(28px,2.3vw,38px); line-height:1.1; letter-spacing:-.035em; margin:0 0 24px; }
+  .enquiry-fallback { margin:0; font-size:17px; line-height:1.5; color:inherit; }
   form:not([hidden]) { display:grid; gap:16px; }
   label { display:grid; gap:7px; font-size:15px; font-weight:600; line-height:1.35; }
   input:not([hidden]), textarea {

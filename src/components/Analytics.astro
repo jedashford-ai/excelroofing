@@ -1,51 +1,42 @@
-<aside id="cookie-panel" hidden aria-labelledby="cookie-title" data-live={import.meta.env.PUBLIC_INDEXABLE ? "yes" : "no"}>
-  <strong id="cookie-title">Help us improve our website</strong>
-  <p>May we use Google Analytics cookies and Netlify to see which pages you visit and when you tap a contact link? <a href="/privacy/">Privacy details</a></p>
+<aside id="cookie-panel" hidden aria-label="Analytics cookies" data-live={import.meta.env.PUBLIC_INDEXABLE ? "yes" : "no"}>
+  <p>
+    <strong id="cookie-current" hidden></strong>
+    May we use Google Analytics cookies and Netlify to count page visits and contact clicks?
+    <a href="/privacy/">Privacy</a>
+  </p>
   <div class="cookie-actions">
-    <button type="button" id="cookie-accept" value="yes">Accept</button>
-    <button type="button" id="cookie-toggle" aria-expanded="false" aria-controls="cookie-options">
-      Options <svg width="14" height="8" viewBox="0 0 14 8" aria-hidden="true"><path d="M1 1l6 6 6-6" stroke="currentColor" fill="none" stroke-width="1.8"/></svg>
-    </button>
-  </div>
-  <div id="cookie-options" hidden>
-    <label><input type="checkbox" checked /> Analytics cookies</label>
-    <p>Essential storage remembers your choice. You can change it in Cookie settings.</p>
-    <button type="button" value="no">Decline all</button>
+    <button type="button" id="cookie-accept">Accept</button>
+    <button type="button" id="cookie-decline">Decline</button>
   </div>
 </aside>
 <script src="../scripts/analytics.js"></script>
 <style>
+  #cookie-panel[hidden] { display:none; }
   #cookie-panel {
-    position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:18px;
-    z-index:40; width:min(415px,calc(100% - 36px)); max-height:70svh; overflow:auto;
-    background:#10264d; color:white; padding:20px; border:1px solid #aacfea80;
-    box-shadow:0 8px 36px #04142d40; border-radius:12px; text-align:left;
-    font:15px/1.45 Arial,sans-serif; letter-spacing:normal;
+    display:flex; gap:8px 24px; align-items:center; justify-content:center;
+    background:#eaf4fa; color:#10264d; padding:9px 6%;
+    font:14px/1.4 Arial,sans-serif;
   }
-  #cookie-panel[hidden],:global(body:has(#intro:not([hidden]))) #cookie-panel {display:none}
-  #cookie-title {font-size:18px; letter-spacing:-.02em}
-  #cookie-panel p {margin:6px 0 15px; color:#e0effa; font:inherit}
-  #cookie-panel a {color:#bce6ff; text-decoration:underline}
-  #cookie-panel .cookie-actions {display:flex; gap:9px}
-  #cookie-panel button {flex:1 1 110px; min-height:44px; border:0; border-radius:6px; background:#bce6ff; color:#10264d; font:600 14px/1.2 Arial,sans-serif; padding:9px 4px; cursor:pointer}
-  #cookie-panel button:hover {background:white}
-  #cookie-panel :focus-visible {outline:2px solid white; outline-offset:3px}
-  #cookie-panel #cookie-toggle, #cookie-options button {
-    background:transparent; color:white; border:1px solid #98bcd9; width:100%;
+  #cookie-panel p { font:inherit; color:inherit; margin:0; text-wrap:balance; }
+  #cookie-panel a { color:inherit; text-decoration:underline; text-underline-offset:3px; }
+  #cookie-current:not([hidden]) { display:block; }
+  .cookie-actions { display:flex; flex-shrink:0; gap:8px; }
+  button {
+    flex:1; min-width:96px; min-height:44px; border:1px solid #10264d; border-radius:7px;
+    padding:8px 14px; color:#10264d; font:inherit; font-weight:600; background:transparent; cursor:pointer;
   }
-  #cookie-panel #cookie-toggle {flex:0 0 36%; display:flex; align-items:center; justify-content:center; gap:7px}
-  #cookie-panel #cookie-toggle:hover, #cookie-options button:hover {background:#214370}
-  #cookie-toggle[aria-expanded="true"] svg {transform:rotate(180deg)}
-  #cookie-options {margin-top:14px; border-top:1px solid #ffffff45; padding-top:8px}
-  #cookie-options[hidden] {display:none}
-  #cookie-options label {display:flex; gap:10px; align-items:center; cursor:pointer; min-height:44px; font-weight:bold}
-  #cookie-options input {width:19px; height:19px; margin:0; accent-color:#bce6ff}
-  #cookie-panel #cookie-options p {font-size:13px; margin:0 0 12px}
-  @media(max-width:760px) {
-    #cookie-panel {left:10px; width:calc(100% - 20px); padding:15px; font-size:14px}
+  #cookie-accept { color:white; background:#10264d; }
+  button:hover { background:#d2e8f7; }
+  #cookie-accept:hover { background:#20446e; }
+  #cookie-panel :focus-visible { outline:3px solid #12678f; outline-offset:2px; }
+  :global([data-preferences]) + #cookie-panel { margin-block:16px; }
+  /* Keep reopened settings above the review toolbar on Netlify previews. */
+  :global(body:has(> [data-netlify-deploy-id] iframe[title="Netlify Drawer"])) {
+    padding-bottom:56px;
   }
-  @media(prefers-reduced-motion:no-preference) {
-    #cookie-panel {animation:cookie-in .38s ease-out}
-    @keyframes cookie-in {from{opacity:0;translate:0 9px}}
+  #cookie-panel { scroll-margin-bottom:56px; }
+  @media (max-width:680px) {
+    #cookie-panel { flex-direction:column; align-items:stretch; font-size:13px; }
+    button { min-width:0; padding-inline:6px; }
   }
 </style>

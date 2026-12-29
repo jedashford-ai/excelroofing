@@ -1,9 +1,8 @@
 ---
 import Christmas from "./Christmas.astro";
-import Analytics from "./Analytics.astro";
 const {local = false, secondary = false} = Astro.props;
 ---
-<footer class:list={[{"local-footer": local}]}><div class="footer-main"><a href="#" aria-label="Back to top"><img src="/images/logo.svg" alt="Excel Roofing" width="175" height="126" loading="lazy"/></a><p>Flat roofing.<br/><strong>Established 1989.</strong></p><nav aria-label="Footer navigation" class="footer-links">
+<footer class:list={[{"local-footer": local}]}><div class="footer-main"><a href="#" aria-label="Back to top"><img src="/images/logo.svg" alt="Excel Roofing" width="175" height="126" loading="lazy"/></a><p>Flat roofing.<br/><strong>Established 1989.</strong></p><nav id="footer-navigation" tabindex="-1" aria-label="Footer navigation" class="footer-links">
   <div>
     <a href={secondary ? "/#services" : "#services"}>Services</a>
     <a href={secondary ? "/#work" : "#work"}>Our work</a>
@@ -23,9 +22,6 @@ const {local = false, secondary = false} = Astro.props;
   </div>
 </nav></div><div class="footer-bottom"><span>© {new Date().getFullYear()} Excel Roofing Ltd.</span><span>Lichfield & Staffordshire</span><a href="/privacy/">Privacy</a><button type="button" data-preferences hidden>Cookie settings</button><a href="https://jedashford.com/">Website by Jed Ashford</a></div></footer>
 <Christmas />
-<div class="floating-tools">
-  <Analytics />
-</div>
 <style>
 .footer-bottom [data-preferences] { font:inherit; color:inherit; background:none; border:0; padding:8px 0; cursor:pointer; text-decoration:underline; text-underline-offset:3px; }
 .footer-bottom { flex-wrap:wrap; gap:12px; }
@@ -44,23 +40,7 @@ const {local = false, secondary = false} = Astro.props;
 .footer-bottom { font-size:13px; line-height:1.5; }
 .footer-bottom a { display:inline-flex; align-items:center; min-height:44px; font-size:13px; }
 
-.floating-tools {
-  position:fixed; right:clamp(14px,2vw,32px); bottom:max(22px,env(safe-area-inset-bottom)); z-index:26;
-  pointer-events:none;
-}
-/* On deploy previews the bottom 48px can intercept taps even with the drawer minimised. */
-:global(body:has(> [data-netlify-deploy-id] iframe[title="Netlify Drawer"])) .floating-tools {
-  bottom:max(60px,env(safe-area-inset-bottom));
-}
-:global(#cookie-panel) { pointer-events:auto; }
 @media(max-width:760px) {
-  .floating-tools {
-    inset:auto 12px max(12px,env(safe-area-inset-bottom));
-    display:flex; flex-direction:column; align-items:flex-end;
-  }
-  .floating-tools :global(#cookie-panel) {
-    position:static; width:100%; pointer-events:auto; max-height:calc(100svh - 115px);
-  }
   .footer-bottom { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 14px; align-items:center; }
   .footer-bottom a { width:fit-content; margin:0; }
   .footer-bottom span { align-self:start; }

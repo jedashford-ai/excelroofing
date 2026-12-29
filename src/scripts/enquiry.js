@@ -87,3 +87,7 @@ form.addEventListener('submit', async event => {
     }
   }
 });
+
+// Only offer submission once the form can handle validation and delivery errors.
+panel.querySelector('.enquiry-fallback').hidden = true;
+form.hidden = false;

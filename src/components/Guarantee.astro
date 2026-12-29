@@ -8,6 +8,9 @@
   h2 .title-accent { color: #12678f; }
   .hero h1 .title-accent, .contact h2 .title-accent { color: #92d5fa; }
   .hero .heritage-date strong { white-space: nowrap; }
+  /* Only the badge occupies this full-width positioning layer. */
+  .hero-bottom.guarantee-position { pointer-events:none; }
+  .guarantee-position .heritage-badge { pointer-events:auto; }
   .local-hero .guarantee-position { z-index: 1; }
   .local-hero:has(.local-photo-caption) .guarantee-position { bottom: 55px; }
 

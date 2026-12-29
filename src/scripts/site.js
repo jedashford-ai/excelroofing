@@ -82,7 +82,7 @@ if (!intro.hidden && !reduced.matches) {
  introFailsafe = setTimeout(endIntro,3600);
 }
 const siteHeader = document.querySelector('.header');
-const menu = document.querySelector('.menu-toggle');
+const menu = document.querySelector('button.menu-toggle');
 const nav = document.querySelector('#navigation');
 const sectionLinks = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-section)')];
 const sections = sectionLinks
@@ -160,6 +160,7 @@ document.addEventListener('keydown', event => {
 document.addEventListener('click', event => {
  if (!siteHeader.contains(event.target)) setMenu(false);
 });
+menu.hidden = false;
 desktop.addEventListener('change', () => { setMenu(false); scheduleNavigation(); });
 document.querySelector('footer [aria-label="Back to top"]').addEventListener('click', () => {
  returningHome = true;

@@ -74,47 +74,36 @@ function stop() {
   window['ga-disable-' + id] = true;
   location.reload();
 }
-const options = panel.querySelector('#cookie-options');
-const toggle = panel.querySelector('#cookie-toggle');
-const checkbox = options.querySelector('input');
 const accept = panel.querySelector('#cookie-accept');
-function setOptions(open) {
-  options.hidden = !open;
-  toggle.setAttribute('aria-expanded', String(open));
-}
-function updateAction() {
-  accept.textContent = checkbox.checked ? 'Accept' : 'Save without analytics';
-}
-toggle.onclick = () => setOptions(options.hidden);
-checkbox.onchange = updateAction;
+const decline = panel.querySelector('#cookie-decline');
+const currentChoice = panel.querySelector('#cookie-current');
 preferences.hidden = false;
 preferences.onclick = () => {
   returnFocus = true;
-  checkbox.checked = choice() !== 'no';
-  updateAction();
-  setOptions(true);
+  const current = choice();
+  currentChoice.hidden = !current;
+  currentChoice.textContent = current === 'yes' ? 'Analytics is on.' : 'Analytics is off.';
+  (preferences.closest('footer') || preferences).after(panel);
   panel.hidden = false;
-  checkbox.focus();
+  (current === 'no' ? decline : accept).focus({preventScroll:true});
+  panel.scrollIntoView({block:'nearest', behavior:'instant'});
 };
+function closePanel() {
+  panel.hidden = true;
+  if (returnFocus) preferences.focus();
+  returnFocus = false;
+}
 panel.addEventListener('keydown', event => {
-  if (event.key !== 'Escape') return;
-  if (returnFocus) {
-    panel.hidden = true;
-    preferences.focus();
-  } else {
-    setOptions(false);
-    toggle.focus();
-  }
+  if (event.key === 'Escape' && returnFocus) closePanel();
 });
 function saveChoice(value) {
   try { localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+lifetime*1000})); } catch {}
-  panel.hidden = true;
-  if (returnFocus) preferences.focus();
+  closePanel();
   if (value === 'yes') start();
   else stop();
 }
-accept.onclick = () => saveChoice(checkbox.checked ? 'yes' : 'no');
-options.querySelector('button').onclick = () => saveChoice('no');
+accept.onclick = () => saveChoice('yes');
+decline.onclick = () => saveChoice('no');
 const saved = choice();
 panel.hidden = Boolean(saved);
 if (saved === 'yes') start();
