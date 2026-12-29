@@ -20,6 +20,19 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
   {imageSources}
   {whatsappUrl}
 >
+  <section class="local-section finishes" id="work" aria-labelledby="sutton-project">
+    <div class="work-inner">
+      <div class="project-heading reveal">
+        <h2 id="sutton-project">A rear extension <span class="title-accent">in Sutton Coldfield.</span></h2>
+        <p>Stuart installed this flat roof across the back of a brick house. The full view shows the light surface, the dark edging and the roof tucked beneath the upstairs windows.</p>
+      </div>
+      <figure class="sutton-photo reveal">
+        <div class="detail-frame"><img src={image + "-800.webp"} srcset={imageSources} sizes="(max-width:760px) 88vw, (min-width:955px) 840px, 88vw" width="1478" height="1064" alt="The full rear extension with the pale flat roof spanning the width of the house and turning around the right-hand corner." loading="lazy" decoding="async"/></div>
+        <figcaption>Completed extension roof, Sutton Coldfield.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <RoofProcess />
   <section class="local-section advice-section" id="services" aria-labelledby="sutton-services">
     <div class="service-layout">
       <div class="reveal">
@@ -41,17 +54,4 @@ const whatsappUrl = "https://wa.me/447973673255?text=" + encodeURIComponent("Hi 
       </div>
     </div>
   </section>
-  <section class="local-section finishes" id="work" aria-labelledby="sutton-project">
-    <div class="work-inner">
-      <div class="project-heading reveal">
-        <h2 id="sutton-project">A rear extension <span class="title-accent">in Sutton Coldfield.</span></h2>
-        <p>Stuart installed this flat roof across the back of a brick house. The full view shows the light surface, the dark edging and the roof tucked beneath the upstairs windows.</p>
-      </div>
-      <figure class="sutton-photo reveal">
-        <div class="detail-frame"><img src={image + "-800.webp"} srcset={imageSources} sizes="(max-width:760px) 88vw, (min-width:955px) 840px, 88vw" width="1478" height="1064" alt="The full rear extension with the pale flat roof spanning the width of the house and turning around the right-hand corner." loading="lazy" decoding="async"/></div>
-        <figcaption>Completed extension roof, Sutton Coldfield.</figcaption>
-      </figure>
-    </div>
-  </section>
-  <RoofProcess />
 </CityPage>

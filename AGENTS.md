@@ -4,6 +4,7 @@
 
 - Preserve Stuart's own service claims, real project dates, photographs and locations. Verify current coverage and guarantee wording from approved sources. Avoid inferring a branch, accreditation, review, emergency response or new service from a search query.
 - Keep the navy and light blue identity, original logo, direct “Contact Stuart” path, prominent telephone and WhatsApp choices and accessible form. Maintain the agreed form order and visible mobile form. A WhatsApp action opens a draft. Never send a message as a navigation test.
+- Keep Stuart’s introduction and Google reviews together immediately after the opening section on service and town pages. Lead into the relevant project photos before longer advice.
 - Keep search content tied to the actual work. On location-page edits check internal links, title, canonical, visible copy and structured data together. Separate production indexing from preview restrictions.
 
 ## Engineering checks

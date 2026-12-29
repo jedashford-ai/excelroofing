@@ -82,36 +82,8 @@ if (!intro.hidden && !reduced.matches) {
  introFailsafe = setTimeout(endIntro,3600);
 }
 const floatingContact = document.querySelector('.floating-contact');
-// Keep the header contact link available while reading. Observe just the corner
-// occupied by the floating link, without measuring text on every scroll event.
-const readingBlocks = document.querySelectorAll(`
-  .service-layout, .guide-columns, .sources, .project-heading, .case-heading,
-  .section-link, .case-link, .comparison-table, .case-stage figcaption,
-  .work-inner figcaption, .guide-caption, .guide-caption + a, .photo-controls
-`);
-if (readingBlocks.length && 'IntersectionObserver' in window) {
- let corner;
- function observeContactCorner() {
-  corner?.disconnect();
-  const {offsetWidth: width, offsetHeight: height} = floatingContact;
-  if (!width) return;
-  // Use the fixed wrapper so the button's entrance animation cannot skew its bounds.
-  const {right, bottom} = floatingContact.parentElement.getBoundingClientRect();
-  const top = Math.max(0, bottom - height - 12);
-  const left = Math.max(0, right - width - 12);
-  const covered = new Set();
-  corner = new IntersectionObserver(entries => {
-   for (const entry of entries) {
-    if (entry.isIntersecting) covered.add(entry.target);
-    else covered.delete(entry.target);
-   }
-   floatingContact.toggleAttribute('data-over-copy', covered.size > 0);
-  }, {rootMargin: `-${top}px 0px 0px -${left}px`});
-  readingBlocks.forEach(block => corner.observe(block));
- }
- new ResizeObserver(observeContactCorner).observe(floatingContact);
- window.addEventListener('resize', observeContactCorner, {passive:true});
-}
+// Only the opening panel and the contact section determine visibility.
+floatingContact.hidden = false;
 const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
@@ -120,6 +92,7 @@ const sectionLinks = [...nav.querySelectorAll('a[href^="#"]:not(.mobile-section)
 const sections = sectionLinks
  .map(link => ({link, section: document.querySelector(link.hash)}))
  .sort((a, b) => a.section.compareDocumentPosition(b.section) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1);
+const reviews = document.querySelector('#customer-reviews');
 const contact = document.querySelector('#contact');
 const headerContact = siteHeader.querySelector('.header-contact');
 const desktop = matchMedia('(min-width: 761px)');
@@ -130,7 +103,7 @@ const heroTrack = hero.closest('.overlap-track') || hero;
 const pinnedPanels = document.querySelectorAll('.overlap-track > section');
 const panelSizes = new ResizeObserver(entries => {
  for (const {target} of entries) {
-  target.style.setProperty('--panel-height', target.offsetHeight + 'px');
+  target.parentElement.style.setProperty('--panel-height', target.offsetHeight + 'px');
  }
  scheduleNavigation();
 });
@@ -149,10 +122,13 @@ function updateNavigation() {
  for (const item of sections) {
   if (sectionBounds(item.section).top <= headerBottom + 24) active = item.link;
  }
+ if (active?.hash === '#about' && reviews.getBoundingClientRect().top <= headerBottom + 24) active = undefined;
  if (contactBounds.top <= headerBottom + 1) active = undefined;
  const markerLeft = active && desktop.matches ? active.offsetLeft + active.offsetWidth / 2 - 11 : null;
- const hideContact = heroBottom > headerBottom || contactBounds.top < innerHeight;
- if (floatingContact.hidden !== hideContact) floatingContact.hidden = hideContact;
+ const visible = floatingContact.hasAttribute('data-visible');
+ // Leave a little room at both thresholds for small changes in the mobile toolbar.
+ const threshold = visible ? 0 : 24;
+ floatingContact.toggleAttribute('data-visible', heroBottom <= headerBottom - threshold && contactBounds.top >= innerHeight + threshold);
  siteHeader.classList.toggle('over-contact', contactBounds.top <= headerBottom + 1 && contactBounds.bottom > headerBottom);
  for (const link of sectionLinks) {
   if ((link === active) === link.hasAttribute('aria-current')) continue;
