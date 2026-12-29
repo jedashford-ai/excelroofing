@@ -68,6 +68,7 @@ form.addEventListener('submit', async event => {
   try {
     const preview = await deliver({ name, contact, message, page: location.pathname,
       botcheck: form.elements.namedItem('botcheck').checked }, controller.signal);
+    if (!preview) document.dispatchEvent(new Event('roofing:enquiry-sent'));
     form.reset();
     form.hidden = true;
     status.dataset.sent = '';

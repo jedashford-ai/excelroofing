@@ -4,6 +4,25 @@ import { profileCampaign } from './profile-campaign.js';
 const id = 'G-37F0TMM0ML';
 const panel = document.querySelector('#cookie-panel');
 const preferences = document.querySelector('[data-preferences]');
+// Suppress measurement for this tab only. Never change the visitor's consent.
+function isTestVisit() {
+  const params = new URLSearchParams(location.search);
+  const mode = params.get('ja_test');
+  const key = 'ja-test-visit';
+  let referrer = '';
+  try { referrer = new URL(document.referrer).hostname; } catch { /* No referrer. */ }
+  const review = ['tagassistant.google.com', 'ui.ads.microsoft.com', 'ads.google.com'].includes(referrer) ||
+    /^deploy-preview-[0-9]+--excel-roofing-stuart-demo[.]netlify[.]app$/.test(referrer);
+  const exclude = mode === '1' || (mode !== '0' && review);
+  try {
+    if (mode === '0') sessionStorage.removeItem(key);
+    else if (exclude) sessionStorage.setItem(key, '1');
+    else return sessionStorage.getItem(key) === '1';
+  } catch { /* Explicit switches still apply on this page if storage is blocked. */ }
+  return exclude;
+}
+
+const testing = isTestVisit();
 const live = panel.dataset.live === 'yes' && location.hostname === 'excelroofingltd.com';
 const key = 'excel-consent-v1';
 const lifetime = 180 * 86400;
@@ -34,8 +53,15 @@ function track(event, params = {}) {
   gtag('event',event,{send_to:id,entry_page:landing,site_page:page,...params});
 }
 
+// Only the form's accepted live response dispatches this event.
+document.addEventListener('roofing:enquiry-sent', () => {
+  if (live && enabled && choice() === 'yes') {
+    track('generate_lead', {form_name:'roof_enquiry',contact_method:'form'});
+  }
+}, {once:true});
+
 function start() {
-  if (enabled) return;
+  if (enabled || testing) return;
   enabled = true;
   try {
     const first = sessionStorage.getItem('excel-landing-page');
