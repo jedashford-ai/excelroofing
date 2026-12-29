@@ -1,0 +1,19 @@
+---
+const { photos = true } = Astro.props;
+---
+<span class="full">{photos ? 'Send photos on WhatsApp' : 'Message Stuart on WhatsApp'}</span>
+<span class="compact">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <path d="M3.7 17.3a9.6 9.6 0 1 1 3.2 3.1L2 22Z" />
+    <path fill="currentColor" stroke="none" d="M8.4 6.9c.4 0 .6.1.8.5l1 2.4c.1.4-.1.6-.4 1l-.7.8a8 8 0 0 0 3.7 3.1l1.1-1.3c.2-.3.5-.3.8-.2l2.5 1.2c.3.2.3.6.2.9-.3 1.8-2 2.3-3.3 2-3.5-.8-7.1-4.3-7.5-7.5-.2-1.4.8-2.9 1.8-2.9Z" />
+  </svg>
+  Message Stuart<span class="sr-only"> on WhatsApp</span>
+</span>
+<style>
+  .compact { display:none; }
+  @media(max-width:374px) {
+    .full { display:none; }
+    .compact { display:inline-flex; gap:5px; align-items:center; font-size:14px; }
+    .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  }
+</style>

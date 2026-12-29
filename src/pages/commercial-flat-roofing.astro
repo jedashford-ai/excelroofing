@@ -13,7 +13,7 @@ const projectImage = '/images/projects/surgery-overview-landscape';
   image="/images/projects/surgery-edge-1200.webp"
   imageSet="/images/projects/surgery-edge-600.webp 600w, /images/projects/surgery-edge-1200.webp 1200w"
   imageAlt="Finished mineral felt edge and gutter at a dental surgery in Lichfield."
-  jump={whatsappUrl} jumpText="WhatsApp photos"
+  localIntroduction="Stuart runs Excel Roofing from Whittington. He’s been fitting felt roofs since 1989, including the roof at a Lichfield dental surgery. You can speak to him directly about access and working hours."
   contactLabel="Commercial flat roofing" {message}
   schema={{
     '@type': 'Service', name: 'Commercial flat roofing', serviceType: 'Commercial flat roof installations, repairs and replacements',
@@ -28,7 +28,7 @@ const projectImage = '/images/projects/surgery-overview-landscape';
         <time datetime="2020-04-08">8 April 2020</time>
         <h2 class="guide-heading" id="surgery-heading">A dental surgery <span class="title-accent">in Lichfield</span></h2>
         <p>The surgery roof changes level between two buildings. On a roof like this, Stuart checks the joins with both walls and the edge above the gutter.</p>
-        <p>Pale stone chippings protect the felt from sunlight. The close-up above shows the dark strip of mineral felt Stuart fitted along the gutter.</p>
+        <p>Pale stone chippings protect the felt from sunlight. Stuart fitted a dark strip of mineral felt along the gutter.</p>
         <a class="guide-link" href="/flat-roofing-lichfield/">More flat roofing work in Lichfield</a>
       </div>
       <figure class="case-photo reveal">
@@ -39,34 +39,32 @@ const projectImage = '/images/projects/surgery-overview-landscape';
       </figure>
     </div>
   </section>
-  <section class="guide-section guide-tint advice-section" aria-labelledby="commercial-work">
-    <div class="guide-inner guide-columns">
-      <h2 class="guide-heading reveal" id="commercial-work">Planning work on a <span class="title-accent">commercial flat roof?</span></h2>
-      <div class="guide-prose advice-grid">
-        <div class="reveal">
-          <h3>Reporting a leak</h3>
+  <section class="guide-section guide-tint" id="commercial-work" aria-labelledby="planning-heading">
+    <div class="guide-inner question-layout">
+      <div class="question-intro reveal">
+        <h2 class="guide-heading" id="planning-heading">Planning work on a <span class="title-accent">commercial flat roof?</span></h2>
+        <p>Tell Stuart about the building, your opening hours and who can arrange access. Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+        <a class="guide-link" href={whatsappUrl}>Message Stuart on WhatsApp</a>
+      </div>
+      <div class="roof-questions reveal">
+        <details class="roof-question">
+          <summary>Reporting a leak</summary>
           <p>Tell Stuart which room is affected, when water appears and whether the roof has been repaired before. Send an indoor photo and a wider view from ground level.</p>
           <a class="guide-link" href="/flat-roof-repairs/">When a flat roof repair is enough</a>
-        </div>
-        <div class="reveal">
-          <h3>Staying open during work</h3>
+        </details>
+        <details class="roof-question">
+          <summary>Staying open during work</summary>
           <p>Before Stuart fits a <a class="guide-link" href="/felt-roofing/">built-up felt roof</a>, agree on working hours, which entrances must stay clear and where materials can be brought in.</p>
           <a class="guide-link" href="/#installation">See the three installation stages</a>
-        </div>
-        <div class="reveal">
-          <h3>Requesting a quote</h3>
+        </details>
+        <details class="roof-question">
+          <summary>Requesting a quote</summary>
           <p>Send the site postcode, scope of work, dates and any plans or dimensions. If you manage the property for someone else, include who can arrange access.</p>
-          <a class="guide-link" href={whatsappUrl}>Message Stuart on WhatsApp</a>
-        </div>
-      </div>
-    </div>
-  </section>
-  <section class="guide-section" aria-labelledby="site-heading">
-    <div class="guide-inner guide-columns">
-      <h2 class="guide-heading reveal" id="site-heading">Which areas does <span class="title-accent">Stuart cover?</span></h2>
-      <div class="guide-prose reveal">
-        <p>Stuart is based in Whittington near Lichfield and generally works within about 30 miles, including Tamworth and Sutton Coldfield. If your building is near the edge of that area, <a class="guide-link" href={whatsappUrl}>send Stuart the site postcode</a>.</p>
-        <p>Excel Roofing has been established since 1989. Flat roof repairs and replacements carry a minimum 10-year workmanship guarantee.</p>
+        </details>
+        <details class="roof-question" id="site-heading">
+          <summary>Which areas does Stuart cover?</summary>
+          <p>Stuart is based in Whittington near Lichfield and generally works within about 30 miles, including Tamworth and Sutton Coldfield. If you’re unsure, send him the site postcode.</p>
+        </details>
       </div>
     </div>
   </section>

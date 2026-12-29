@@ -1,6 +1,13 @@
 <aside id="cookie-panel" hidden aria-labelledby="cookie-title" data-live={import.meta.env.PUBLIC_INDEXABLE ? "yes" : "no"}>
+  <button type="button" id="cookie-close" aria-label="Decline analytics and close" title="Decline analytics and close">
+    <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m3 3 10 10M13 3 3 13" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></svg>
+  </button>
   <strong id="cookie-title">Help us improve our website</strong>
-  <p>May we use Google Analytics cookies and Netlify to see which pages you visit and when you tap a contact link? <a href="/privacy/">Privacy details</a></p>
+  <p>
+    <span class="cookie-detail">May we use Google Analytics cookies and Netlify to see which pages you visit and when you tap a contact link?</span>
+    <span class="cookie-short">May we use analytics cookies?</span>
+    <a href="/privacy/">Privacy<span class="cookie-detail"> details</span></a>
+  </p>
   <div class="cookie-actions">
     <button type="button" id="cookie-accept" value="yes">Accept</button>
     <button type="button" id="cookie-toggle" aria-expanded="false" aria-controls="cookie-options">
@@ -16,16 +23,29 @@
 <script src="../scripts/analytics.js"></script>
 <style>
   #cookie-panel {
-    position:fixed; bottom:max(18px,env(safe-area-inset-bottom)); left:18px;
-    z-index:40; width:min(415px,calc(100% - 36px)); max-height:70svh; overflow:auto;
+    --inset:18px;
+    --bottom:max(var(--inset),env(safe-area-inset-bottom),var(--preview-bar,0px));
+    position:fixed; bottom:var(--bottom); left:var(--inset);
+    z-index:40; width:min(415px,calc(100% - 36px)); max-height:calc(100dvh - var(--header-height) - var(--bottom) - 12px); overflow:auto;
     background:#10264d; color:white; padding:20px; border:1px solid #aacfea80;
     box-shadow:0 8px 36px #04142d40; border-radius:12px; text-align:left;
     font:15px/1.45 Arial,sans-serif; letter-spacing:normal;
   }
-  #cookie-panel[hidden],:global(body:has(#intro:not([hidden]))) #cookie-panel {display:none}
-  #cookie-title {font-size:18px; letter-spacing:-.02em}
+  #cookie-panel[hidden], .cookie-short,
+  :global(body:has(#intro:not([hidden]), .header nav.open, #roof-enquiry:focus-within)) #cookie-panel {display:none}
+  /* Leave space to scroll the footer clear of the fixed panel and Netlify review toolbar. */
+  :global(html:has(iframe[title="Netlify Drawer"])) {--preview-bar:60px}
+  :global(html:has(#cookie-panel:not([hidden]))) {scroll-padding-bottom:min(42svh,290px)}
+  :global(body:has(iframe[title="Netlify Drawer"])) {padding-bottom:var(--preview-bar)}
+  :global(body:has(#cookie-panel:not([hidden]))) {padding-bottom:calc(var(--cookie-height,0px) + 28px + var(--preview-bar,0px))}
+  #cookie-panel #cookie-close {
+    position:absolute; right:3px; top:3px; width:44px; height:44px; display:grid; place-items:center;
+    background:transparent; color:white; padding:0; outline-offset:-4px;
+  }
+  #cookie-panel #cookie-close:hover {background:#214370}
+  #cookie-title {display:block; padding-right:30px; font-size:18px; letter-spacing:-.02em}
   #cookie-panel p {margin:6px 0 15px; color:#e0effa; font:inherit}
-  #cookie-panel a {color:#bce6ff; text-decoration:underline}
+  #cookie-panel a {white-space:nowrap; color:#bce6ff; text-decoration:underline}
   #cookie-panel .cookie-actions {display:flex; gap:9px}
   #cookie-panel button {flex:1 1 110px; min-height:44px; border:0; border-radius:6px; background:#bce6ff; color:#10264d; font:600 14px/1.2 Arial,sans-serif; padding:9px 4px; cursor:pointer}
   #cookie-panel button:hover {background:white}
@@ -42,7 +62,44 @@
   #cookie-options input {width:19px; height:19px; margin:0; accent-color:#bce6ff}
   #cookie-panel #cookie-options p {font-size:13px; margin:0 0 12px}
   @media(max-width:760px) {
-    #cookie-panel {left:10px; width:calc(100% - 20px); padding:15px; font-size:14px}
+    #cookie-panel {--inset:12px; width:calc(100% - 24px); padding:15px; font-size:14px}
+    #cookie-title {font-size:17px}
+  }
+  @media(max-width:899px) and (max-height:900px) {
+    #cookie-panel:has(#cookie-options[hidden]) {padding:12px 14px; font-size:14px}
+    #cookie-panel:has(#cookie-options[hidden]) .cookie-short {display:inline}
+    #cookie-panel:has(#cookie-options[hidden]) .cookie-detail {display:none}
+    #cookie-panel:has(#cookie-options[hidden]) p {margin:4px 0 10px}
+  }
+  @media(max-width:899px) and (max-height:650px) {
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-title {display:none}
+    #cookie-panel:has(#cookie-options[hidden]) p {margin:0 32px 12px 0; font-size:13px}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-close {top:0}
+  }
+  /* Keep the lower-left actions clear and use the space before the guarantee on wide screens. */
+  @media(min-width:690px) and (max-height:980px) {
+    #cookie-panel {left:auto; right:var(--inset); width:min(415px,40vw)}
+  }
+  @media(min-width:1280px) and (max-height:980px) {
+    #cookie-panel {left:50%; right:auto; transform:translateX(-50%); width:min(27vw,415px); padding:16px}
+  }
+  @media(min-width:540px) and (max-width:689px) and (max-height:480px) {
+    #cookie-panel:has(#cookie-options[hidden]) {left:auto;right:12px;width:max(168px,calc(100% - 400px));padding:10px}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-toggle {flex:1 1 50%}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-toggle svg {display:none}
+  }
+  /* A single row leaves the rating accessible even with the preview toolbar on a short phone. */
+  @media(max-width:430px) and (max-height:610px) {
+    #cookie-panel:not([hidden]):has(#cookie-options[hidden]) {
+      --inset:8px;
+      --bottom:max(var(--inset),env(safe-area-inset-bottom),min(52px,var(--preview-bar,0px)));
+      width:calc(100% - 16px); display:flex; align-items:center; gap:6px; padding:6px 42px 6px 10px;
+    }
+    #cookie-panel:has(#cookie-options[hidden]) p {flex:1; margin:0; line-height:1.15}
+    #cookie-panel:has(#cookie-options[hidden]) .cookie-actions {width:138px; gap:6px}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-toggle {flex:1 1 50%}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-toggle svg {display:none}
+    #cookie-panel:has(#cookie-options[hidden]) #cookie-close {width:38px; top:50%; transform:translateY(-50%)}
   }
   @media(prefers-reduced-motion:no-preference) {
     #cookie-panel {animation:cookie-in .38s ease-out}

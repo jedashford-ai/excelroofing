@@ -47,6 +47,11 @@
   .local-hero .hero-actions { margin:14px 0; }
   .opening-photo::after { background:linear-gradient(0deg,#081a2fea,#081a2f9e 86%,#081a2f40); }
 }
+/* Leave room below long town names for the rating and first-visit banner. */
+@media(max-width:760px) and (max-height:812px) and (orientation:portrait) {
+  body:has(#cookie-panel[data-first-visit]) .local-hero .intro-copy { padding-top:clamp(18px, 100svh - 675px, 132px); }
+  body:has(#cookie-panel[data-first-visit]) .opening-photo::after { background:linear-gradient(0deg,#081a2fea,#081a2fa6); }
+}
 .local-section figcaption strong { font-size:clamp(18px,1.5vw,23px); }
 .local-section figcaption p { text-wrap:pretty; max-width:48ch; margin:7px 0 0; font-weight:400; color:#415369; line-height:1.5; }
 @media(max-width:760px) {

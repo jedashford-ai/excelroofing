@@ -1,7 +1,5 @@
 ---
 import RoofGuide from '../layouts/RoofGuide.astro';
-import StuartIntro from '../components/StuartIntro.astro';
-import GoogleReviews from '../components/GoogleReviews.astro';
 import RoofProcess from '../components/RoofProcess.astro';
 
 const projects = [
@@ -28,24 +26,37 @@ const questions = [
   image="/images/projects/process-felt-1200.webp"
   imageSet="/images/projects/process-felt-600.webp 600w, /images/projects/process-felt-1200.webp 1200w"
   imageAlt="Overlapping strips of felt on Stuart’s flat roof before the limestone chippings go on."
-  jumpText="WhatsApp Stuart"
+  localIntroduction="When you call Excel Roofing, you speak to Stuart himself. He’s been fitting felt roofs since 1989. If you’ve spotted a leak, he can check the felt, the edges and the boards underneath and explain whether a repair will do."
   contactLabel="Looking for a felt roofer?"
   message="Hi Stuart, I’d like to discuss a felt flat roof. My postcode is "
   schema={{'@type':'Service',name:'Felt roofing in Lichfield and Staffordshire',serviceType:'Built-up felt flat roof installation, replacement and repair',provider:{'@id':new URL('/#business',Astro.site).href},areaServed:['Staffordshire','Lichfield','Tamworth','Sutton Coldfield']}}>
   <Fragment slot="heading">Specialist felt roofer in <span class="title-accent">Staffordshire</span></Fragment>
-  <Fragment slot="afterHero">
-    <StuartIntro localIntroduction="When you call Excel Roofing, you speak to Stuart himself. He’s been fitting felt roofs since 1989. If you’ve spotted a leak, he can check the felt, the edges and the boards underneath and explain whether a repair will do." />
-    <GoogleReviews />
-  </Fragment>
+  <section class="guide-section" id="felt-projects" aria-labelledby="felt-projects-heading">
+    <div class="guide-inner">
+      <h2 class="guide-heading reveal" id="felt-projects-heading">Felt roofing projects <span class="title-accent">in Staffordshire</span></h2>
+      <div class="projects reveal" id="felt-gallery" role="region" aria-label="Felt roofing projects" tabindex="0">
+        {projects.map(([photo,place,title,copy,alt,url,label]) => <article>
+          <a href={url} aria-label={label}><img src={`/images/projects/${photo}-600.webp`} srcset={`/images/projects/${photo}-600.webp 600w, /images/projects/${photo}-1200.webp 1200w`} sizes="(max-width:760px) 88vw, 30vw" loading="lazy" alt={alt} width="600" height="450" /></a>
+          <small>{place}</small><h3>{title}</h3><p class="guide-caption">{copy}</p><a class="guide-link" href={url}>{label}</a>
+        </article>)}
+      </div>
+      <div class="project-controls" hidden>
+        <button type="button" aria-controls="felt-gallery" aria-label="Previous project" disabled></button>
+        <button type="button" aria-controls="felt-gallery" aria-label="Next project"></button>
+      </div>
+    </div>
+  </section>
   <section class="guide-section guide-tint">
     <div class="guide-inner method">
       <div class="guide-prose reveal">
         <p class="eyebrow">Stuart’s method</p>
         <h2 class="guide-heading">What is <span class="title-accent">built-up felt?</span></h2>
         <p>On a finished roof, you’ll mostly see pale stone. The waterproofing sits underneath. Stuart bonds three layers of reinforced felt together, overlapping the strips to form a continuous covering about 6 mm thick.</p>
-        <h3>Why Stuart uses felt</h3>
-        <p>On an extension, the roof often meets a brick wall on one side and a gutter on another. Stuart can shape the felt around those corners, turn it up the wall and finish the outer edge above the gutter.</p>
-        <p>Stuart uses Polyglass FLEXO S6 PREMIUM. The polyester inside the sheet gives it strength and the bitumen lets it flex. If one edge gets damaged, it may be possible to repair just that section.</p>
+        <details class="roof-question">
+          <summary>Why Stuart uses felt</summary>
+          <p>On an extension, the roof often meets a brick wall on one side and a gutter on another. Stuart can shape the felt around those corners, turn it up the wall and finish the outer edge above the gutter.</p>
+          <p>Stuart uses Polyglass FLEXO S6 PREMIUM. The polyester inside the sheet gives it strength and the bitumen lets it flex. If one edge gets damaged, it may be possible to repair just that section.</p>
+        </details>
         <p><a class="guide-link" href="/felt-vs-rubber-flat-roofs/">Compare felt and rubber roofs</a></p>
       </div>
       <figure class="boiler reveal">
@@ -67,21 +78,6 @@ const questions = [
       </div>
     </div>
   </section>
-  <section class="guide-section guide-tint">
-    <div class="guide-inner">
-      <h2 class="guide-heading reveal">Felt roofing projects <span class="title-accent">in Staffordshire</span></h2>
-      <div class="projects reveal" id="felt-projects" role="region" aria-label="Felt roofing projects" tabindex="0">
-        {projects.map(([photo,place,title,copy,alt,url,label]) => <article>
-          <a href={url} aria-label={label}><img src={`/images/projects/${photo}-600.webp`} srcset={`/images/projects/${photo}-600.webp 600w, /images/projects/${photo}-1200.webp 1200w`} sizes="(max-width:760px) 88vw, 30vw" loading="lazy" alt={alt} width="600" height="450" /></a>
-          <small>{place}</small><h3>{title}</h3><p class="guide-caption">{copy}</p><a class="guide-link" href={url}>{label}</a>
-        </article>)}
-      </div>
-      <div class="project-controls" hidden>
-        <button type="button" aria-controls="felt-projects" aria-label="Previous project" disabled></button>
-        <button type="button" aria-controls="felt-projects" aria-label="Next project"></button>
-      </div>
-    </div>
-  </section>
   <section class="guide-section advice-section">
     <div class="guide-inner guide-columns">
       <h2 class="guide-heading reveal" id="felt-questions">Questions about <span class="title-accent">felt roofs</span></h2>
@@ -96,7 +92,7 @@ const questions = [
   </section>
 </RoofGuide>
 <script>
-  const track = document.querySelector<HTMLElement>('#felt-projects');
+  const track = document.querySelector<HTMLElement>('#felt-gallery');
   const controls = document.querySelector<HTMLElement>('.project-controls');
   if (track && controls && track.children.length > 1) {
     const [prev, next] = controls.querySelectorAll('button');
@@ -138,7 +134,7 @@ const questions = [
   :global(.guide-hero.felt .guide-photo){object-position:50% 30%}
   .method{display:grid;grid-template-columns:1.35fr 1fr;align-items:center;gap:5vw}
   .method h2{margin:12px 0 24px}
-  .method h3{margin-top:26px}
+  .method .roof-question{margin:20px 0;border-bottom:1px solid #adc4d4}
   .boiler{justify-self:center;width:min(100%,320px)}
   video,article img{display:block;width:100%;height:auto;object-fit:cover;border-radius:14px}
   video{aspect-ratio:3/4;object-position:center 35%}

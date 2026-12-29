@@ -3,11 +3,10 @@ const phone = matchMedia('(max-width: 760px)');
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const restore = [];
 
-function disclosure(parent, heading, content, open = false) {
+function disclosure(parent, heading, content) {
   const details = document.createElement('details');
   const summary = document.createElement('summary');
   details.className = 'mobile-answer';
-  details.open = open;
   const label = typeof heading === 'string';
   if (label) summary.textContent = heading;
   else summary.append(heading);
@@ -20,15 +19,10 @@ function enableAnswers() {
   for (const heading of document.querySelectorAll('.service-entry > h3, .guide-prose > div > h3, .sources > h3')) {
     const entry = heading.parentElement;
     const content = [...entry.children].slice(1);
-    if (content.length) disclosure(entry, heading, content, !!entry.matches('#roof-assessment .guide-prose > div:first-child'));
+    if (content.length) disclosure(entry, heading, content);
   }
   const specs = document.querySelector('.material-specs');
   if (specs) disclosure(specs.parentElement, 'Material test results', [specs]);
-  const method = document.querySelector('.method .guide-prose > h3');
-  if (method) {
-    const reasons = [...method.parentElement.querySelectorAll(':scope > h3 ~ p:not(:has(a))')];
-    if (reasons.length) disclosure(method.parentElement, method, reasons);
-  }
 }
 
 function enableGallery(track, index) {
