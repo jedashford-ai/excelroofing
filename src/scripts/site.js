@@ -81,10 +81,6 @@ if (!intro.hidden && !reduced.matches) {
  window.addEventListener('scroll',()=>{if(scrollY>40)endIntro();},{passive:true,signal:introEvents.signal});
  introFailsafe = setTimeout(endIntro,3600);
 }
-const floatingContact = document.querySelector('.floating-contact');
-// On phones the fixed header provides the one persistent contact link.
-floatingContact.hidden = false;
-const hero = document.querySelector('.hero');
 const siteHeader = document.querySelector('.header');
 const menu = document.querySelector('.menu-toggle');
 const nav = document.querySelector('#navigation');
@@ -99,7 +95,6 @@ const desktop = matchMedia('(min-width: 761px)');
 const brand = siteHeader.querySelector('.brand');
 let returningHome = false;
 let updatePending = false;
-const heroTrack = hero.closest('.overlap-track') || hero;
 const pinnedPanels = document.querySelectorAll('.overlap-track > section');
 const panelSizes = new ResizeObserver(entries => {
  for (const {target} of entries) {
@@ -116,7 +111,6 @@ function sectionBounds(section) {
 function updateNavigation() {
  updatePending = false;
  const headerBottom = siteHeader.getBoundingClientRect().bottom;
- const heroBottom = heroTrack.getBoundingClientRect().top + hero.offsetHeight;
  const contactBounds = contact.getBoundingClientRect();
  let active;
  for (const item of sections) {
@@ -125,10 +119,6 @@ function updateNavigation() {
  if (active?.hash === '#about' && reviews.getBoundingClientRect().top <= headerBottom + 24) active = undefined;
  if (contactBounds.top <= headerBottom + 1) active = undefined;
  const markerLeft = active && desktop.matches ? active.offsetLeft + active.offsetWidth / 2 - 11 : null;
- const visible = floatingContact.hasAttribute('data-visible');
- // Leave some room at both thresholds to prevent flickering near the boundary.
- const threshold = visible ? 0 : 24;
- floatingContact.toggleAttribute('data-visible', desktop.matches && heroBottom <= headerBottom - threshold && contactBounds.top >= innerHeight + threshold);
  siteHeader.classList.toggle('over-contact', contactBounds.top <= headerBottom + 1 && contactBounds.bottom > headerBottom);
  for (const link of sectionLinks) {
   if ((link === active) === link.hasAttribute('aria-current')) continue;
