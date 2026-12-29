@@ -110,12 +110,12 @@ const whatsappUrl = 'https://wa.me/447973673255?text=' + encodeURIComponent(mess
     .guide-intro { margin-top:14px; font-size:16px; }
     .guide-actions { gap:6px 14px; margin-top:12px; }
   }
-  /* On short screens keep the first call and message links in view while consent is undecided. */
+  /* On short screens keep the first call and message links in view on a first visit. */
   @media (max-height:800px) {
-    :global(body:has(> #cookie-panel:not([hidden]))) .guide-hero.hero { padding-top:clamp(30px,5.4svh,44px); }
+    :global(body:has(> #cookie-panel[data-first-visit])) .guide-hero.hero { padding-top:clamp(30px,5.4svh,44px); }
   }
   @media (max-width:760px) and (max-height:800px) {
-    :global(body:has(> #cookie-panel:not([hidden]))) .guide-hero::before {
+    :global(body:has(> #cookie-panel[data-first-visit])) .guide-hero::before {
       background:linear-gradient(0deg,#081a2ff0,#081a2fb8 85%,#081a2f99);
     }
   }

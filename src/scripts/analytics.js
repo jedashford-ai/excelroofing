@@ -74,37 +74,64 @@ function stop() {
   window['ga-disable-' + id] = true;
   location.reload();
 }
+const options = panel.querySelector('#cookie-options');
+const toggle = panel.querySelector('#cookie-toggle');
+const checkbox = options.querySelector('input');
 const accept = panel.querySelector('#cookie-accept');
-const decline = panel.querySelector('#cookie-decline');
-const currentChoice = panel.querySelector('#cookie-current');
-preferences.hidden = false;
-preferences.onclick = () => {
-  returnFocus = true;
-  const current = choice();
-  currentChoice.hidden = !current;
-  currentChoice.textContent = current === 'yes' ? 'Analytics is on.' : 'Analytics is off.';
-  (preferences.closest('footer') || preferences).after(panel);
-  panel.hidden = false;
-  (current === 'no' ? decline : accept).focus({preventScroll:true});
-  panel.scrollIntoView({block:'nearest', behavior:'instant'});
-};
+const dismiss = panel.querySelector('#cookie-close');
+const panelSize = new ResizeObserver(() => {
+  document.body.style.setProperty('--cookie-height', panel.offsetHeight + 'px');
+});
+panelSize.observe(panel);
+function setOptions(open) {
+  options.hidden = !open;
+  toggle.setAttribute('aria-expanded', String(open));
+}
+function updateAction() {
+  accept.textContent = checkbox.checked ? 'Accept' : 'Save without analytics';
+}
 function closePanel() {
   panel.hidden = true;
-  if (returnFocus) preferences.focus();
+  setOptions(false);
+  if (returnFocus) preferences.focus({preventScroll:true});
   returnFocus = false;
 }
-panel.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && returnFocus) closePanel();
-});
 function saveChoice(value) {
   try { localStorage.setItem(key,JSON.stringify({value,expires:Date.now()+lifetime*1000})); } catch {}
   closePanel();
   if (value === 'yes') start();
   else stop();
 }
-accept.onclick = () => saveChoice('yes');
-decline.onclick = () => saveChoice('no');
+toggle.onclick = () => {
+  setOptions(options.hidden);
+  if (options.hidden) panel.scrollTop = 0;
+  else if (panel.scrollHeight > panel.clientHeight) checkbox.focus();
+};
+checkbox.onchange = updateAction;
+accept.onclick = () => saveChoice(checkbox.checked ? 'yes' : 'no');
+options.querySelector('button').onclick = () => saveChoice('no');
+dismiss.onclick = () => returnFocus ? closePanel() : saveChoice('no');
+preferences.hidden = false;
+preferences.onclick = () => {
+  returnFocus = true;
+  dismiss.title = 'Close cookie settings';
+  dismiss.setAttribute('aria-label', dismiss.title);
+  checkbox.checked = choice() !== 'no';
+  updateAction();
+  setOptions(true);
+  panel.hidden = false;
+  checkbox.focus();
+};
+panel.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (!returnFocus && !options.hidden) {
+    setOptions(false);
+    toggle.focus();
+  } else closePanel();
+});
 const saved = choice();
+// Keep the opening layout stable when the floating card is dismissed.
+panel.toggleAttribute('data-first-visit', !saved);
 panel.hidden = Boolean(saved);
 if (saved === 'yes') start();
 else clearAnalytics();
